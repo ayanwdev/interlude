@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -32,19 +33,40 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
+private sealed interface TimelineItem {
+    data class DateBoundary(
+        val date: LocalDate,
+    ) : TimelineItem
+
+    data class EntryRow(
+        val entry: JournalEntry,
+    ) : TimelineItem
+}
+
 @Composable
 fun JournalWall(
-    entries: List<JournalEntry>,
+    entriesByDate: Map<LocalDate, List<JournalEntry>>,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    val timeline =
+        entriesByDate.toSortedMap().flatMap { (date, entries) ->
+            buildList {
+                add(TimelineItem.DateBoundary(date))
+                entries.sortedBy { it.createdAt }.forEach { entry ->
+                    add(TimelineItem.EntryRow(entry))
+                }
+            }
+        }
+    val entryCount = entriesByDate.values.sumOf { it.size }
 
-    LaunchedEffect(entries.size) {
-        if (entries.isNotEmpty()) {
+    LaunchedEffect(entryCount) {
+        if (entryCount > 0) {
             listState.animateScrollToItem(0)
         }
     }
@@ -56,21 +78,38 @@ fun JournalWall(
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         items(
-            count = entries.size,
-            key = { index -> entries[entries.lastIndex - index].createdAt },
-        ) { index ->
-            JournalEntryRow(
-                entry = entries[entries.lastIndex - index],
-                modifier =
-                    Modifier.animateItem(
-                        fadeInSpec = tween(durationMillis = 220),
-                        placementSpec =
-                            spring(
-                                stiffness = Spring.StiffnessMediumLow,
-                            ),
-                        fadeOutSpec = tween(durationMillis = 140),
-                    ),
-            )
+            items = timeline.asReversed(),
+            key = { item ->
+                when (item) {
+                    is TimelineItem.DateBoundary -> item.date
+                    is TimelineItem.EntryRow -> item.entry.createdAt
+                }
+            },
+        ) { item ->
+            val itemModifier =
+                Modifier.animateItem(
+                    fadeInSpec = tween(durationMillis = 220),
+                    placementSpec =
+                        spring(
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                    fadeOutSpec = tween(durationMillis = 140),
+                )
+            when (item) {
+                is TimelineItem.DateBoundary -> {
+                    DateSeparator(
+                        date = item.date,
+                        modifier = itemModifier,
+                    )
+                }
+
+                is TimelineItem.EntryRow -> {
+                    JournalEntryRow(
+                        entry = item.entry,
+                        modifier = itemModifier,
+                    )
+                }
+            }
         }
     }
 }

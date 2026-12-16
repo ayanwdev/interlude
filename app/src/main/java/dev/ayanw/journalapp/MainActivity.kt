@@ -23,7 +23,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JournalappTheme {
-                val journalEntries = remember { mutableStateListOf<JournalEntry>() }
+                val journalEntries =
+                    remember {
+                        mutableStateListOf<JournalEntry>().apply {
+                            if (BuildConfig.DEBUG) {
+                                addAll(loadDummyEntries(this@MainActivity))
+                            }
+                        }
+                    }
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -40,7 +47,7 @@ class MainActivity : ComponentActivity() {
                                 .imePadding(),
                     ) {
                         JournalWall(
-                            entries = journalEntries,
+                            entriesByDate = groupEntriesByDate(journalEntries),
                             modifier = Modifier.weight(1f),
                         )
                         JournalEntryInput(
