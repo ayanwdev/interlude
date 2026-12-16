@@ -16,7 +16,8 @@ enum class Mood(
     ANXIOUS(6, R.drawable.ic_mood_anxious, "Anxious"),
     ANGRY(7, R.drawable.ic_mood_angry, "Angry"),
     SAD(8, R.drawable.ic_mood_sad, "Sad"),
-    BAD(9, R.drawable.ic_mood_bad, "Bad");
+    BAD(9, R.drawable.ic_mood_bad, "Bad"),
+    ;
 
     companion object {
         fun fromId(id: Int): Mood? = entries.firstOrNull { it.id == id }
