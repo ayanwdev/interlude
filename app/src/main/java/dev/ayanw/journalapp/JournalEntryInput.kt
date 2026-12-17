@@ -38,6 +38,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.journalapp.util.MoodList
+import dev.ayanw.journalapp.util.db.JournalEntry
 
 @Composable
 fun JournalEntryInput(
@@ -45,8 +47,8 @@ fun JournalEntryInput(
     modifier: Modifier = Modifier,
 ) {
     val textFieldState = rememberTextFieldState()
-    var selectedMoods by remember { mutableStateOf(emptyList<Mood>()) }
-    val inputTransformation = remember { InputTransformation.maxLength(MAX_CONTENT_LENGTH) }
+    var selectedMoodList by remember { mutableStateOf(emptyList<MoodList>()) }
+    val inputTransformation = remember { InputTransformation.maxLength(MAX_ENTRY_CONTENT_LENGTH) }
     val content = textFieldState.text.trim().toString()
     val canSubmit = content.isNotEmpty()
     val textStyle =
@@ -70,8 +72,8 @@ fun JournalEntryInput(
             verticalAlignment = Alignment.Bottom,
         ) {
             MoodPicker(
-                selectedMoods = selectedMoods,
-                onMoodsChange = { selectedMoods = it },
+                selectedMoodLists = selectedMoodList,
+                onMoodsChange = { selectedMoodList = it },
                 modifier = Modifier.padding(end = 4.dp),
             )
             Box(
@@ -101,53 +103,65 @@ fun JournalEntryInput(
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 )
             }
-            Box(
-                modifier =
-                    Modifier
-                        .padding(start = 14.dp)
-                        .size(40.dp)
-                        .background(
-                            if (canSubmit) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                Color.Transparent
-                            },
-                        ).clickable(enabled = canSubmit) {
-                            onSubmit(
-                                JournalEntry(
-                                    content = content,
-                                    moods = selectedMoods,
-                                ),
-                            )
-                            textFieldState.clearText()
-                            selectedMoods = emptyList()
-                        },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_nav_arrow),
-                    contentDescription = "Submit journal entry",
-                    tint =
-                        if (canSubmit) {
-                            MaterialTheme.colorScheme.onPrimary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                )
-            }
+            SubmitButton(
+                enabled = canSubmit,
+                onClick = {
+                    onSubmit(
+                        JournalEntry(
+                            content = content,
+                            moodList = selectedMoodList,
+                        ),
+                    )
+                    textFieldState.clearText()
+                    selectedMoodList = emptyList()
+                },
+                modifier = Modifier.padding(start = 14.dp),
+            )
         }
     }
 }
 
 @Composable
+fun SubmitButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier =
+            modifier
+                .size(40.dp)
+                .background(
+                    if (enabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        Color.Transparent
+                    },
+                ).clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_nav_arrow),
+            contentDescription = "Submit journal entry",
+            tint =
+                if (enabled) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+        )
+    }
+}
+
+@Composable
 fun MoodPicker(
-    selectedMoods: List<Mood>,
-    onMoodsChange: (List<Mood>) -> Unit,
+    selectedMoodLists: List<MoodList>,
+    onMoodsChange: (List<MoodList>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val placeholderMood = remember { Mood.entries.random() }
-    val displayedMood = selectedMoods.firstOrNull() ?: placeholderMood
+    val placeholderMoodList = remember { MoodList.entries.random() }
+    val displayedMood = selectedMoodLists.firstOrNull() ?: placeholderMoodList
     val greyedOutFilter =
         remember {
             ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
@@ -164,14 +178,14 @@ fun MoodPicker(
             Image(
                 painter = painterResource(displayedMood.icon),
                 contentDescription =
-                    if (selectedMoods.isEmpty()) {
+                    if (selectedMoodLists.isEmpty()) {
                         "Choose moods"
                     } else {
                         "Selected mood: ${displayedMood.label}"
                     },
                 modifier = Modifier.size(21.dp),
-                alpha = if (selectedMoods.isEmpty()) 0.55f else 1f,
-                colorFilter = if (selectedMoods.isEmpty()) greyedOutFilter else null,
+                alpha = if (selectedMoodLists.isEmpty()) 0.55f else 1f,
+                colorFilter = if (selectedMoodLists.isEmpty()) greyedOutFilter else null,
             )
         }
 
@@ -179,8 +193,8 @@ fun MoodPicker(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            Mood.entries.forEach { mood ->
-                val isSelected = mood in selectedMoods
+            MoodList.entries.forEach { mood ->
+                val isSelected = mood in selectedMoodLists
                 DropdownMenuItem(
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -199,16 +213,16 @@ fun MoodPicker(
                         Checkbox(
                             checked = isSelected,
                             onCheckedChange = null,
-                            enabled = isSelected || selectedMoods.size < MAX_SELECTED_MOODS,
+                            enabled = isSelected || selectedMoodLists.size < MAX_ENTRY_MOODS,
                         )
                     },
-                    enabled = isSelected || selectedMoods.size < MAX_SELECTED_MOODS,
+                    enabled = isSelected || selectedMoodLists.size < MAX_ENTRY_MOODS,
                     onClick = {
                         onMoodsChange(
                             if (isSelected) {
-                                selectedMoods - mood
+                                selectedMoodLists - mood
                             } else {
-                                (selectedMoods + mood).take(MAX_SELECTED_MOODS)
+                                (selectedMoodLists + mood).take(MAX_ENTRY_MOODS)
                             },
                         )
                     },
@@ -218,5 +232,5 @@ fun MoodPicker(
     }
 }
 
-private const val MAX_SELECTED_MOODS = 2
-private const val MAX_CONTENT_LENGTH = 512
+internal const val MAX_ENTRY_MOODS = 2
+internal const val MAX_ENTRY_CONTENT_LENGTH = 512

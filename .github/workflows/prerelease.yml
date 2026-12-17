@@ -25,6 +25,7 @@ jobs:
         run: |
           SHA_SHORT=$(printf '%s' "$GITHUB_SHA" | cut -c1-7)
           echo "VERSION_SUFFIX=-pre-${SHA_SHORT}" >> "$GITHUB_ENV"
+          echo "APK_NAME=journalapp-1.0.0-pre-${SHA_SHORT}.apk" >> "$GITHUB_ENV"
 
           # versionCode must never go backwards: pad the run number if it is
           # still below the versionCode currently committed in the repo.
@@ -51,6 +52,8 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
+          mv app/build/outputs/apk/release/app-release.apk \
+            "app/build/outputs/apk/release/${APK_NAME}"
 
       - name: Publish pre-release
         env:
@@ -58,7 +61,7 @@ jobs:
         run: |
           TAG="v1.0.0${VERSION_SUFFIX}"
           TITLE="1.0.0${VERSION_SUFFIX}"
-          APK="app/build/outputs/apk/release/*.apk"
+          APK="app/build/outputs/apk/release/${APK_NAME}"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Release already exists for this commit: replace its assets.

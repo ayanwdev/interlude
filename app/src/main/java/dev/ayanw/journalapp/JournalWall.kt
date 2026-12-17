@@ -33,6 +33,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.journalapp.util.db.JournalEntry
+import dev.ayanw.journalapp.util.toLocalDateTime
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -82,7 +84,7 @@ fun JournalWall(
             key = { item ->
                 when (item) {
                     is TimelineItem.DateBoundary -> item.date
-                    is TimelineItem.EntryRow -> item.entry.createdAt
+                    is TimelineItem.EntryRow -> item.entry.id
                 }
             },
         ) { item ->
@@ -161,11 +163,11 @@ private fun JournalEntryRow(
                     )
                 }
                 Text(
-                    text = entry.createdAt.format(TimeFormat),
+                    text = entry.createdAt.toLocalDateTime().format(TimeFormat),
                     style = timeStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                entry.moods.forEach { mood ->
+                entry.moodList.forEach { mood ->
                     Spacer(modifier = Modifier.width(7.dp))
                     Image(
                         painter = painterResource(mood.icon),

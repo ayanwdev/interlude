@@ -1,8 +1,9 @@
-package dev.ayanw.journalapp
+package dev.ayanw.journalapp.util
 
 import androidx.annotation.DrawableRes
+import dev.ayanw.journalapp.R
 
-enum class Mood(
+enum class MoodList(
     val id: Int,
     @DrawableRes val icon: Int,
     val label: String,
@@ -20,6 +21,6 @@ enum class Mood(
     ;
 
     companion object {
-        fun fromId(id: Int): Mood? = entries.firstOrNull { it.id == id }
+        fun fromId(id: Int): MoodList? = entries.firstOrNull { it.id == id }
     }
 }
