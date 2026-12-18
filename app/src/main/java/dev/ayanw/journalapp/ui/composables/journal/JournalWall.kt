@@ -10,8 +10,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.ayanw.journalapp.ui.JournalViewModel
 import dev.ayanw.journalapp.util.db.JournalEntry
 import java.time.LocalDate
 
@@ -28,9 +33,11 @@ private sealed interface TimelineItem {
 @Composable
 fun JournalWall(
     entriesByDate: Map<LocalDate, List<JournalEntry>>,
+    viewModel: JournalViewModel,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    var selectedEntry by remember { mutableStateOf<JournalEntry?>(null) }
     val timeline =
         entriesByDate.toSortedMap().flatMap { (date, entries) ->
             buildList {
@@ -84,9 +91,37 @@ fun JournalWall(
                     JournalEntryRow(
                         entry = item.entry,
                         modifier = itemModifier,
+                        onLongClick = { selectedEntry = item.entry },
                     )
                 }
             }
         }
+    }
+
+    selectedEntry?.let { entry ->
+        JournalEntryRowSheet(
+            entry = entry,
+            onEdit = {
+                selectedEntry = null
+                viewModel.startEditing(entry)
+            },
+            onCopyText = {
+                selectedEntry = null
+                viewModel.actions.copyText(entry)
+            },
+            onCopyJson = {
+                selectedEntry = null
+                viewModel.actions.copyJson(entry)
+            },
+            onToggleBookmark = {
+                selectedEntry = null
+                viewModel.toggleBookmark(entry)
+            },
+            onDelete = {
+                selectedEntry = null
+                viewModel.delete(entry)
+            },
+            onDismissRequest = { selectedEntry = null },
+        )
     }
 }

@@ -7,6 +7,7 @@ Application ID/namespace: `dev.ayanw.journalapp`.
 
 - Entrypoint: `app/src/main/java/dev/ayanw/journalapp/MainActivity.kt`
 - Mood model: `util/MoodList.kt` (10 moods, IDs 0–9, mapped to `res/drawable/ic_mood_*.xml`)
+- App action/navigation icons: `res/drawable/ic_nav_*.xml`
 - Theme: `ui/theme/` (Material3, dynamic color on Android 12+)
 - Source Twemoji SVGs live in `twemoji-svg/`; mood vector drawables are derived from them.
 

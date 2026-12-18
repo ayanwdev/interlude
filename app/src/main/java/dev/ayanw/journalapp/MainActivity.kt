@@ -10,44 +10,68 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
+import dev.ayanw.journalapp.ui.JournalViewModel
 import dev.ayanw.journalapp.ui.composables.JournalTopBar
 import dev.ayanw.journalapp.ui.composables.journal.JournalEntryInput
 import dev.ayanw.journalapp.ui.composables.journal.JournalWall
 import dev.ayanw.journalapp.ui.theme.JournalappTheme
-import dev.ayanw.journalapp.util.db.JournalDatabase
+import dev.ayanw.journalapp.util.actions.ActionEvent
 import dev.ayanw.journalapp.util.groupEntriesByDate
 import dev.ayanw.journalapp.util.loadDummyEntries
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val viewModel = ViewModelProvider(this)[JournalViewModel::class.java]
         setContent {
             JournalappTheme {
-                val dao =
-                    remember {
-                        JournalDatabase.getInstance(applicationContext).journalEntryDao()
-                    }
                 val journalEntries by
-                    remember(dao) { dao.observeAll() }
-                        .collectAsState(initial = emptyList())
-                val scope = rememberCoroutineScope()
+                    viewModel.entries.collectAsState(initial = emptyList())
+                val snackbarHostState = remember { SnackbarHostState() }
+                val editingEntry = viewModel.editingEntry
 
-                LaunchedEffect(dao) {
-                    if (SHOW_DUMMY_ENTRIES) {
-                        loadDummyEntries(this@MainActivity).forEach { entry ->
-                            if (dao.getById(entry.id) == null) {
-                                dao.insert(entry)
+                LaunchedEffect(Unit) {
+                    viewModel.actions.events.collectLatest { event ->
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        when (event) {
+                            is ActionEvent.Message -> {
+                                snackbarHostState.showSnackbar(
+                                    message = event.text,
+                                    duration = SnackbarDuration.Short,
+                                )
+                            }
+
+                            is ActionEvent.Undoable -> {
+                                val result =
+                                    snackbarHostState.showSnackbar(
+                                        message = event.text,
+                                        actionLabel = "Undo",
+                                    )
+                                if (result == SnackbarResult.ActionPerformed) {
+                                    event.onUndo()
+                                }
                             }
                         }
+                    }
+                }
+
+                LaunchedEffect(Unit) {
+                    if (SHOW_DUMMY_ENTRIES) {
+                        loadDummyEntries(applicationContext).forEach(viewModel::insertIfMissing)
                     }
                 }
 
@@ -55,6 +79,9 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         JournalTopBar { }
+                    },
+                    snackbarHost = {
+                        SnackbarHost(hostState = snackbarHostState)
                     },
                 ) { innerPadding ->
                     Column(
@@ -67,21 +94,28 @@ class MainActivity : ComponentActivity() {
                     ) {
                         JournalWall(
                             entriesByDate = groupEntriesByDate(journalEntries),
+                            viewModel = viewModel,
                             modifier = Modifier.weight(1f),
                         )
-                        JournalEntryInput(
-                            onSubmit = { entry ->
-                                scope.launch {
-                                    dao.insert(entry)
-                                }
-                            },
-                            modifier =
-                                Modifier.padding(
-                                    start = 16.dp,
-                                    end = 16.dp,
-                                    bottom = 8.dp,
-                                ),
-                        )
+                        key(editingEntry?.id) {
+                            JournalEntryInput(
+                                onSubmit = { entry ->
+                                    val editing = viewModel.editingEntry
+                                    if (editing != null) {
+                                        viewModel.update(editing, entry.content, entry.moodList)
+                                    } else {
+                                        viewModel.insert(entry)
+                                    }
+                                },
+                                modifier =
+                                    Modifier.padding(
+                                        start = 16.dp,
+                                        end = 16.dp,
+                                        bottom = 8.dp,
+                                    ),
+                                editingEntry = editingEntry,
+                            )
+                        }
                     }
                 }
             }

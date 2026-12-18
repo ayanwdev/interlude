@@ -1,7 +1,9 @@
 package dev.ayanw.journalapp.ui.composables.journal
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,10 +33,12 @@ import java.time.format.DateTimeFormatter
 
 private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun JournalEntryRow(
     entry: JournalEntry,
     modifier: Modifier = Modifier,
+    onLongClick: () -> Unit = {},
 ) {
     val railColor = MaterialTheme.colorScheme.outlineVariant
     val markerColor = MaterialTheme.colorScheme.primary
@@ -50,7 +54,10 @@ fun JournalEntryRow(
         modifier =
             modifier
                 .fillMaxWidth()
-                .drawBehind {
+                .combinedClickable(
+                    onClick = {},
+                    onLongClick = onLongClick,
+                ).drawBehind {
                     val x = 16.dp.toPx()
                     drawLine(
                         color = railColor,

@@ -37,7 +37,7 @@ fun JournalDateSeparator(
     val lineColor = MaterialTheme.colorScheme.outline
     val anchorColor = MaterialTheme.colorScheme.primary
     val anchorFillColor = MaterialTheme.colorScheme.primaryContainer
-    val labelColor = MaterialTheme.colorScheme.onPrimaryContainer
+    val labelColor = MaterialTheme.colorScheme.onSurface
     val dateStyle =
         MaterialTheme.typography.bodyLarge.copy(
             fontWeight = FontWeight.Bold,

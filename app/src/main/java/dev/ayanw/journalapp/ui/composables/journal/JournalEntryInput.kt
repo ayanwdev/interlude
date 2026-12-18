@@ -40,16 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.MoodList
+import dev.ayanw.journalapp.util.actions.EntryActions
 import dev.ayanw.journalapp.util.db.JournalEntry
 
 @Composable
 fun JournalEntryInput(
     onSubmit: (JournalEntry) -> Unit,
     modifier: Modifier = Modifier,
+    editingEntry: JournalEntry? = null,
 ) {
-    val textFieldState = rememberTextFieldState()
-    var selectedMoodList by remember { mutableStateOf(emptyList<MoodList>()) }
-    val inputTransformation = remember { InputTransformation.maxLength(MAX_ENTRY_CONTENT_LENGTH) }
+    val textFieldState = rememberTextFieldState(editingEntry?.content.orEmpty())
+    var selectedMoodList by remember { mutableStateOf(editingEntry?.moodList.orEmpty()) }
+    val inputTransformation = remember { InputTransformation.maxLength(EntryActions.MAX_CONTENT) }
     val content = textFieldState.text.trim().toString()
     val canSubmit = content.isNotEmpty()
     val textStyle =
@@ -214,16 +216,16 @@ fun MoodPicker(
                         Checkbox(
                             checked = isSelected,
                             onCheckedChange = null,
-                            enabled = isSelected || selectedMoodLists.size < MAX_ENTRY_MOODS,
+                            enabled = isSelected || selectedMoodLists.size < EntryActions.MAX_MOODS,
                         )
                     },
-                    enabled = isSelected || selectedMoodLists.size < MAX_ENTRY_MOODS,
+                    enabled = isSelected || selectedMoodLists.size < EntryActions.MAX_MOODS,
                     onClick = {
                         onMoodsChange(
                             if (isSelected) {
                                 selectedMoodLists - mood
                             } else {
-                                (selectedMoodLists + mood).take(MAX_ENTRY_MOODS)
+                                (selectedMoodLists + mood).take(EntryActions.MAX_MOODS)
                             },
                         )
                     },
@@ -232,6 +234,3 @@ fun MoodPicker(
         }
     }
 }
-
-internal const val MAX_ENTRY_MOODS = 2
-internal const val MAX_ENTRY_CONTENT_LENGTH = 512
