@@ -2,6 +2,7 @@ package dev.ayanw.journalapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,6 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -43,6 +43,10 @@ class MainActivity : ComponentActivity() {
                     viewModel.entries.collectAsState(initial = emptyList())
                 val snackbarHostState = remember { SnackbarHostState() }
                 val editingEntry = viewModel.editingEntry
+
+                BackHandler(enabled = editingEntry != null) {
+                    viewModel.cancelEdit()
+                }
 
                 LaunchedEffect(Unit) {
                     viewModel.actions.events.collectLatest { event ->
@@ -97,25 +101,24 @@ class MainActivity : ComponentActivity() {
                             viewModel = viewModel,
                             modifier = Modifier.weight(1f),
                         )
-                        key(editingEntry?.id) {
-                            JournalEntryInput(
-                                onSubmit = { entry ->
-                                    val editing = viewModel.editingEntry
-                                    if (editing != null) {
-                                        viewModel.update(editing, entry.content, entry.moodList)
-                                    } else {
-                                        viewModel.insert(entry)
-                                    }
-                                },
-                                modifier =
-                                    Modifier.padding(
-                                        start = 16.dp,
-                                        end = 16.dp,
-                                        bottom = 8.dp,
-                                    ),
-                                editingEntry = editingEntry,
-                            )
-                        }
+                        JournalEntryInput(
+                            onSubmit = { entry ->
+                                val editing = viewModel.editingEntry
+                                if (editing != null) {
+                                    viewModel.update(editing, entry.content, entry.moodList)
+                                } else {
+                                    viewModel.insert(entry)
+                                }
+                            },
+                            modifier =
+                                Modifier.padding(
+                                    start = 16.dp,
+                                    end = 16.dp,
+                                    bottom = 8.dp,
+                                ),
+                            editingEntry = editingEntry,
+                            onCancel = viewModel::cancelEdit,
+                        )
                     }
                 }
             }

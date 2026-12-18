@@ -1,5 +1,16 @@
 package dev.ayanw.journalapp.ui.composables.journal
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -7,7 +18,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
@@ -16,6 +29,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -24,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +53,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.MoodList
 import dev.ayanw.journalapp.util.actions.EntryActions
@@ -48,12 +64,36 @@ fun JournalEntryInput(
     onSubmit: (JournalEntry) -> Unit,
     modifier: Modifier = Modifier,
     editingEntry: JournalEntry? = null,
+    onCancel: () -> Unit = {},
 ) {
     val textFieldState = rememberTextFieldState(editingEntry?.content.orEmpty())
     var selectedMoodList by remember { mutableStateOf(editingEntry?.moodList.orEmpty()) }
     val inputTransformation = remember { InputTransformation.maxLength(EntryActions.MAX_CONTENT) }
     val content = textFieldState.text.trim().toString()
     val canSubmit = content.isNotEmpty()
+    val editingState = remember { MutableTransitionState(false) }
+    editingState.targetState = editingEntry != null
+    val editingBarSpace by
+        animateDpAsState(
+            targetValue = if (editingEntry != null) CancelEditingBarHeight else 0.dp,
+            animationSpec =
+                spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            label = "editingBarSpace",
+        )
+
+    LaunchedEffect(editingEntry?.id) {
+        if (editingEntry != null) {
+            textFieldState.setTextAndPlaceCursorAtEnd(editingEntry.content)
+            selectedMoodList = editingEntry.moodList
+        } else {
+            textFieldState.clearText()
+            selectedMoodList = emptyList()
+        }
+    }
+
     val textStyle =
         MaterialTheme.typography.bodyLarge.copy(
             fontSize = 17.5.sp,
@@ -61,65 +101,93 @@ fun JournalEntryInput(
             letterSpacing = (-0.3).sp,
         )
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RectangleShape,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 14.dp, end = 14.dp, bottom = 14.dp),
-            verticalAlignment = Alignment.Bottom,
+    Box(modifier = modifier.padding(top = editingBarSpace)) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            shape = RectangleShape,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
-            MoodPicker(
-                selectedMoodLists = selectedMoodList,
-                onMoodsChange = { selectedMoodList = it },
-                modifier = Modifier.padding(end = 4.dp),
-            )
-            Box(
+            Row(
                 modifier =
                     Modifier
-                        .weight(1f)
-                        .heightIn(min = 40.dp),
-                contentAlignment = Alignment.CenterStart,
+                        .fillMaxWidth()
+                        .padding(top = 10.dp, end = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.Bottom,
             ) {
-                if (content.isEmpty()) {
-                    Text(
-                        text = "How is it going?",
-                        style = textStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                MoodPicker(
+                    selectedMoodLists = selectedMoodList,
+                    onMoodsChange = { selectedMoodList = it },
+                    modifier = Modifier.padding(end = 4.dp),
+                )
+                Box(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 40.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (content.isEmpty()) {
+                        Text(
+                            text = "How is it going?",
+                            style = textStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                        )
+                    }
+                    BasicTextField(
+                        state = textFieldState,
+                        modifier = Modifier.fillMaxWidth(),
+                        inputTransformation = inputTransformation,
+                        textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
+                        lineLimits =
+                            TextFieldLineLimits.MultiLine(
+                                minHeightInLines = 1,
+                                maxHeightInLines = 3,
+                            ),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     )
                 }
-                BasicTextField(
-                    state = textFieldState,
-                    modifier = Modifier.fillMaxWidth(),
-                    inputTransformation = inputTransformation,
-                    textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
-                    lineLimits =
-                        TextFieldLineLimits.MultiLine(
-                            minHeightInLines = 1,
-                            maxHeightInLines = 3,
-                        ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                SubmitButton(
+                    enabled = canSubmit,
+                    isEditing = editingEntry != null,
+                    onClick = {
+                        onSubmit(
+                            JournalEntry(
+                                content = content,
+                                moodList = selectedMoodList,
+                            ),
+                        )
+                        textFieldState.clearText()
+                        selectedMoodList = emptyList()
+                    },
+                    modifier = Modifier.padding(start = 14.dp),
                 )
             }
-            SubmitButton(
-                enabled = canSubmit,
-                onClick = {
-                    onSubmit(
-                        JournalEntry(
-                            content = content,
-                            moodList = selectedMoodList,
+        }
+
+        AnimatedVisibility(
+            visibleState = editingState,
+            modifier =
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = -CancelEditingBarHeight)
+                    .zIndex(1f),
+            enter =
+                slideInVertically(
+                    initialOffsetY = { fullHeight -> fullHeight },
+                    animationSpec =
+                        spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMediumLow,
                         ),
-                    )
-                    textFieldState.clearText()
-                    selectedMoodList = emptyList()
-                },
-                modifier = Modifier.padding(start = 14.dp),
-            )
+                ) + fadeIn(animationSpec = tween(durationMillis = 120)),
+            exit =
+                slideOutVertically(
+                    targetOffsetY = { fullHeight -> fullHeight },
+                    animationSpec = tween(durationMillis = 160),
+                ) + fadeOut(animationSpec = tween(durationMillis = 120)),
+        ) {
+            CancelBox(onCancel = onCancel)
         }
     }
 }
@@ -127,9 +195,17 @@ fun JournalEntryInput(
 @Composable
 fun SubmitButton(
     enabled: Boolean,
+    isEditing: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val tint =
+        if (enabled) {
+            MaterialTheme.colorScheme.onPrimary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
+
     Box(
         modifier =
             modifier
@@ -143,16 +219,20 @@ fun SubmitButton(
                 ).clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_nav_arrow),
-            contentDescription = "Submit journal entry",
-            tint =
-                if (enabled) {
-                    MaterialTheme.colorScheme.onPrimary
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-        )
+        Crossfade(
+            targetState = isEditing,
+            animationSpec = tween(durationMillis = 200),
+            label = "submitIcon",
+        ) { editing ->
+            Icon(
+                painter =
+                    painterResource(
+                        if (editing) R.drawable.ic_floppy else R.drawable.ic_arrow,
+                    ),
+                contentDescription = if (editing) "Save changes" else "Submit journal entry",
+                tint = tint,
+            )
+        }
     }
 }
 
@@ -231,6 +311,52 @@ fun MoodPicker(
                     },
                 )
             }
+        }
+    }
+}
+
+private val CancelEditingBarHeight = 36.dp
+
+@Composable
+private fun CancelBox(
+    modifier: Modifier = Modifier,
+    onCancel: () -> Unit = {},
+) {
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(CancelEditingBarHeight)
+                .background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            text = "EDITING",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.padding(start = 10.dp),
+        )
+
+        Row(
+            modifier =
+                Modifier
+                    .align(Alignment.CenterEnd)
+                    .height(CancelEditingBarHeight)
+                    .clickable(onClick = onCancel),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "×",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(start = 10.dp),
+            )
+            Text(
+                text = "CANCEL",
+                modifier = Modifier.padding(start = 5.dp, end = 10.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
         }
     }
 }

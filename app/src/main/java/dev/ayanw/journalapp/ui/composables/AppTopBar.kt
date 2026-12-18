@@ -26,7 +26,7 @@ fun JournalTopBar(
         navigationIcon = {
             IconButton(onClick = onMenuClick) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_nav_menu),
+                    painter = painterResource(R.drawable.ic_menu),
                     contentDescription = "Open menu",
                 )
             }
@@ -34,7 +34,7 @@ fun JournalTopBar(
         actions = {
             IconButton(onClick = onSearchClick) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_nav_search),
+                    painter = painterResource(R.drawable.ic_search),
                     contentDescription = "Search",
                 )
             }

@@ -3,7 +3,6 @@ package dev.ayanw.journalapp.ui.composables.journal
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -38,6 +37,7 @@ fun JournalWall(
 ) {
     val listState = rememberLazyListState()
     var selectedEntry by remember { mutableStateOf<JournalEntry?>(null) }
+    val editingEntry = viewModel.editingEntry
     val timeline =
         entriesByDate.toSortedMap().flatMap { (date, entries) ->
             buildList {
@@ -59,7 +59,6 @@ fun JournalWall(
         modifier = modifier.fillMaxWidth(),
         state = listState,
         reverseLayout = true,
-        contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         items(
             items = timeline.asReversed(),
@@ -90,6 +89,8 @@ fun JournalWall(
                 is TimelineItem.EntryRow -> {
                     JournalEntryRow(
                         entry = item.entry,
+                        editingId = editingEntry?.id,
+                        enabled = editingEntry == null,
                         modifier = itemModifier,
                         onLongClick = { selectedEntry = item.entry },
                     )

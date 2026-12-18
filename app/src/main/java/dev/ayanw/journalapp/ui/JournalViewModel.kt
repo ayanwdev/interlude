@@ -51,6 +51,10 @@ class JournalViewModel(
         editingEntry = null
     }
 
+    fun cancelEdit() {
+        editingEntry = null
+    }
+
     fun toggleBookmark(entry: JournalEntry) =
         viewModelScope.launch {
             actions.toggleBookmark(entry)

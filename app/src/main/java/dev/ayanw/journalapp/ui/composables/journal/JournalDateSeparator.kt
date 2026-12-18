@@ -49,6 +49,7 @@ fun JournalDateSeparator(
         modifier =
             modifier
                 .fillMaxWidth()
+                .padding(horizontal = 16.dp)
                 .drawBehind {
                     val x = 16.dp.toPx()
                     drawLine(

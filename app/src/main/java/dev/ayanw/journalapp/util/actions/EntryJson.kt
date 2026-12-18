@@ -14,5 +14,7 @@ internal fun JournalEntry.toJson(): String =
                 moodList.forEach { put(it.label) }
             },
         ).put("createdAt", createdAt.toString())
+        .put("updatedAt", updatedAt.toString())
+        .put("deletedAt", deletedAt?.toString() ?: JSONObject.NULL)
         .put("bookmarked", bookmarked)
         .toString(2)

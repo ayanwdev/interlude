@@ -58,17 +58,17 @@ fun JournalEntryRowSheet(
                     .padding(bottom = 16.dp),
         ) {
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_action_edit),
+                icon = painterResource(R.drawable.ic_edit),
                 label = "Edit",
                 onClick = onEdit,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_action_copy),
+                icon = painterResource(R.drawable.ic_copy),
                 label = "Copy Text",
                 onClick = onCopyText,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_action_copy_json),
+                icon = painterResource(R.drawable.ic_copy_json),
                 label = "Copy as JSON",
                 onClick = onCopyJson,
             )
@@ -79,7 +79,7 @@ fun JournalEntryRowSheet(
                 tint = if (bookmarked) MaterialTheme.colorScheme.primary else null,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_action_delete),
+                icon = painterResource(R.drawable.ic_delete),
                 label = "Delete",
                 onClick = onDelete,
                 tint = MaterialTheme.colorScheme.error,

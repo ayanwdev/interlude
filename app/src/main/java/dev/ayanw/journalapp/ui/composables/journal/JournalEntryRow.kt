@@ -1,5 +1,7 @@
 package dev.ayanw.journalapp.ui.composables.journal
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -14,9 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +32,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.db.JournalEntry
 import dev.ayanw.journalapp.util.toLocalDateTime
 import java.time.format.DateTimeFormatter
@@ -37,11 +43,36 @@ private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:s
 @Composable
 fun JournalEntryRow(
     entry: JournalEntry,
+    editingId: Long? = null,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onLongClick: () -> Unit = {},
 ) {
+    val isEditing = entry.id == editingId
     val railColor = MaterialTheme.colorScheme.outlineVariant
     val markerColor = MaterialTheme.colorScheme.primary
+    val editBackgroundColor by
+        animateColorAsState(
+            targetValue =
+                if (isEditing) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                } else {
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0f)
+                },
+            animationSpec = tween(durationMillis = 200),
+            label = "editBackgroundColor",
+        )
+    val timeColor by
+        animateColorAsState(
+            targetValue =
+                if (isEditing) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            animationSpec = tween(durationMillis = 200),
+            label = "editTimeColor",
+        )
     val timeStyle =
         MaterialTheme.typography.bodyMedium.copy(
             fontFamily = FontFamily.Monospace,
@@ -54,10 +85,13 @@ fun JournalEntryRow(
         modifier =
             modifier
                 .fillMaxWidth()
+                .background(editBackgroundColor)
                 .combinedClickable(
+                    enabled = enabled,
                     onClick = {},
                     onLongClick = onLongClick,
-                ).drawBehind {
+                ).padding(horizontal = 16.dp)
+                .drawBehind {
                     val x = 16.dp.toPx()
                     drawLine(
                         color = railColor,
@@ -76,18 +110,27 @@ fun JournalEntryRow(
                             .height(20.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .size(10.dp)
-                                .clip(CircleShape)
-                                .background(markerColor),
-                    )
+                    if (entry.bookmarked) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_bookmark_fill),
+                            contentDescription = "Bookmarked",
+                            modifier = Modifier.size(18.dp),
+                            tint = markerColor,
+                        )
+                    } else {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .size(10.dp)
+                                    .clip(CircleShape)
+                                    .background(markerColor),
+                        )
+                    }
                 }
                 Text(
                     text = entry.createdAt.toLocalDateTime().format(TimeFormat),
                     style = timeStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = timeColor,
                 )
                 entry.moodList.forEach { mood ->
                     Spacer(modifier = Modifier.width(7.dp))
