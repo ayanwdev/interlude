@@ -1,4 +1,4 @@
-package dev.ayanw.journalapp
+package dev.ayanw.journalapp.ui.composables.journal
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -29,7 +29,7 @@ private val DateSeparatorFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
 
 @Composable
-fun DateSeparator(
+fun JournalDateSeparator(
     date: LocalDate,
     modifier: Modifier = Modifier,
 ) {

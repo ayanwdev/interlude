@@ -1,4 +1,4 @@
-package dev.ayanw.journalapp
+package dev.ayanw.journalapp.ui.composables.journal
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.MoodList
 import dev.ayanw.journalapp.util.db.JournalEntry
 

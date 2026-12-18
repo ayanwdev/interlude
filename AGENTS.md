@@ -6,9 +6,18 @@ Early-stage single-module Android app (`:app`) in Kotlin + Jetpack Compose Mater
 Application ID/namespace: `dev.ayanw.journalapp`.
 
 - Entrypoint: `app/src/main/java/dev/ayanw/journalapp/MainActivity.kt`
-- Mood model: `Mood.kt` (10 moods, IDs 0–9, mapped to `res/drawable/ic_mood_*.xml`)
+- Mood model: `util/MoodList.kt` (10 moods, IDs 0–9, mapped to `res/drawable/ic_mood_*.xml`)
 - Theme: `ui/theme/` (Material3, dynamic color on Android 12+)
 - Source Twemoji SVGs live in `twemoji-svg/`; mood vector drawables are derived from them.
+
+### Packages
+
+- `dev.ayanw.journalapp` — `MainActivity`; hosts the Compose app scaffold, owns `JournalDatabase`, loads debug dummy entries, and wires the top bar, journal wall, and entry composer.
+- `dev.ayanw.journalapp.ui.composables` — shared app-level Composables: `JournalTopBar` (`AppTopBar.kt`).
+- `dev.ayanw.journalapp.ui.composables.journal` — journal UI Composables: `JournalWall` (reverse-scrolling grouped timeline with date boundaries), `JournalEntryRow`, `JournalDateSeparator`, and `JournalEntryInput` (with `SubmitButton`, `MoodPicker`, and entry length/mood limits).
+- `dev.ayanw.journalapp.ui.theme` — Material3 theme: `Color.kt` palette values, `Theme.kt` `JournalappTheme` (dynamic color on Android 12+), and `Type.kt` typography.
+- `dev.ayanw.journalapp.util` — domain/non-UI helpers: `MoodList` enum (10 moods, IDs, icons, labels), `DummyEntries.kt` (`loadDummyEntries` JSON parser/validator and `groupEntriesByDate`), and `InstantExt.kt` (`Instant` to `LocalDate`/`LocalDateTime` extensions).
+- `dev.ayanw.journalapp.util.db` — Room persistence: `JournalEntry` entity, `JournalEntryDao` (observe active/bookmarked/trash, insert/update/delete, soft-delete/restore/bookmark, purge), `JournalDatabase` singleton, and `Converters` type converters.
 
 ## Build & test
 

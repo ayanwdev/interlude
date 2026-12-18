@@ -1,9 +1,9 @@
-package dev.ayanw.journalapp
+package dev.ayanw.journalapp.util
 
 import android.content.Context
-import dev.ayanw.journalapp.util.MoodList
+import dev.ayanw.journalapp.ui.composables.journal.MAX_ENTRY_CONTENT_LENGTH
+import dev.ayanw.journalapp.ui.composables.journal.MAX_ENTRY_MOODS
 import dev.ayanw.journalapp.util.db.JournalEntry
-import dev.ayanw.journalapp.util.toLocalDate
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -51,11 +51,11 @@ private fun parseDummyEntry(
     val content = entry.getString("content")
     if (content.isBlank()) fail("content must not be blank")
     if (content.length > MAX_ENTRY_CONTENT_LENGTH) {
-        fail("content exceeds $MAX_ENTRY_CONTENT_LENGTH characters")
+        fail("content exceeds ${MAX_ENTRY_CONTENT_LENGTH} characters")
     }
 
     val rawMoods = entry.getJSONArray("moodList")
-    if (rawMoods.length() > MAX_ENTRY_MOODS) fail("moodList exceeds $MAX_ENTRY_MOODS moods")
+    if (rawMoods.length() > MAX_ENTRY_MOODS) fail("moodList exceeds ${MAX_ENTRY_MOODS} moods")
     val moodList =
         List(rawMoods.length()) { moodIndex ->
             val name = rawMoods.getString(moodIndex)
