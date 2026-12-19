@@ -25,13 +25,13 @@ tasks.named("check") {
 }
 
 android {
-    namespace = "dev.ayanw.journalapp"
+    namespace = "dev.ayanw.interlude"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "dev.ayanw.journalapp"
+        applicationId = "dev.ayanw.interlude"
         minSdk = 26
         targetSdk = 37
         versionCode = System.getenv("VERSION_CODE")?.toInt() ?: 1
@@ -55,12 +55,23 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = "pre"
+        }
         release {
             if (keystorePath != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
             optimization {
                 enable = true
+            }
+        }
+        create("preRelease") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = "pre"
+            if (keystorePath != null) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }

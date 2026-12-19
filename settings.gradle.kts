@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "journalapp"
+rootProject.name = "interlude"
 include(":app")

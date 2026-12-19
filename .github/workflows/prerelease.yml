@@ -25,7 +25,7 @@ jobs:
         run: |
           SHA_SHORT=$(printf '%s' "$GITHUB_SHA" | cut -c1-7)
           echo "VERSION_SUFFIX=-pre-${SHA_SHORT}" >> "$GITHUB_ENV"
-          echo "APK_NAME=journalapp-1.0.0-pre-${SHA_SHORT}.apk" >> "$GITHUB_ENV"
+          echo "APK_NAME=interlude-1.0.0-pre-${SHA_SHORT}.apk" >> "$GITHUB_ENV"
 
           # versionCode must never go backwards: pad the run number if it is
           # still below the versionCode currently committed in the repo.
@@ -43,7 +43,7 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           chmod 600 "$RUNNER_TEMP/release.jks"
 
-      - name: Build signed release APK
+      - name: Build signed pre-release APK
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -51,9 +51,9 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
-          mv app/build/outputs/apk/release/app-release.apk \
-            "app/build/outputs/apk/release/${APK_NAME}"
+          ./gradlew assemblePreRelease
+          mv app/build/outputs/apk/preRelease/app-preRelease.apk \
+            "app/build/outputs/apk/preRelease/${APK_NAME}"
 
       - name: Publish pre-release
         env:
@@ -61,7 +61,7 @@ jobs:
         run: |
           TAG="v1.0.0${VERSION_SUFFIX}"
           TITLE="1.0.0${VERSION_SUFFIX}"
-          APK="app/build/outputs/apk/release/${APK_NAME}"
+          APK="app/build/outputs/apk/preRelease/${APK_NAME}"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Release already exists for this commit: replace its assets.

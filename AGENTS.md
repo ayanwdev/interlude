@@ -3,9 +3,9 @@
 ## Project
 
 Early-stage single-module Android app (`:app`) in Kotlin + Jetpack Compose Material3.
-Application ID/namespace: `dev.ayanw.journalapp`.
+Application ID/namespace: `dev.ayanw.interlude`.
 
-- Entrypoint: `app/src/main/java/dev/ayanw/journalapp/MainActivity.kt`
+- Entrypoint: `app/src/main/java/dev/ayanw/interlude/MainActivity.kt`
 - Mood model: `util/MoodList.kt` (10 moods, IDs 0–9, mapped to `res/drawable/ic_mood_*.xml`)
 - App action/navigation icons: `res/drawable/ic_nav_*.xml`
 - Theme: `ui/theme/` (Material3, dynamic color on Android 12+)
@@ -13,13 +13,13 @@ Application ID/namespace: `dev.ayanw.journalapp`.
 
 ### Packages
 
-- `dev.ayanw.journalapp` — `MainActivity`; hosts the Compose app scaffold, owns `JournalDatabase`, loads debug dummy entries, and wires the top bar, journal wall, and entry composer.
-- `dev.ayanw.journalapp.ui.composables` — shared app-level Composables: `AppBottomNav`/`AppBottomNavPage` (`AppBottomNav.kt`) and `AppTopBar` (`AppTopBar.kt`, title/actions adapt to the selected page).
-- `dev.ayanw.journalapp.ui.pages` — bottom-nav destination pages: `CalendarPage`, `SettingsPage`, and `WorkInProgressPage` placeholder.
-- `dev.ayanw.journalapp.ui.composables.journal` — journal UI Composables: `JournalWall` (reverse-scrolling grouped timeline with date boundaries), `JournalEntryRow`, `JournalDateSeparator`, and `JournalEntryInput` (with `SubmitButton`, `MoodPicker`, and entry length/mood limits).
-- `dev.ayanw.journalapp.ui.theme` — Material3 theme: `Color.kt` palette values, `Theme.kt` `JournalappTheme` (dynamic color on Android 12+), and `Type.kt` typography.
-- `dev.ayanw.journalapp.util` — domain/non-UI helpers: `MoodList` enum (10 moods, IDs, icons, labels), `DummyEntries.kt` (`loadDummyEntries` JSON parser/validator and `groupEntriesByDate`), and `InstantExt.kt` (`Instant` to `LocalDate`/`LocalDateTime` extensions).
-- `dev.ayanw.journalapp.util.db` — Room persistence: `JournalEntry` entity, `JournalEntryDao` (observe active/bookmarked/trash, insert/update/delete, soft-delete/restore/bookmark, purge), `JournalDatabase` singleton, and `Converters` type converters.
+- `dev.ayanw.interlude` — `MainActivity`; hosts the Compose app scaffold, owns `JournalDatabase`, loads debug dummy entries, and wires the top bar, journal wall, and entry composer.
+- `dev.ayanw.interlude.ui.composables` — shared app-level Composables: `AppBottomNav`/`AppBottomNavPage` (`AppBottomNav.kt`) and `AppTopBar` (`AppTopBar.kt`, title/actions adapt to the selected page).
+- `dev.ayanw.interlude.ui.pages` — bottom-nav destination pages: `CalendarPage`, `SettingsPage`, and `WorkInProgressPage` placeholder.
+- `dev.ayanw.interlude.ui.composables.journal` — journal UI Composables: `JournalWall` (reverse-scrolling grouped timeline with date boundaries), `JournalEntryRow`, `JournalDateSeparator`, and `JournalEntryInput` (with `SubmitButton`, `MoodPicker`, and entry length/mood limits).
+- `dev.ayanw.interlude.ui.theme` — Material3 theme: `Color.kt` palette values, `Theme.kt` `InterludeTheme` (dynamic color on Android 12+), and `Type.kt` typography.
+- `dev.ayanw.interlude.util` — domain/non-UI helpers: `MoodList` enum (10 moods, IDs, icons, labels), `DummyEntries.kt` (`loadDummyEntries` JSON parser/validator and `groupEntriesByDate`), and `InstantExt.kt` (`Instant` to `LocalDate`/`LocalDateTime` extensions).
+- `dev.ayanw.interlude.util.db` — Room persistence: `JournalEntry` entity, `JournalEntryDao` (observe active/bookmarked/trash, insert/update/delete, soft-delete/restore/bookmark, purge), `JournalDatabase` singleton, and `Converters` type converters.
 
 ## Build & test
 
@@ -35,7 +35,7 @@ Use the Gradle wrapper (Gradle 9.6.0, AGP 9.5.3, Kotlin 2.2.10):
 Single unit test:
 
 ```bash
-./gradlew testDebugUnitTest --tests "dev.ayanw.journalapp.ExampleUnitTest"
+./gradlew testDebugUnitTest --tests "dev.ayanw.interlude.ExampleUnitTest"
 ```
 
 ## Toolchain constraints

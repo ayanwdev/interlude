@@ -1,0 +1,52 @@
+package dev.ayanw.interlude.ui.composables
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppTopBar(
+    selectedPage: AppBottomNavPage,
+    onSearchClick: () -> Unit = {},
+    onBookmarksClick: () -> Unit = {},
+) {
+    TopAppBar(
+        title = { Text(text = selectedPage.title()) },
+        actions = {
+            if (selectedPage == AppBottomNavPage.Journal) {
+                IconButton(onClick = onSearchClick) {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = "Search",
+                    )
+                }
+                IconButton(onClick = onBookmarksClick) {
+                    Icon(
+                        imageVector = Icons.Outlined.BookmarkBorder,
+                        contentDescription = "Bookmarks",
+                    )
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun AppBottomNavPage.title(): String =
+    when (this) {
+        AppBottomNavPage.Journal -> remember { LocalDate.now().format(TITLE_DATE_FORMATTER) }
+        AppBottomNavPage.Calendar, AppBottomNavPage.Settings -> label
+    }
+
+private val TITLE_DATE_FORMATTER = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.ENGLISH)
