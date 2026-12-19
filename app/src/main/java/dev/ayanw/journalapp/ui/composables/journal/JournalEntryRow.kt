@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,7 +34,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.db.JournalEntry
 import dev.ayanw.journalapp.util.toLocalDateTime
 import java.time.format.DateTimeFormatter
@@ -99,7 +100,7 @@ fun JournalEntryRow(
                         end = Offset(x, size.height),
                         strokeWidth = 1.5.dp.toPx(),
                     )
-                }.padding(vertical = 16.dp),
+                }.padding(vertical = 10.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -112,7 +113,7 @@ fun JournalEntryRow(
                 ) {
                     if (entry.bookmarked) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_bookmark_fill),
+                            imageVector = Icons.Filled.Bookmark,
                             contentDescription = "Bookmarked",
                             modifier = Modifier.size(18.dp),
                             tint = markerColor,

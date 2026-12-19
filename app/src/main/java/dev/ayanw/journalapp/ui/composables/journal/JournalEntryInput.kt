@@ -30,6 +30,9 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -112,6 +115,7 @@ fun JournalEntryInput(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+//                        .background(MaterialTheme.colorScheme.onErrorContainer)
                         .padding(top = 10.dp, end = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.Bottom,
             ) {
@@ -225,10 +229,7 @@ fun SubmitButton(
             label = "submitIcon",
         ) { editing ->
             Icon(
-                painter =
-                    painterResource(
-                        if (editing) R.drawable.ic_floppy else R.drawable.ic_arrow,
-                    ),
+                imageVector = if (editing) Icons.Filled.Save else Icons.Filled.ArrowUpward,
                 contentDescription = if (editing) "Save changes" else "Submit journal entry",
                 tint = tint,
             )

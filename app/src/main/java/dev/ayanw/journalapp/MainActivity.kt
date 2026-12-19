@@ -18,14 +18,20 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import dev.ayanw.journalapp.ui.JournalViewModel
-import dev.ayanw.journalapp.ui.composables.JournalTopBar
+import dev.ayanw.journalapp.ui.composables.AppBottomNav
+import dev.ayanw.journalapp.ui.composables.AppBottomNavPage
+import dev.ayanw.journalapp.ui.composables.AppTopBar
 import dev.ayanw.journalapp.ui.composables.journal.JournalEntryInput
 import dev.ayanw.journalapp.ui.composables.journal.JournalWall
+import dev.ayanw.journalapp.ui.pages.CalendarPage
+import dev.ayanw.journalapp.ui.pages.SettingsPage
 import dev.ayanw.journalapp.ui.theme.JournalappTheme
 import dev.ayanw.journalapp.util.actions.ActionEvent
 import dev.ayanw.journalapp.util.groupEntriesByDate
@@ -43,6 +49,7 @@ class MainActivity : ComponentActivity() {
                     viewModel.entries.collectAsState(initial = emptyList())
                 val snackbarHostState = remember { SnackbarHostState() }
                 val editingEntry = viewModel.editingEntry
+                var selectedPage by remember { mutableStateOf(AppBottomNavPage.Journal) }
 
                 BackHandler(enabled = editingEntry != null) {
                     viewModel.cancelEdit()
@@ -81,8 +88,12 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    topBar = {
-                        JournalTopBar { }
+                    topBar = { AppTopBar(selectedPage = selectedPage) },
+                    bottomBar = {
+                        AppBottomNav(
+                            selectedPage = selectedPage,
+                            onPageSelected = { selectedPage = it },
+                        )
                     },
                     snackbarHost = {
                         SnackbarHost(hostState = snackbarHostState)
@@ -96,29 +107,45 @@ class MainActivity : ComponentActivity() {
                                 .consumeWindowInsets(innerPadding)
                                 .imePadding(),
                     ) {
-                        JournalWall(
-                            entriesByDate = groupEntriesByDate(journalEntries),
-                            viewModel = viewModel,
-                            modifier = Modifier.weight(1f),
-                        )
-                        JournalEntryInput(
-                            onSubmit = { entry ->
-                                val editing = viewModel.editingEntry
-                                if (editing != null) {
-                                    viewModel.update(editing, entry.content, entry.moodList)
-                                } else {
-                                    viewModel.insert(entry)
-                                }
-                            },
-                            modifier =
-                                Modifier.padding(
-                                    start = 16.dp,
-                                    end = 16.dp,
-                                    bottom = 8.dp,
-                                ),
-                            editingEntry = editingEntry,
-                            onCancel = viewModel::cancelEdit,
-                        )
+                        when (selectedPage) {
+                            AppBottomNavPage.Journal -> {
+                                JournalWall(
+                                    entriesByDate = groupEntriesByDate(journalEntries),
+                                    viewModel = viewModel,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                JournalEntryInput(
+                                    onSubmit = { entry ->
+                                        val editing = viewModel.editingEntry
+                                        if (editing != null) {
+                                            viewModel.update(
+                                                editing,
+                                                entry.content,
+                                                entry.moodList,
+                                            )
+                                        } else {
+                                            viewModel.insert(entry)
+                                        }
+                                    },
+                                    modifier =
+                                        Modifier.padding(
+                                            start = 10.dp,
+                                            end = 10.dp,
+                                            bottom = 10.dp,
+                                        ),
+                                    editingEntry = editingEntry,
+                                    onCancel = viewModel::cancelEdit,
+                                )
+                            }
+
+                            AppBottomNavPage.Calendar -> {
+                                CalendarPage(modifier = Modifier.weight(1f))
+                            }
+
+                            AppBottomNavPage.Settings -> {
+                                SettingsPage(modifier = Modifier.weight(1f))
+                            }
+                        }
                     }
                 }
             }
@@ -126,8 +153,9 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        // @Suppress("ktlint:standard:property-naming")
         // var SHOW_DUMMY_ENTRIES: Boolean = BuildConfig.DEBUG
         @Suppress("ktlint:standard:property-naming")
-        var SHOW_DUMMY_ENTRIES: Boolean = false
+        var SHOW_DUMMY_ENTRIES: Boolean = true
     }
 }

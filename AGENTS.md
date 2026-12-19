@@ -14,7 +14,8 @@ Application ID/namespace: `dev.ayanw.journalapp`.
 ### Packages
 
 - `dev.ayanw.journalapp` — `MainActivity`; hosts the Compose app scaffold, owns `JournalDatabase`, loads debug dummy entries, and wires the top bar, journal wall, and entry composer.
-- `dev.ayanw.journalapp.ui.composables` — shared app-level Composables: `JournalTopBar` (`AppTopBar.kt`).
+- `dev.ayanw.journalapp.ui.composables` — shared app-level Composables: `AppBottomNav`/`AppBottomNavPage` (`AppBottomNav.kt`) and `AppTopBar` (`AppTopBar.kt`, title/actions adapt to the selected page).
+- `dev.ayanw.journalapp.ui.pages` — bottom-nav destination pages: `CalendarPage`, `SettingsPage`, and `WorkInProgressPage` placeholder.
 - `dev.ayanw.journalapp.ui.composables.journal` — journal UI Composables: `JournalWall` (reverse-scrolling grouped timeline with date boundaries), `JournalEntryRow`, `JournalDateSeparator`, and `JournalEntryInput` (with `SubmitButton`, `MoodPicker`, and entry length/mood limits).
 - `dev.ayanw.journalapp.ui.theme` — Material3 theme: `Color.kt` palette values, `Theme.kt` `JournalappTheme` (dynamic color on Android 12+), and `Type.kt` typography.
 - `dev.ayanw.journalapp.util` — domain/non-UI helpers: `MoodList` enum (10 moods, IDs, icons, labels), `DummyEntries.kt` (`loadDummyEntries` JSON parser/validator and `groupEntriesByDate`), and `InstantExt.kt` (`Instant` to `LocalDate`/`LocalDateTime` extensions).

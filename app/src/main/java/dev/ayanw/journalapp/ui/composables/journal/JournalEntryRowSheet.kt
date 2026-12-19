@@ -10,6 +10,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.BookmarkRemove
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.DataObject
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -21,11 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import dev.ayanw.journalapp.R
 import dev.ayanw.journalapp.util.db.JournalEntry
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,10 +45,7 @@ fun JournalEntryRowSheet(
     modifier: Modifier = Modifier,
 ) {
     val bookmarked = entry.bookmarked
-    val bookmarkIcon =
-        rememberVectorPainter(
-            if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-        )
+    val bookmarkIcon = if (bookmarked) Icons.Filled.BookmarkRemove else Icons.Outlined.BookmarkAdd
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -58,17 +59,17 @@ fun JournalEntryRowSheet(
                     .padding(bottom = 16.dp),
         ) {
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_edit),
+                icon = Icons.Filled.Edit,
                 label = "Edit",
                 onClick = onEdit,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_copy),
+                icon = Icons.Filled.ContentCopy,
                 label = "Copy Text",
                 onClick = onCopyText,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_copy_json),
+                icon = Icons.Filled.DataObject,
                 label = "Copy as JSON",
                 onClick = onCopyJson,
             )
@@ -76,10 +77,10 @@ fun JournalEntryRowSheet(
                 icon = bookmarkIcon,
                 label = if (bookmarked) "Remove bookmark" else "Bookmark",
                 onClick = onToggleBookmark,
-                tint = if (bookmarked) MaterialTheme.colorScheme.primary else null,
+                tint = if (bookmarked) MaterialTheme.colorScheme.error else null,
             )
             SheetActionRow(
-                icon = painterResource(R.drawable.ic_delete),
+                icon = Icons.Filled.Delete,
                 label = "Delete",
                 onClick = onDelete,
                 tint = MaterialTheme.colorScheme.error,
@@ -90,7 +91,7 @@ fun JournalEntryRowSheet(
 
 @Composable
 private fun SheetActionRow(
-    icon: Painter,
+    icon: ImageVector,
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -107,7 +108,7 @@ private fun SheetActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = icon,
+            imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(22.dp),
             tint = contentColor,
