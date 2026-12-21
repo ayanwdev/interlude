@@ -9,9 +9,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -34,10 +36,13 @@ fun JournalWall(
     entriesByDate: Map<LocalDate, List<JournalEntry>>,
     viewModel: JournalViewModel,
     modifier: Modifier = Modifier,
+    hasMore: Boolean = false,
+    onLoadMore: () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
     var selectedEntry by remember { mutableStateOf<JournalEntry?>(null) }
     val editingEntry = viewModel.editingEntry
+    val currentOnLoadMore by rememberUpdatedState(onLoadMore)
     val timeline =
         entriesByDate.toSortedMap().flatMap { (date, entries) ->
             buildList {
@@ -47,11 +52,31 @@ fun JournalWall(
                 }
             }
         }
-    val entryCount = entriesByDate.values.sumOf { it.size }
+    val newestEntryId =
+        timeline
+            .asReversed()
+            .filterIsInstance<TimelineItem.EntryRow>()
+            .firstOrNull()
+            ?.entry
+            ?.id
+    val shouldLoadMore by remember {
+        derivedStateOf {
+            val layoutInfo = listState.layoutInfo
+            val lastVisibleIndex = layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
+            layoutInfo.totalItemsCount > 0 &&
+                lastVisibleIndex >= layoutInfo.totalItemsCount - 3
+        }
+    }
 
-    LaunchedEffect(entryCount) {
-        if (entryCount > 0) {
+    LaunchedEffect(newestEntryId) {
+        if (newestEntryId != null) {
             listState.animateScrollToItem(0)
+        }
+    }
+
+    LaunchedEffect(shouldLoadMore, hasMore) {
+        if (shouldLoadMore && hasMore) {
+            currentOnLoadMore()
         }
     }
 

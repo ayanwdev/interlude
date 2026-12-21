@@ -10,17 +10,37 @@ import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.actions.EntryActions
 import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
+@OptIn(ExperimentalCoroutinesApi::class, ExperimentalTime::class)
 class JournalViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
     private val dao = JournalDatabase.getInstance(application).journalEntryDao()
     val actions = EntryActions(application, dao)
-    val entries: Flow<List<JournalEntry>> = dao.observeAll()
+    private val limit = MutableStateFlow(PAGE_SIZE)
+    val entries: StateFlow<List<JournalEntry>> =
+        limit
+            .flatMapLatest { dao.observeRecent(it) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val hasMore: StateFlow<Boolean> =
+        combine(entries, dao.observeCount()) { list, total -> list.size < total }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun loadMore() {
+        if (!hasMore.value) return
+        limit.update { it + PAGE_SIZE }
+    }
 
     var editingEntry by mutableStateOf<JournalEntry?>(null)
         private set
@@ -77,5 +97,9 @@ class JournalViewModel(
     ) = viewModelScope.launch {
         actions.update(entry, content, moods)
         clearEditing()
+    }
+
+    companion object {
+        const val PAGE_SIZE = 33
     }
 }

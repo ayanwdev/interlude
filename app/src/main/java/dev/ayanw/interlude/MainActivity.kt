@@ -5,27 +5,37 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import dev.ayanw.interlude.ui.JournalViewModel
 import dev.ayanw.interlude.ui.composables.AppBottomNav
+import dev.ayanw.interlude.ui.composables.AppBottomNavContent
 import dev.ayanw.interlude.ui.composables.AppBottomNavPage
 import dev.ayanw.interlude.ui.composables.AppTopBar
 import dev.ayanw.interlude.ui.composables.journal.JournalEntryInput
@@ -36,7 +46,12 @@ import dev.ayanw.interlude.ui.theme.InterludeTheme
 import dev.ayanw.interlude.util.actions.ActionEvent
 import dev.ayanw.interlude.util.groupEntriesByDate
 import dev.ayanw.interlude.util.loadDummyEntries
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,9 +62,12 @@ class MainActivity : ComponentActivity() {
             InterludeTheme {
                 val journalEntries by
                     viewModel.entries.collectAsState(initial = emptyList())
+                val hasMore by viewModel.hasMore.collectAsState(initial = false)
+                val scope = rememberCoroutineScope()
+                var isLoadingMore by remember { mutableStateOf(false) }
                 val snackbarHostState = remember { SnackbarHostState() }
                 val editingEntry = viewModel.editingEntry
-                var selectedPage by remember { mutableStateOf(AppBottomNavPage.Journal) }
+                var selectedPage by rememberSaveable { mutableStateOf(AppBottomNavPage.Journal) }
 
                 BackHandler(enabled = editingEntry != null) {
                     viewModel.cancelEdit()
@@ -107,43 +125,99 @@ class MainActivity : ComponentActivity() {
                                 .consumeWindowInsets(innerPadding)
                                 .imePadding(),
                     ) {
-                        when (selectedPage) {
-                            AppBottomNavPage.Journal -> {
-                                JournalWall(
-                                    entriesByDate = groupEntriesByDate(journalEntries),
-                                    viewModel = viewModel,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                JournalEntryInput(
-                                    onSubmit = { entry ->
-                                        val editing = viewModel.editingEntry
-                                        if (editing != null) {
-                                            viewModel.update(
-                                                editing,
-                                                entry.content,
-                                                entry.moodList,
+                        AppBottomNavContent(
+                            selectedPage = selectedPage,
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth(),
+                        ) { page ->
+                            when (page) {
+                                AppBottomNavPage.Journal -> {
+                                    Column(modifier = Modifier.fillMaxSize()) {
+                                        Box(
+                                            modifier =
+                                                Modifier
+                                                    .weight(1f)
+                                                    .fillMaxWidth(),
+                                        ) {
+                                            JournalWall(
+                                                entriesByDate = groupEntriesByDate(journalEntries),
+                                                viewModel = viewModel,
+                                                hasMore = hasMore,
+                                                onLoadMore = {
+                                                    if (!isLoadingMore && viewModel.hasMore.value) {
+                                                        isLoadingMore = true
+                                                        scope.launch {
+                                                            delay(300.milliseconds)
+                                                            if (viewModel.hasMore.value) {
+                                                                val previousSize =
+                                                                    viewModel.entries.value.size
+                                                                viewModel.loadMore()
+                                                                withTimeoutOrNull(
+                                                                    1_000.milliseconds,
+                                                                ) {
+                                                                    viewModel.entries.first {
+                                                                        it.size != previousSize
+                                                                    }
+                                                                }
+                                                            }
+                                                            isLoadingMore = false
+                                                        }
+                                                    }
+                                                },
+                                                modifier = Modifier.fillMaxSize(),
                                             )
-                                        } else {
-                                            viewModel.insert(entry)
+                                            if (isLoadingMore) {
+                                                Surface(
+                                                    modifier =
+                                                        Modifier
+                                                            .align(Alignment.TopCenter)
+                                                            .padding(top = 12.dp),
+                                                    shape = CircleShape,
+                                                    color =
+                                                        MaterialTheme.colorScheme
+                                                            .surfaceContainerHigh,
+                                                    shadowElevation = 2.dp,
+                                                ) {
+                                                    CircularProgressIndicator(
+                                                        modifier = Modifier.padding(12.dp),
+                                                    )
+                                                }
+                                            }
                                         }
-                                    },
-                                    modifier =
-                                        Modifier.padding(
-                                            start = 10.dp,
-                                            end = 10.dp,
-                                            bottom = 10.dp,
-                                        ),
-                                    editingEntry = editingEntry,
-                                    onCancel = viewModel::cancelEdit,
-                                )
-                            }
+                                        JournalEntryInput(
+                                            onSubmit = { entry ->
+                                                val editing = viewModel.editingEntry
+                                                if (editing != null) {
+                                                    viewModel.update(
+                                                        editing,
+                                                        entry.content,
+                                                        entry.moodList,
+                                                    )
+                                                } else {
+                                                    viewModel.insert(entry)
+                                                }
+                                            },
+                                            modifier =
+                                                Modifier.padding(
+                                                    start = 10.dp,
+                                                    end = 10.dp,
+                                                    bottom = 10.dp,
+                                                ),
+                                            editingEntry = editingEntry,
+                                            onCancel = viewModel::cancelEdit,
+                                        )
+                                    }
+                                }
 
-                            AppBottomNavPage.Calendar -> {
-                                CalendarPage(modifier = Modifier.weight(1f))
-                            }
+                                AppBottomNavPage.Calendar -> {
+                                    CalendarPage(modifier = Modifier.fillMaxSize())
+                                }
 
-                            AppBottomNavPage.Settings -> {
-                                SettingsPage(modifier = Modifier.weight(1f))
+                                AppBottomNavPage.Settings -> {
+                                    SettingsPage(modifier = Modifier.fillMaxSize())
+                                }
                             }
                         }
                     }
@@ -156,6 +230,6 @@ class MainActivity : ComponentActivity() {
         // @Suppress("ktlint:standard:property-naming")
         // var SHOW_DUMMY_ENTRIES: Boolean = BuildConfig.DEBUG
         @Suppress("ktlint:standard:property-naming")
-        var SHOW_DUMMY_ENTRIES: Boolean = false
+        var SHOW_DUMMY_ENTRIES: Boolean = true
     }
 }

@@ -1,42 +1,2609 @@
 [
-{"content":"Tea, open window, no hurry ☕","moodList":["CALM"],"createdAt":"2026-12-09T06:37:42.813Z","updatedAt":"2026-12-09T06:37:42.813Z","deletedAt":null,"bookmarked":false,"id":1},
-{"content":"Short list today: class, laundry, code.","moodList":["GOOD"],"createdAt":"2026-12-09T08:08:19.264Z","updatedAt":"2026-12-09T08:08:19.264Z","deletedAt":null,"bookmarked":false,"id":2},
-{"content":"Bus was packed. Listened to one album on the way 🎧","moodList":["OKAY"],"createdAt":"2026-12-09T09:27:51.097Z","updatedAt":"2026-12-09T09:27:51.097Z","deletedAt":null,"bookmarked":false,"id":3},
-{"content":"The lecture ran long, but the last twenty minutes were worth it. We talked about how words drift in meaning over centuries, and I didn't check the clock once.","moodList":["GOOD","TIRED"],"createdAt":"2026-12-09T13:13:34.728Z","updatedAt":"2026-12-09T13:13:34.728Z","deletedAt":null,"bookmarked":false,"id":4},
-{"content":"Fixed that *annoying* layout bug. It was one missing modifier 🎉","moodList":["GREAT"],"createdAt":"2026-12-09T22:11:07.452Z","updatedAt":"2026-12-09T22:11:07.452Z","deletedAt":null,"bookmarked":false,"id":5},
-{"content":"Slept badly. Being gentle with myself today.","moodList":["TIRED"],"createdAt":"2026-12-10T07:53:26.681Z","updatedAt":"2026-12-10T07:53:26.681Z","deletedAt":null,"bookmarked":false,"id":6},
-{"content":"Presentation is tomorrow and the slides are only half done. I keep opening the file, moving one box, and closing it again. New plan: finish the outline first and make it pretty later.","moodList":["ANXIOUS"],"createdAt":"2026-12-10T11:17:43.309Z","updatedAt":"2026-12-10T11:17:43.309Z","deletedAt":null,"bookmarked":false,"id":7},
-{"content":"Slides done. Rehearsed twice ✅","moodList":["CALM","GOOD"],"createdAt":"2026-12-10T17:48:56.574Z","updatedAt":"2026-12-10T17:48:56.574Z","deletedAt":null,"bookmarked":false,"id":8},
-{"content":"Internet died in the middle of a download 😤","moodList":["ANGRY"],"createdAt":"2026-12-10T20:32:12.836Z","updatedAt":"2026-12-10T20:32:12.836Z","deletedAt":null,"bookmarked":false,"id":9},
-{"content":"The house is quiet and the lamp is warm. Reading a few pages, then sleep 🌙","moodList":["CALM"],"createdAt":"2026-12-10T23:07:38.491Z","updatedAt":"2026-12-10T23:07:38.491Z","deletedAt":null,"bookmarked":false,"id":10},
-{"content":"The presentation went fine. My voice shook a little for the first minute, then settled. Someone asked a question I actually knew the answer to, and the teacher nodded. I spent three days worrying about something that took ten minutes. I'd like to remember that next time, though I probably won't. Treating myself to something fried on the way home 🍟","moodList":["GREAT","CALM"],"createdAt":"2026-12-11T12:03:05.217Z","updatedAt":"2026-12-11T12:03:05.217Z","deletedAt":null,"bookmarked":false,"id":11},
-{"content":"Long walk, no destination 🍂","moodList":["CALM"],"createdAt":"2026-12-11T16:36:47.603Z","updatedAt":"2026-12-11T16:36:47.603Z","deletedAt":null,"bookmarked":false,"id":12},
-{"content":"Tried a new recipe. It was... edible 😅","moodList":["OKAY"],"createdAt":"2026-12-11T20:08:29.934Z","updatedAt":"2026-12-11T20:08:29.934Z","deletedAt":null,"bookmarked":false,"id":13},
-{"content":"Scrolled for an hour without noticing. Putting the phone across the room.","moodList":["LOW"],"createdAt":"2026-12-11T23:26:14.358Z","updatedAt":"2026-12-11T23:26:14.358Z","deletedAt":null,"bookmarked":false,"id":14},
-{"content":"Cleaned the desk ✨","moodList":["GOOD"],"createdAt":"2026-12-12T10:18:52.176Z","updatedAt":"2026-12-12T10:18:52.176Z","deletedAt":null,"bookmarked":false,"id":15},
-{"content":"Plan for the afternoon:\n- revise phonetics notes\n- reply to messages\n- water the plants 🪴\n- stretch at least once\nIf only two get done, that still counts.","moodList":["OKAY"],"createdAt":"2026-12-12T12:57:33.645Z","updatedAt":"2026-12-12T12:57:33.645Z","deletedAt":null,"bookmarked":false,"id":16},
-{"content":"Power cut. Sitting by the window, watching the sky turn orange 🌇","moodList":["CALM","TIRED"],"createdAt":"2026-12-12T17:29:08.782Z","updatedAt":"2026-12-12T17:29:08.782Z","deletedAt":null,"bookmarked":false,"id":17},
-{"content":"An old friend messaged out of nowhere and we talked for almost two hours. We covered school memories, bad haircuts, and that one teacher who never remembered anyone's name. It felt like no time had passed at all. I didn't realise how much I'd missed laughing like that 🥹","moodList":["GREAT"],"createdAt":"2026-12-12T21:46:21.419Z","updatedAt":"2026-12-12T21:46:21.419Z","deletedAt":null,"bookmarked":false,"id":18},
-{"content":"Missing home food tonight. Nothing tastes quite like it.","moodList":["SAD"],"createdAt":"2026-12-12T23:03:44.908Z","updatedAt":"2026-12-12T23:03:44.908Z","deletedAt":null,"bookmarked":false,"id":19},
-{"content":"Quiet morning. Sunlight on the floor, a cat asleep on the wall outside 🐈","moodList":["CALM"],"createdAt":"2026-12-13T09:04:17.531Z","updatedAt":"2026-12-13T09:04:17.531Z","deletedAt":null,"bookmarked":false,"id":20},
-{"content":"Two hours on a bug that turned out to be a typo.","moodList":["ANGRY","TIRED"],"createdAt":"2026-12-13T14:31:59.267Z","updatedAt":"2026-12-13T14:31:59.267Z","deletedAt":null,"bookmarked":false,"id":21},
-{"content":"Break. Stretch, water, back to it 💧","moodList":[],"createdAt":"2026-12-13T16:03:23.704Z","updatedAt":"2026-12-13T16:03:23.704Z","deletedAt":null,"bookmarked":false,"id":22},
-{"content":"Sketched some icon ideas. Most are clumsy, but two are promising: a small notebook with a folded corner, and a single dot sitting on a line. The dot one is so simple that I almost threw it out. Keeping both for now ✏️","moodList":["GOOD"],"createdAt":"2026-12-13T18:16:48.125Z","updatedAt":"2026-12-13T18:16:48.125Z","deletedAt":null,"bookmarked":false,"id":23},
-{"content":"Rain all evening. Not much energy, and that's alright. Blanket, soft music, nothing else 🌧️","moodList":["LOW","TIRED"],"createdAt":"2026-12-13T21:19:36.893Z","updatedAt":"2026-12-13T21:19:36.893Z","deletedAt":null,"bookmarked":false,"id":24},
-{"content":"Got the assignment back. Lower than I hoped.","moodList":["BAD"],"createdAt":"2026-12-14T11:43:11.346Z","updatedAt":"2026-12-14T11:43:11.346Z","deletedAt":null,"bookmarked":false,"id":25},
-{"content":"Read the feedback properly this time. It's fair. My argument was fine but I buried it under too many examples, and the conclusion just repeated the introduction. Both of those are fixable. I'm writing them on a sticky note so the next one starts better 📝","moodList":["OKAY","CALM"],"createdAt":"2026-12-14T13:01:57.622Z","updatedAt":"2026-12-14T13:01:57.622Z","deletedAt":null,"bookmarked":false,"id":26},
-{"content":"Library session with the phone on silent. Got through two chapters and made notes I can actually read. There's something about other people quietly working that makes it easier to stay put. Nobody talks, nobody needs anything, the fans hum overhead, and the afternoon just passes. I packed up only because they started switching off the lights at the far end. I want to do this at least twice a week. Writing that here so I can't pretend I never said it 📚","moodList":["GOOD"],"createdAt":"2026-12-14T17:33:24.759Z","updatedAt":"2026-12-14T17:33:24.759Z","deletedAt":null,"bookmarked":false,"id":27},
-{"content":"Street food on the way back. Worth it 🌶️","moodList":["GREAT"],"createdAt":"2026-12-14T19:07:42.188Z","updatedAt":"2026-12-14T19:07:42.188Z","deletedAt":null,"bookmarked":false,"id":28},
-{"content":"Too many tabs open, in the browser and in my head.","moodList":["ANXIOUS","TIRED"],"createdAt":"2026-12-14T23:41:53.847Z","updatedAt":"2026-12-14T23:41:53.847Z","deletedAt":null,"bookmarked":false,"id":29},
-{"content":"A slow start. I made tea and forgot it until it went cold, then made another and forgot that one too. Eventually I sat down, sorted my notes, answered two emails, and began the reading I'd been putting off all week. Halfway through I got distracted comparing fonts, which is a trap I fall into often. Still, the reading is half done, the notes are in order, and the rest of the day looks manageable. Tomorrow me: start at page fourteen, and drink the tea while it's hot 🍵","moodList":["GOOD","CALM"],"createdAt":"2026-12-15T09:23:16.505Z","updatedAt":"2026-12-15T09:23:16.505Z","deletedAt":null,"bookmarked":false,"id":30},
-{"content":"Stuck in traffic. Again 🚗","moodList":["ANGRY"],"createdAt":"2026-12-15T10:41:39.271Z","updatedAt":"2026-12-15T10:41:39.271Z","deletedAt":null,"bookmarked":false,"id":31},
-{"content":"Class cancelled. Free afternoon! 🥳","moodList":["GREAT"],"createdAt":"2026-12-15T12:27:08.936Z","updatedAt":"2026-12-15T12:27:08.936Z","deletedAt":null,"bookmarked":false,"id":32},
-{"content":"Short nap turned into a long one 😴","moodList":["TIRED"],"createdAt":"2026-12-15T17:04:51.662Z","updatedAt":"2026-12-15T17:04:51.662Z","deletedAt":null,"bookmarked":false,"id":33},
-{"content":"Headache. Closing the laptop early. The work will still be there tomorrow, and I'll meet it better after some rest.","moodList":["BAD","TIRED"],"createdAt":"2026-12-15T21:02:28.394Z","updatedAt":"2026-12-15T21:02:28.394Z","deletedAt":null,"bookmarked":false,"id":34},
-{"content":"Woke up lighter. Fresh start 🌱","moodList":["GOOD"],"createdAt":"2026-12-16T07:33:45.718Z","updatedAt":"2026-12-16T07:33:45.718Z","deletedAt":null,"bookmarked":false,"id":35},
-{"content":"A little thank-you to past me for charging the phone, packing the bag, and leaving a clean cup by the kettle. Small things, but the morning felt kind because of them 🤍","moodList":["CALM","GOOD"],"createdAt":"2026-12-16T08:16:52.153Z","updatedAt":"2026-12-16T08:16:52.153Z","deletedAt":null,"bookmarked":false,"id":36},
-{"content":"Waiting on a reply and checking far too often 👀","moodList":["ANXIOUS"],"createdAt":"2026-12-16T09:18:27.839Z","updatedAt":"2026-12-16T09:18:27.839Z","deletedAt":null,"bookmarked":false,"id":37},
-{"content":"ok","moodList":["OKAY"],"createdAt":"2026-12-16T10:04:09.246Z","updatedAt":"2026-12-16T10:04:09.246Z","deletedAt":null,"bookmarked":false,"id":38},
-{"content":"Plans got cancelled. I was looking forward to it more than I let on. It's okay to be a bit disappointed. I'll put the nice shirt back and find something small to enjoy instead.","moodList":["SAD","LOW"],"createdAt":"2026-12-16T11:12:56.577Z","updatedAt":"2026-12-16T11:12:56.577Z","deletedAt":null,"bookmarked":false,"id":39},
-{"content":"Note to self, softly: you don't have to finish everything today. You showed up, you tried, you ate something, you drank some water. Some days are for big leaps and some are for tiny steps, and both move you forward. The unread pages aren't angry with you. The messages can wait an hour. Close your eyes for a minute, let your shoulders drop, and take one slow breath. There. Now pick just one gentle thing, do only that, and let it be enough for tonight 🕯️","moodList":["CALM"],"createdAt":"2026-12-16T12:03:31.802Z","updatedAt":"2026-12-16T12:03:31.802Z","deletedAt":null,"bookmarked":false,"id":40}
+  {
+    "content": "Tea, open window, no hurry ☕",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-09T06:37:42.813Z",
+    "updatedAt": "2026-12-09T06:37:42.813Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 1
+  },
+  {
+    "content": "Tea first, emails later.",
+    "moodList": [],
+    "createdAt": "2026-12-09T07:26:40.000Z",
+    "updatedAt": "2026-12-09T07:26:40.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 41
+  },
+  {
+    "content": "Short list today: class, laundry, code.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-09T08:08:19.264Z",
+    "updatedAt": "2026-12-09T08:08:19.264Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 2
+  },
+  {
+    "content": "One small thing at a time.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-09T08:29:19.000Z",
+    "updatedAt": "2026-12-09T08:29:19.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 50
+  },
+  {
+    "content": "Bus was packed. Listened to one album on the way 🎧",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-09T09:27:51.097Z",
+    "updatedAt": "2026-12-09T09:27:51.097Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 3
+  },
+  {
+    "content": "Dinner with everyone at home.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-09T09:33:51.000Z",
+    "updatedAt": "2026-12-09T09:33:51.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 42
+  },
+  {
+    "content": "Sunset caught me by surprise.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-09T10:36:30.000Z",
+    "updatedAt": "2026-12-09T10:36:30.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 51
+  },
+  {
+    "content": "I took the longer route and found a little bookshop I had never noticed.",
+    "moodList": [
+      "ANXIOUS",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-09T11:40:02.000Z",
+    "updatedAt": "2026-12-09T11:40:02.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 43
+  },
+  {
+    "content": "A short call with my cousin turned into a very good catch-up.",
+    "moodList": [],
+    "createdAt": "2026-12-09T12:43:41.000Z",
+    "updatedAt": "2026-12-09T12:43:41.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 52
+  },
+  {
+    "content": "The lecture ran long, but the last twenty minutes were worth it. We talked about how words drift in meaning over centuries, and I didn't check the clock once.",
+    "moodList": [
+      "GOOD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-09T13:13:34.728Z",
+    "updatedAt": "2026-12-09T13:13:34.728Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 4
+  },
+  {
+    "content": "We traded playlists after class and I found a few songs to keep.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-09T13:47:13.000Z",
+    "updatedAt": "2026-12-09T13:47:13.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 44
+  },
+  {
+    "content": "I stretched between tasks instead of waiting until my back hurt.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-09T14:50:52.000Z",
+    "updatedAt": "2026-12-09T14:50:52.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 53
+  },
+  {
+    "content": "The sky changed colour while I was waiting for the kettle to boil.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-09T15:54:24.000Z",
+    "updatedAt": "2026-12-09T15:54:24.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 45
+  },
+  {
+    "content": "I put on an old album while cleaning and ended up singing along.",
+    "moodList": [
+      "BAD",
+      "SAD"
+    ],
+    "createdAt": "2026-12-09T16:57:03.000Z",
+    "updatedAt": "2026-12-09T16:57:03.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 54
+  },
+  {
+    "content": "We found a table by the window and stayed there talking after lunch.",
+    "moodList": [],
+    "createdAt": "2026-12-09T17:01:35.000Z",
+    "updatedAt": "2026-12-09T17:01:35.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 46
+  },
+  {
+    "content": "I got through the errands faster once I stopped checking my phone between them.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-09T18:04:14.000Z",
+    "updatedAt": "2026-12-09T18:04:14.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 55
+  },
+  {
+    "content": "I went to the library planning to stay for half an hour, then got absorbed in the reading. The quiet helped me focus, and I left with notes that actually make sense. I should do this more often 📚",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-09T19:08:46.000Z",
+    "updatedAt": "2026-12-09T19:08:46.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 47
+  },
+  {
+    "content": "The power went out for a little while in the evening. We opened the windows, sat near the balcony, and talked instead of reaching for our phones. It was inconvenient, but the quiet ended up being a nice surprise.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-09T21:15:57.000Z",
+    "updatedAt": "2026-12-09T21:15:57.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 48
+  },
+  {
+    "content": "Fixed that *annoying* layout bug. It was one missing modifier 🎉",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-09T22:11:07.452Z",
+    "updatedAt": "2026-12-09T22:11:07.452Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 5
+  },
+  {
+    "content": "I finally asked for help with the part of the assignment I could not untangle. The explanation was simple once someone showed me where I had made the wrong assumption. I felt embarrassed for a moment, then mostly relieved.",
+    "moodList": [
+      "OKAY",
+      "CALM"
+    ],
+    "createdAt": "2026-12-09T23:22:08.000Z",
+    "updatedAt": "2026-12-09T23:22:08.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 49
+  },
+  {
+    "content": "Forgot my umbrella. Got soaked.",
+    "moodList": [],
+    "createdAt": "2026-12-10T07:16:58.000Z",
+    "updatedAt": "2026-12-10T07:16:58.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 63
+  },
+  {
+    "content": "Slept badly. Being gentle with myself today.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-10T07:53:26.681Z",
+    "updatedAt": "2026-12-10T07:53:26.681Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 6
+  },
+  {
+    "content": "A little less tired now.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-10T09:23:09.000Z",
+    "updatedAt": "2026-12-10T09:23:09.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 64
+  },
+  {
+    "content": "Nothing urgent this evening.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-10T10:27:41.000Z",
+    "updatedAt": "2026-12-10T10:27:41.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 56
+  },
+  {
+    "content": "Presentation is tomorrow and the slides are only half done. I keep opening the file, moving one box, and closing it again. New plan: finish the outline first and make it pretty later.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-10T11:17:43.309Z",
+    "updatedAt": "2026-12-10T11:17:43.309Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 7
+  },
+  {
+    "content": "A good song for the walk home.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-10T11:30:20.000Z",
+    "updatedAt": "2026-12-10T11:30:20.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 65
+  },
+  {
+    "content": "I picked up groceries on the way home and remembered everything on the list.",
+    "moodList": [
+      "GOOD",
+      "GREAT"
+    ],
+    "createdAt": "2026-12-10T12:34:52.000Z",
+    "updatedAt": "2026-12-10T12:34:52.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 57
+  },
+  {
+    "content": "The lecture was dense, but one example made the whole idea click.",
+    "moodList": [],
+    "createdAt": "2026-12-10T13:37:31.000Z",
+    "updatedAt": "2026-12-10T13:37:31.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 66
+  },
+  {
+    "content": "I started the assignment with the messy first draft instead of staring at a blank page.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-10T14:41:03.000Z",
+    "updatedAt": "2026-12-10T14:41:03.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 58
+  },
+  {
+    "content": "The room was stuffy, so I opened the window and took a proper break.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-10T15:44:42.000Z",
+    "updatedAt": "2026-12-10T15:44:42.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 67
+  },
+  {
+    "content": "I packed tomorrow’s bag before sitting down for the evening.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-10T16:48:14.000Z",
+    "updatedAt": "2026-12-10T16:48:14.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 59
+  },
+  {
+    "content": "Slides done. Rehearsed twice ✅",
+    "moodList": [
+      "CALM",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-10T17:48:56.574Z",
+    "updatedAt": "2026-12-10T17:48:56.574Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 8
+  },
+  {
+    "content": "The library was busy, though I found a quiet seat near the back.",
+    "moodList": [
+      "CALM",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-10T17:51:53.000Z",
+    "updatedAt": "2026-12-10T17:51:53.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 68
+  },
+  {
+    "content": "I took a proper lunch break today instead of eating over the keyboard.",
+    "moodList": [],
+    "createdAt": "2026-12-10T18:55:25.000Z",
+    "updatedAt": "2026-12-10T18:55:25.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 60
+  },
+  {
+    "content": "The morning started late, but the day still found its rhythm.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-10T19:58:04.000Z",
+    "updatedAt": "2026-12-10T19:58:04.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 69
+  },
+  {
+    "content": "There was a brief patch of sunshine after the rain, so I went outside without a destination. The streets smelled clean, and the puddles reflected all the shop signs. I came back with no errands done and a much better mood.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-10T20:02:36.000Z",
+    "updatedAt": "2026-12-10T20:02:36.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 61
+  },
+  {
+    "content": "Internet died in the middle of a download 😤",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-10T20:32:12.836Z",
+    "updatedAt": "2026-12-10T20:32:12.836Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 9
+  },
+  {
+    "content": "I cleaned up my workspace before starting, which felt like procrastinating until I could actually find the notebook and charger I needed. The task took less time than I expected once everything was in reach. Future me has a slightly better setup now.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-10T21:05:15.000Z",
+    "updatedAt": "2026-12-10T21:05:15.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 70
+  },
+  {
+    "content": "I watched a film I had been saving for a quiet night. I guessed the ending early, but the music and the little details kept me watching. Afterwards I made some tea and let the credits run instead of immediately picking up my phone.",
+    "moodList": [
+      "SAD",
+      "LOW"
+    ],
+    "createdAt": "2026-12-10T22:09:47.000Z",
+    "updatedAt": "2026-12-10T22:09:47.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 62
+  },
+  {
+    "content": "The house is quiet and the lamp is warm. Reading a few pages, then sleep 🌙",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-10T23:07:38.491Z",
+    "updatedAt": "2026-12-10T23:07:38.491Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 10
+  },
+  {
+    "content": "Made it to class on time.",
+    "moodList": [],
+    "createdAt": "2026-12-11T07:06:16.000Z",
+    "updatedAt": "2026-12-11T07:06:16.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 85
+  },
+  {
+    "content": "Finally replaced that dead charger.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-11T08:10:48.000Z",
+    "updatedAt": "2026-12-11T08:10:48.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 77
+  },
+  {
+    "content": "Tea first, emails later.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-11T09:13:27.000Z",
+    "updatedAt": "2026-12-11T09:13:27.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 86
+  },
+  {
+    "content": "One small thing at a time.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-11T10:17:59.000Z",
+    "updatedAt": "2026-12-11T10:17:59.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 78
+  },
+  {
+    "content": "The presentation went fine. My voice shook a little for the first minute, then settled. Someone asked a question I actually knew the answer to, and the teacher nodded. I spent three days worrying about something that took ten minutes. I'd like to remember that next time, though I probably won't. Treating myself to something fried on the way home 🍟",
+    "moodList": [
+      "GREAT",
+      "CALM"
+    ],
+    "createdAt": "2026-12-11T12:03:05.217Z",
+    "updatedAt": "2026-12-11T12:03:05.217Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 11
+  },
+  {
+    "content": "Someone remembered a tiny detail I mentioned last week. That felt nice.",
+    "moodList": [
+      "OKAY",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-11T12:24:10.000Z",
+    "updatedAt": "2026-12-11T12:24:10.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 79
+  },
+  {
+    "content": "I spent a while looking for a document that was already in the right folder.",
+    "moodList": [],
+    "createdAt": "2026-12-11T13:28:42.000Z",
+    "updatedAt": "2026-12-11T13:28:42.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 71
+  },
+  {
+    "content": "A friend sent a photo from years ago and we compared how much has changed.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-11T14:31:21.000Z",
+    "updatedAt": "2026-12-11T14:31:21.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 80
+  },
+  {
+    "content": "I tried explaining the concept out loud and noticed where I was getting stuck.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-11T15:35:53.000Z",
+    "updatedAt": "2026-12-11T15:35:53.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 72
+  },
+  {
+    "content": "Long walk, no destination 🍂",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-11T16:36:47.603Z",
+    "updatedAt": "2026-12-11T16:36:47.603Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 12
+  },
+  {
+    "content": "We split the work fairly and wrapped up earlier than I expected.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-11T16:38:32.000Z",
+    "updatedAt": "2026-12-11T16:38:32.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 81
+  },
+  {
+    "content": "The group project moved forward once we stopped trying to perfect the first slide.",
+    "moodList": [
+      "GREAT",
+      "CALM"
+    ],
+    "createdAt": "2026-12-11T17:42:04.000Z",
+    "updatedAt": "2026-12-11T17:42:04.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 73
+  },
+  {
+    "content": "I finally sorted the screenshots cluttering my camera roll.",
+    "moodList": [],
+    "createdAt": "2026-12-11T18:45:43.000Z",
+    "updatedAt": "2026-12-11T18:45:43.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 82
+  },
+  {
+    "content": "I reread my notes in a different room and understood more than yesterday.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-11T19:49:15.000Z",
+    "updatedAt": "2026-12-11T19:49:15.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 74
+  },
+  {
+    "content": "Tried a new recipe. It was... edible 😅",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-11T20:08:29.934Z",
+    "updatedAt": "2026-12-11T20:08:29.934Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 13
+  },
+  {
+    "content": "A small typo took longer to find than the actual fix.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-11T20:52:54.000Z",
+    "updatedAt": "2026-12-11T20:52:54.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 83
+  },
+  {
+    "content": "A conversation today did not go exactly how I hoped. I kept replaying it afterward, then reminded myself that one awkward moment does not define the whole friendship. I will check in tomorrow when I have a little more perspective.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-11T21:56:26.000Z",
+    "updatedAt": "2026-12-11T21:56:26.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 75
+  },
+  {
+    "content": "The evening was colder than I expected, so I came home, changed into warm clothes, and made soup from what was left in the kitchen. It was not fancy, but it tasted comforting and there is enough for lunch tomorrow.",
+    "moodList": [
+      "LOW",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-11T22:59:05.000Z",
+    "updatedAt": "2026-12-11T22:59:05.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 84
+  },
+  {
+    "content": "I went to the library planning to stay for half an hour, then got absorbed in the reading. The quiet helped me focus, and I left with notes that actually make sense. I should do this more often 📚",
+    "moodList": [],
+    "createdAt": "2026-12-11T23:03:37.000Z",
+    "updatedAt": "2026-12-11T23:03:37.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 76
+  },
+  {
+    "content": "Scrolled for an hour without noticing. Putting the phone across the room.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-11T23:26:14.358Z",
+    "updatedAt": "2026-12-11T23:26:14.358Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 14
+  },
+  {
+    "content": "Left the phone in my bag.",
+    "moodList": [],
+    "createdAt": "2026-12-12T07:57:27.000Z",
+    "updatedAt": "2026-12-12T07:57:27.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 91
+  },
+  {
+    "content": "Clean desk, clear head.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-12T08:00:06.000Z",
+    "updatedAt": "2026-12-12T08:00:06.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 100
+  },
+  {
+    "content": "Forgot my umbrella. Got soaked.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-12T09:04:38.000Z",
+    "updatedAt": "2026-12-12T09:04:38.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 92
+  },
+  {
+    "content": "A little less tired now.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-12T10:07:17.000Z",
+    "updatedAt": "2026-12-12T10:07:17.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 101
+  },
+  {
+    "content": "Cleaned the desk ✨",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-12T10:18:52.176Z",
+    "updatedAt": "2026-12-12T10:18:52.176Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 15
+  },
+  {
+    "content": "I put the laundry away while it was still warm from the dryer.",
+    "moodList": [
+      "GOOD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-12T11:11:49.000Z",
+    "updatedAt": "2026-12-12T11:11:49.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 93
+  },
+  {
+    "content": "Plan for the afternoon:\n- revise phonetics notes\n- reply to messages\n- water the plants 🪴\n- stretch at least once\nIf only two get done, that still counts.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-12T12:57:33.645Z",
+    "updatedAt": "2026-12-12T12:57:33.645Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 16
+  },
+  {
+    "content": "I took the longer route and found a little bookshop I had never noticed.",
+    "moodList": [],
+    "createdAt": "2026-12-12T13:18:00.000Z",
+    "updatedAt": "2026-12-12T13:18:00.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 94
+  },
+  {
+    "content": "A short call with my cousin turned into a very good catch-up.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-12T15:25:11.000Z",
+    "updatedAt": "2026-12-12T15:25:11.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 95
+  },
+  {
+    "content": "We traded playlists after class and I found a few songs to keep.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-12T16:29:43.000Z",
+    "updatedAt": "2026-12-12T16:29:43.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 87
+  },
+  {
+    "content": "Power cut. Sitting by the window, watching the sky turn orange 🌇",
+    "moodList": [
+      "CALM",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-12T17:29:08.782Z",
+    "updatedAt": "2026-12-12T17:29:08.782Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 17
+  },
+  {
+    "content": "I stretched between tasks instead of waiting until my back hurt.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-12T17:32:22.000Z",
+    "updatedAt": "2026-12-12T17:32:22.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 96
+  },
+  {
+    "content": "The sky changed colour while I was waiting for the kettle to boil.",
+    "moodList": [
+      "ANGRY",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-12T18:36:54.000Z",
+    "updatedAt": "2026-12-12T18:36:54.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 88
+  },
+  {
+    "content": "I put on an old album while cleaning and ended up singing along.",
+    "moodList": [],
+    "createdAt": "2026-12-12T19:39:33.000Z",
+    "updatedAt": "2026-12-12T19:39:33.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 97
+  },
+  {
+    "content": "We found a table by the window and stayed there talking after lunch.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-12T20:43:05.000Z",
+    "updatedAt": "2026-12-12T20:43:05.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 89
+  },
+  {
+    "content": "An old friend messaged out of nowhere and we talked for almost two hours. We covered school memories, bad haircuts, and that one teacher who never remembered anyone's name. It felt like no time had passed at all. I didn't realise how much I'd missed laughing like that 🥹",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-12T21:46:21.419Z",
+    "updatedAt": "2026-12-12T21:46:21.419Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 18
+  },
+  {
+    "content": "I started the day feeling behind, then kept the plan deliberately small: attend class, eat something decent, and send one important email. All three are done. The other tasks can wait until I have more energy.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-12T21:46:44.000Z",
+    "updatedAt": "2026-12-12T21:46:44.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 98
+  },
+  {
+    "content": "I tried making a new recipe without following the measurements too closely. It needed a little rescuing near the end, but everyone ate it and we laughed about the very ambitious amount of chilli. I would make it again with less spice.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-12T22:50:16.000Z",
+    "updatedAt": "2026-12-12T22:50:16.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 90
+  },
+  {
+    "content": "Missing home food tonight. Nothing tastes quite like it.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-12T23:03:44.908Z",
+    "updatedAt": "2026-12-12T23:03:44.908Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 19
+  },
+  {
+    "content": "There was a brief patch of sunshine after the rain, so I went outside without a destination. The streets smelled clean, and the puddles reflected all the shop signs. I came back with no errands done and a much better mood.",
+    "moodList": [
+      "CALM",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-12T23:53:55.000Z",
+    "updatedAt": "2026-12-12T23:53:55.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 99
+  },
+  {
+    "content": "Saved the last cookie for later.",
+    "moodList": [],
+    "createdAt": "2026-12-13T07:47:45.000Z",
+    "updatedAt": "2026-12-13T07:47:45.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 113
+  },
+  {
+    "content": "Did the dishes before they piled up.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-13T08:51:17.000Z",
+    "updatedAt": "2026-12-13T08:51:17.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 105
+  },
+  {
+    "content": "Quiet morning. Sunlight on the floor, a cat asleep on the wall outside 🐈",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-13T09:04:17.531Z",
+    "updatedAt": "2026-12-13T09:04:17.531Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 20
+  },
+  {
+    "content": "Made it to class on time.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-13T09:54:56.000Z",
+    "updatedAt": "2026-12-13T09:54:56.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 114
+  },
+  {
+    "content": "Finally replaced that dead charger.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-13T10:58:28.000Z",
+    "updatedAt": "2026-12-13T10:58:28.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 106
+  },
+  {
+    "content": "The queue was long, but the person behind me made the wait less dull.",
+    "moodList": [
+      "ANXIOUS",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-13T11:01:07.000Z",
+    "updatedAt": "2026-12-13T11:01:07.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 115
+  },
+  {
+    "content": "I picked up groceries on the way home and remembered everything on the list.",
+    "moodList": [],
+    "createdAt": "2026-12-13T12:05:39.000Z",
+    "updatedAt": "2026-12-13T12:05:39.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 107
+  },
+  {
+    "content": "The lecture was dense, but one example made the whole idea click.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-13T13:08:18.000Z",
+    "updatedAt": "2026-12-13T13:08:18.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 116
+  },
+  {
+    "content": "I started the assignment with the messy first draft instead of staring at a blank page.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-13T14:12:50.000Z",
+    "updatedAt": "2026-12-13T14:12:50.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 108
+  },
+  {
+    "content": "Two hours on a bug that turned out to be a typo.",
+    "moodList": [
+      "ANGRY",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-13T14:31:59.267Z",
+    "updatedAt": "2026-12-13T14:31:59.267Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 21
+  },
+  {
+    "content": "Break. Stretch, water, back to it 💧",
+    "moodList": [],
+    "createdAt": "2026-12-13T16:03:23.704Z",
+    "updatedAt": "2026-12-13T16:03:23.704Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 22
+  },
+  {
+    "content": "The room was stuffy, so I opened the window and took a proper break.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-13T16:19:01.000Z",
+    "updatedAt": "2026-12-13T16:19:01.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 109
+  },
+  {
+    "content": "Sketched some icon ideas. Most are clumsy, but two are promising: a small notebook with a folded corner, and a single dot sitting on a line. The dot one is so simple that I almost threw it out. Keeping both for now ✏️",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-13T18:16:48.125Z",
+    "updatedAt": "2026-12-13T18:16:48.125Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 23
+  },
+  {
+    "content": "I packed tomorrow’s bag before sitting down for the evening.",
+    "moodList": [
+      "BAD",
+      "SAD"
+    ],
+    "createdAt": "2026-12-13T18:26:12.000Z",
+    "updatedAt": "2026-12-13T18:26:12.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 110
+  },
+  {
+    "content": "The library was busy, though I found a quiet seat near the back.",
+    "moodList": [],
+    "createdAt": "2026-12-13T19:30:44.000Z",
+    "updatedAt": "2026-12-13T19:30:44.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 102
+  },
+  {
+    "content": "I took a proper lunch break today instead of eating over the keyboard.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-13T20:33:23.000Z",
+    "updatedAt": "2026-12-13T20:33:23.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 111
+  },
+  {
+    "content": "Rain all evening. Not much energy, and that's alright. Blanket, soft music, nothing else 🌧️",
+    "moodList": [
+      "LOW",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-13T21:19:36.893Z",
+    "updatedAt": "2026-12-13T21:19:36.893Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 24
+  },
+  {
+    "content": "I was worried about getting everything done, so I chose one task and gave it my full attention for twenty minutes. It was not a dramatic breakthrough, but the page is no longer blank and the next step feels manageable. That counts.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-13T21:37:55.000Z",
+    "updatedAt": "2026-12-13T21:37:55.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 103
+  },
+  {
+    "content": "We had lunch together and nobody was in a hurry to leave. The conversation wandered from classes to family stories and then to what we might cook this weekend. It was ordinary in the best way, and I want more days like that.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-13T22:40:34.000Z",
+    "updatedAt": "2026-12-13T22:40:34.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 112
+  },
+  {
+    "content": "A conversation today did not go exactly how I hoped. I kept replaying it afterward, then reminded myself that one awkward moment does not define the whole friendship. I will check in tomorrow when I have a little more perspective.",
+    "moodList": [
+      "OKAY",
+      "CALM"
+    ],
+    "createdAt": "2026-12-13T23:44:06.000Z",
+    "updatedAt": "2026-12-13T23:44:06.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 104
+  },
+  {
+    "content": "Found my missing notebook.",
+    "moodList": [],
+    "createdAt": "2026-12-14T07:38:56.000Z",
+    "updatedAt": "2026-12-14T07:38:56.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 118
+  },
+  {
+    "content": "The bus came right away today.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-14T08:41:35.000Z",
+    "updatedAt": "2026-12-14T08:41:35.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 127
+  },
+  {
+    "content": "Left the phone in my bag.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-14T09:45:07.000Z",
+    "updatedAt": "2026-12-14T09:45:07.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 119
+  },
+  {
+    "content": "Clean desk, clear head.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-14T10:48:46.000Z",
+    "updatedAt": "2026-12-14T10:48:46.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 128
+  },
+  {
+    "content": "Got the assignment back. Lower than I hoped.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-14T11:43:11.346Z",
+    "updatedAt": "2026-12-14T11:43:11.346Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 25
+  },
+  {
+    "content": "I walked past the usual snack shop and tried somewhere new instead.",
+    "moodList": [
+      "GOOD",
+      "GREAT"
+    ],
+    "createdAt": "2026-12-14T11:52:18.000Z",
+    "updatedAt": "2026-12-14T11:52:18.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 120
+  },
+  {
+    "content": "Someone remembered a tiny detail I mentioned last week. That felt nice.",
+    "moodList": [],
+    "createdAt": "2026-12-14T12:55:57.000Z",
+    "updatedAt": "2026-12-14T12:55:57.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 129
+  },
+  {
+    "content": "Read the feedback properly this time. It's fair. My argument was fine but I buried it under too many examples, and the conclusion just repeated the introduction. Both of those are fixable. I'm writing them on a sticky note so the next one starts better 📝",
+    "moodList": [
+      "OKAY",
+      "CALM"
+    ],
+    "createdAt": "2026-12-14T13:01:57.622Z",
+    "updatedAt": "2026-12-14T13:01:57.622Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 26
+  },
+  {
+    "content": "I spent a while looking for a document that was already in the right folder.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-14T13:59:29.000Z",
+    "updatedAt": "2026-12-14T13:59:29.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 121
+  },
+  {
+    "content": "A friend sent a photo from years ago and we compared how much has changed.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-14T14:02:08.000Z",
+    "updatedAt": "2026-12-14T14:02:08.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 130
+  },
+  {
+    "content": "I tried explaining the concept out loud and noticed where I was getting stuck.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-14T15:06:40.000Z",
+    "updatedAt": "2026-12-14T15:06:40.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 122
+  },
+  {
+    "content": "We split the work fairly and wrapped up earlier than I expected.",
+    "moodList": [
+      "CALM",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-14T16:09:19.000Z",
+    "updatedAt": "2026-12-14T16:09:19.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 131
+  },
+  {
+    "content": "The group project moved forward once we stopped trying to perfect the first slide.",
+    "moodList": [],
+    "createdAt": "2026-12-14T17:13:51.000Z",
+    "updatedAt": "2026-12-14T17:13:51.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 123
+  },
+  {
+    "content": "Library session with the phone on silent. Got through two chapters and made notes I can actually read. There's something about other people quietly working that makes it easier to stay put. Nobody talks, nobody needs anything, the fans hum overhead, and the afternoon just passes. I packed up only because they started switching off the lights at the far end. I want to do this at least twice a week. Writing that here so I can't pretend I never said it 📚",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-14T17:33:24.759Z",
+    "updatedAt": "2026-12-14T17:33:24.759Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 27
+  },
+  {
+    "content": "Street food on the way back. Worth it 🌶️",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-14T19:07:42.188Z",
+    "updatedAt": "2026-12-14T19:07:42.188Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 28
+  },
+  {
+    "content": "I finally sorted the screenshots cluttering my camera roll.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-14T19:20:02.000Z",
+    "updatedAt": "2026-12-14T19:20:02.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 124
+  },
+  {
+    "content": "The bus ride was slow, so I watched the neighbourhood go by instead of refreshing the same apps. A tiny bakery had put out a tray of warm rolls, and I bought one for the walk home. A small detour made the evening feel less routine.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-14T21:27:13.000Z",
+    "updatedAt": "2026-12-14T21:27:13.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 125
+  },
+  {
+    "content": "The afternoon was full of small interruptions, and by dinner I felt like I had not made progress. Looking back, I had answered the important messages, done the shopping, and helped someone with their notes. Not every useful thing looks like a finished checklist.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-14T22:31:45.000Z",
+    "updatedAt": "2026-12-14T22:31:45.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 117
+  },
+  {
+    "content": "I started the day feeling behind, then kept the plan deliberately small: attend class, eat something decent, and send one important email. All three are done. The other tasks can wait until I have more energy.",
+    "moodList": [
+      "SAD",
+      "LOW"
+    ],
+    "createdAt": "2026-12-14T23:34:24.000Z",
+    "updatedAt": "2026-12-14T23:34:24.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 126
+  },
+  {
+    "content": "Too many tabs open, in the browser and in my head.",
+    "moodList": [
+      "ANXIOUS",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-14T23:41:53.847Z",
+    "updatedAt": "2026-12-14T23:41:53.847Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 29
+  },
+  {
+    "content": "Lunch was better than expected.",
+    "moodList": [],
+    "createdAt": "2026-12-15T07:28:14.000Z",
+    "updatedAt": "2026-12-15T07:28:14.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 140
+  },
+  {
+    "content": "Found a quiet corner to read.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-15T08:32:46.000Z",
+    "updatedAt": "2026-12-15T08:32:46.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 132
+  },
+  {
+    "content": "A slow start. I made tea and forgot it until it went cold, then made another and forgot that one too. Eventually I sat down, sorted my notes, answered two emails, and began the reading I'd been putting off all week. Halfway through I got distracted comparing fonts, which is a trap I fall into often. Still, the reading is half done, the notes are in order, and the rest of the day looks manageable. Tomorrow me: start at page fourteen, and drink the tea while it's hot 🍵",
+    "moodList": [
+      "GOOD",
+      "CALM"
+    ],
+    "createdAt": "2026-12-15T09:23:16.505Z",
+    "updatedAt": "2026-12-15T09:23:16.505Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 30
+  },
+  {
+    "content": "Saved the last cookie for later.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-15T09:35:25.000Z",
+    "updatedAt": "2026-12-15T09:35:25.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 141
+  },
+  {
+    "content": "Did the dishes before they piled up.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-15T10:39:57.000Z",
+    "updatedAt": "2026-12-15T10:39:57.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 133
+  },
+  {
+    "content": "Stuck in traffic. Again 🚗",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-15T10:41:39.271Z",
+    "updatedAt": "2026-12-15T10:41:39.271Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 31
+  },
+  {
+    "content": "The walk back was chilly, but the fresh air cleared my head.",
+    "moodList": [
+      "OKAY",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-15T11:42:36.000Z",
+    "updatedAt": "2026-12-15T11:42:36.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 142
+  },
+  {
+    "content": "Class cancelled. Free afternoon! 🥳",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-15T12:27:08.936Z",
+    "updatedAt": "2026-12-15T12:27:08.936Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 32
+  },
+  {
+    "content": "I put the laundry away while it was still warm from the dryer.",
+    "moodList": [],
+    "createdAt": "2026-12-15T12:46:08.000Z",
+    "updatedAt": "2026-12-15T12:46:08.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 134
+  },
+  {
+    "content": "I took the longer route and found a little bookshop I had never noticed.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-15T13:49:47.000Z",
+    "updatedAt": "2026-12-15T13:49:47.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 143
+  },
+  {
+    "content": "A short call with my cousin turned into a very good catch-up.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-15T14:53:19.000Z",
+    "updatedAt": "2026-12-15T14:53:19.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 135
+  },
+  {
+    "content": "We traded playlists after class and I found a few songs to keep.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-15T15:56:58.000Z",
+    "updatedAt": "2026-12-15T15:56:58.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 144
+  },
+  {
+    "content": "I stretched between tasks instead of waiting until my back hurt.",
+    "moodList": [
+      "GREAT",
+      "CALM"
+    ],
+    "createdAt": "2026-12-15T16:00:30.000Z",
+    "updatedAt": "2026-12-15T16:00:30.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 136
+  },
+  {
+    "content": "The sky changed colour while I was waiting for the kettle to boil.",
+    "moodList": [],
+    "createdAt": "2026-12-15T17:03:09.000Z",
+    "updatedAt": "2026-12-15T17:03:09.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 145
+  },
+  {
+    "content": "Short nap turned into a long one 😴",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-15T17:04:51.662Z",
+    "updatedAt": "2026-12-15T17:04:51.662Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 33
+  },
+  {
+    "content": "I put on an old album while cleaning and ended up singing along.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-15T18:07:41.000Z",
+    "updatedAt": "2026-12-15T18:07:41.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 137
+  },
+  {
+    "content": "I got feedback on my work and my first reaction was to defend every choice. After a second read, I could see which suggestions would make it clearer. I am keeping the parts that feel right and making a few careful edits tomorrow.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-15T19:10:20.000Z",
+    "updatedAt": "2026-12-15T19:10:20.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 146
+  },
+  {
+    "content": "I have been putting off organizing my notes because the folders are a mess. It took a while to decide what belonged where, but now I can find the material for next week. I stopped before trying to reorganize everything else too.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-15T20:14:52.000Z",
+    "updatedAt": "2026-12-15T20:14:52.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 138
+  },
+  {
+    "content": "Headache. Closing the laptop early. The work will still be there tomorrow, and I'll meet it better after some rest.",
+    "moodList": [
+      "BAD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-15T21:02:28.394Z",
+    "updatedAt": "2026-12-15T21:02:28.394Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 34
+  },
+  {
+    "content": "I was worried about getting everything done, so I chose one task and gave it my full attention for twenty minutes. It was not a dramatic breakthrough, but the page is no longer blank and the next step feels manageable. That counts.",
+    "moodList": [
+      "LOW",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-15T22:21:03.000Z",
+    "updatedAt": "2026-12-15T22:21:03.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 139
+  },
+  {
+    "content": "Woke up lighter. Fresh start 🌱",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-16T07:33:45.718Z",
+    "updatedAt": "2026-12-16T07:33:45.718Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 35
+  },
+  {
+    "content": "A little thank-you to past me for charging the phone, packing the bag, and leaving a clean cup by the kettle. Small things, but the morning felt kind because of them 🤍",
+    "moodList": [
+      "CALM",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-16T08:16:52.153Z",
+    "updatedAt": "2026-12-16T08:16:52.153Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 36
+  },
+  {
+    "content": "The plants look happier.",
+    "moodList": [],
+    "createdAt": "2026-12-16T08:22:04.000Z",
+    "updatedAt": "2026-12-16T08:22:04.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 154
+  },
+  {
+    "content": "Waiting on a reply and checking far too often 👀",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-16T09:18:27.839Z",
+    "updatedAt": "2026-12-16T09:18:27.839Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 37
+  },
+  {
+    "content": "ok",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-16T10:04:09.246Z",
+    "updatedAt": "2026-12-16T10:04:09.246Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 38
+  },
+  {
+    "content": "A slow walk helped.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-16T10:29:15.000Z",
+    "updatedAt": "2026-12-16T10:29:15.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 155
+  },
+  {
+    "content": "Plans got cancelled. I was looking forward to it more than I let on. It's okay to be a bit disappointed. I'll put the nice shirt back and find something small to enjoy instead.",
+    "moodList": [
+      "SAD",
+      "LOW"
+    ],
+    "createdAt": "2026-12-16T11:12:56.577Z",
+    "updatedAt": "2026-12-16T11:12:56.577Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 39
+  },
+  {
+    "content": "Found my missing notebook.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-16T11:33:47.000Z",
+    "updatedAt": "2026-12-16T11:33:47.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 147
+  },
+  {
+    "content": "Note to self, softly: you don't have to finish everything today. You showed up, you tried, you ate something, you drank some water. Some days are for big leaps and some are for tiny steps, and both move you forward. The unread pages aren't angry with you. The messages can wait an hour. Close your eyes for a minute, let your shoulders drop, and take one slow breath. There. Now pick just one gentle thing, do only that, and let it be enough for tonight 🕯️",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-16T12:03:31.802Z",
+    "updatedAt": "2026-12-16T12:03:31.802Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 40
+  },
+  {
+    "content": "The bus came right away today.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-16T12:36:26.000Z",
+    "updatedAt": "2026-12-16T12:36:26.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 156
+  },
+  {
+    "content": "The afternoon felt scattered, so I wrote down the next three steps.",
+    "moodList": [
+      "GOOD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-16T13:40:58.000Z",
+    "updatedAt": "2026-12-16T13:40:58.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 148
+  },
+  {
+    "content": "The queue was long, but the person behind me made the wait less dull.",
+    "moodList": [],
+    "createdAt": "2026-12-16T14:43:37.000Z",
+    "updatedAt": "2026-12-16T14:43:37.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 157
+  },
+  {
+    "content": "I picked up groceries on the way home and remembered everything on the list.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-16T15:47:09.000Z",
+    "updatedAt": "2026-12-16T15:47:09.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 149
+  },
+  {
+    "content": "The lecture was dense, but one example made the whole idea click.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-16T16:50:48.000Z",
+    "updatedAt": "2026-12-16T16:50:48.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 158
+  },
+  {
+    "content": "I started the assignment with the messy first draft instead of staring at a blank page.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-16T17:54:20.000Z",
+    "updatedAt": "2026-12-16T17:54:20.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 150
+  },
+  {
+    "content": "The room was stuffy, so I opened the window and took a proper break.",
+    "moodList": [
+      "ANGRY",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-16T18:57:59.000Z",
+    "updatedAt": "2026-12-16T18:57:59.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 159
+  },
+  {
+    "content": "I packed tomorrow’s bag before sitting down for the evening.",
+    "moodList": [],
+    "createdAt": "2026-12-16T19:01:31.000Z",
+    "updatedAt": "2026-12-16T19:01:31.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 151
+  },
+  {
+    "content": "The day kept changing shape: one class was moved, a meeting ran late, and lunch happened much later than planned. I was annoyed for a while, but writing down what still mattered helped me settle and finish the most important task.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-16T20:04:10.000Z",
+    "updatedAt": "2026-12-16T20:04:10.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 160
+  },
+  {
+    "content": "I spent the afternoon revising a section I had been avoiding. The first version was clumsy, and I had to start a paragraph over, but the argument is clearer now. I saved a copy before making more changes, just in case.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-16T21:08:42.000Z",
+    "updatedAt": "2026-12-16T21:08:42.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 152
+  },
+  {
+    "content": "The bus ride was slow, so I watched the neighbourhood go by instead of refreshing the same apps. A tiny bakery had put out a tray of warm rolls, and I bought one for the walk home. A small detour made the evening feel less routine.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-16T23:15:53.000Z",
+    "updatedAt": "2026-12-16T23:15:53.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 153
+  },
+  {
+    "content": "The rain sounds nice from here.",
+    "moodList": [],
+    "createdAt": "2026-12-17T07:09:43.000Z",
+    "updatedAt": "2026-12-17T07:09:43.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 166
+  },
+  {
+    "content": "Going to bed before midnight 🌙",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-17T08:12:22.000Z",
+    "updatedAt": "2026-12-17T08:12:22.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 175
+  },
+  {
+    "content": "Lunch was better than expected.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-17T09:16:54.000Z",
+    "updatedAt": "2026-12-17T09:16:54.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 167
+  },
+  {
+    "content": "Found a quiet corner to read.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-17T10:19:33.000Z",
+    "updatedAt": "2026-12-17T10:19:33.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 176
+  },
+  {
+    "content": "Saved the last cookie for later.",
+    "moodList": [
+      "ANXIOUS",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-17T11:23:05.000Z",
+    "updatedAt": "2026-12-17T11:23:05.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 168
+  },
+  {
+    "content": "A quiet lunch break did more for my focus than another coffee would have.",
+    "moodList": [],
+    "createdAt": "2026-12-17T12:26:44.000Z",
+    "updatedAt": "2026-12-17T12:26:44.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 177
+  },
+  {
+    "content": "I walked past the usual snack shop and tried somewhere new instead.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-17T13:30:16.000Z",
+    "updatedAt": "2026-12-17T13:30:16.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 169
+  },
+  {
+    "content": "Someone remembered a tiny detail I mentioned last week. That felt nice.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-17T14:33:55.000Z",
+    "updatedAt": "2026-12-17T14:33:55.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 178
+  },
+  {
+    "content": "I spent a while looking for a document that was already in the right folder.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-17T14:34:48.000Z",
+    "updatedAt": "2026-12-17T14:34:48.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 161
+  },
+  {
+    "content": "A friend sent a photo from years ago and we compared how much has changed.",
+    "moodList": [
+      "BAD",
+      "SAD"
+    ],
+    "createdAt": "2026-12-17T15:37:27.000Z",
+    "updatedAt": "2026-12-17T15:37:27.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 170
+  },
+  {
+    "content": "I tried explaining the concept out loud and noticed where I was getting stuck.",
+    "moodList": [],
+    "createdAt": "2026-12-17T16:40:06.000Z",
+    "updatedAt": "2026-12-17T16:40:06.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 179
+  },
+  {
+    "content": "We split the work fairly and wrapped up earlier than I expected.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-17T16:41:59.000Z",
+    "updatedAt": "2026-12-17T16:41:59.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 162
+  },
+  {
+    "content": "The group project moved forward once we stopped trying to perfect the first slide.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-17T17:44:38.000Z",
+    "updatedAt": "2026-12-17T17:44:38.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 171
+  },
+  {
+    "content": "I finally sorted the screenshots cluttering my camera roll.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-17T18:47:17.000Z",
+    "updatedAt": "2026-12-17T18:47:17.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 180
+  },
+  {
+    "content": "I reread my notes in a different room and understood more than yesterday.",
+    "moodList": [
+      "OKAY",
+      "CALM"
+    ],
+    "createdAt": "2026-12-17T18:48:10.000Z",
+    "updatedAt": "2026-12-17T18:48:10.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 163
+  },
+  {
+    "content": "A small typo took longer to find than the actual fix.",
+    "moodList": [],
+    "createdAt": "2026-12-17T19:51:49.000Z",
+    "updatedAt": "2026-12-17T19:51:49.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 172
+  },
+  {
+    "content": "I had a low-energy morning and kept thinking I should be doing more. A shower, some breakfast, and a short walk helped me reset. I still did not finish everything, but I stopped treating that as proof the day was wasted.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-17T20:55:21.000Z",
+    "updatedAt": "2026-12-17T20:55:21.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 164
+  },
+  {
+    "content": "I woke up before the alarm and nearly went back to sleep, but the morning was calm enough that I made tea and read a few pages. Nothing big happened; it was simply nice to begin without rushing from one thing to the next.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-17T21:58:00.000Z",
+    "updatedAt": "2026-12-17T21:58:00.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 173
+  },
+  {
+    "content": "I got feedback on my work and my first reaction was to defend every choice. After a second read, I could see which suggestions would make it clearer. I am keeping the parts that feel right and making a few careful edits tomorrow.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-17T22:02:32.000Z",
+    "updatedAt": "2026-12-17T22:02:32.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 165
+  },
+  {
+    "content": "I have been putting off organizing my notes because the folders are a mess. It took a while to decide what belonged where, but now I can find the material for next week. I stopped before trying to reorganize everything else too.",
+    "moodList": [
+      "GOOD",
+      "GREAT"
+    ],
+    "createdAt": "2026-12-17T23:05:11.000Z",
+    "updatedAt": "2026-12-17T23:05:11.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 174
+  },
+  {
+    "content": "Sunset caught me by surprise.",
+    "moodList": [],
+    "createdAt": "2026-12-18T07:59:01.000Z",
+    "updatedAt": "2026-12-18T07:59:01.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 193
+  },
+  {
+    "content": "Clouds finally cleared.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-18T08:03:33.000Z",
+    "updatedAt": "2026-12-18T08:03:33.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 185
+  },
+  {
+    "content": "The plants look happier.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-18T09:06:12.000Z",
+    "updatedAt": "2026-12-18T09:06:12.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 194
+  },
+  {
+    "content": "A slow walk helped.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-18T10:10:44.000Z",
+    "updatedAt": "2026-12-18T10:10:44.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 186
+  },
+  {
+    "content": "Found my missing notebook.",
+    "moodList": [
+      "GOOD",
+      "GREAT"
+    ],
+    "createdAt": "2026-12-18T11:13:23.000Z",
+    "updatedAt": "2026-12-18T11:13:23.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 195
+  },
+  {
+    "content": "I made a short list for tomorrow and crossed off one thing before bed.",
+    "moodList": [],
+    "createdAt": "2026-12-18T12:17:55.000Z",
+    "updatedAt": "2026-12-18T12:17:55.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 187
+  },
+  {
+    "content": "The walk back was chilly, but the fresh air cleared my head.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-18T13:20:34.000Z",
+    "updatedAt": "2026-12-18T13:20:34.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 196
+  },
+  {
+    "content": "I put the laundry away while it was still warm from the dryer.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-18T14:24:06.000Z",
+    "updatedAt": "2026-12-18T14:24:06.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 188
+  },
+  {
+    "content": "I took the longer route and found a little bookshop I had never noticed.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-18T15:27:45.000Z",
+    "updatedAt": "2026-12-18T15:27:45.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 197
+  },
+  {
+    "content": "A short call with my cousin turned into a very good catch-up.",
+    "moodList": [
+      "CALM",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-18T16:31:17.000Z",
+    "updatedAt": "2026-12-18T16:31:17.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 189
+  },
+  {
+    "content": "We traded playlists after class and I found a few songs to keep.",
+    "moodList": [],
+    "createdAt": "2026-12-18T17:34:56.000Z",
+    "updatedAt": "2026-12-18T17:34:56.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 198
+  },
+  {
+    "content": "I stretched between tasks instead of waiting until my back hurt.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-18T17:35:49.000Z",
+    "updatedAt": "2026-12-18T17:35:49.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 181
+  },
+  {
+    "content": "The sky changed colour while I was waiting for the kettle to boil.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-18T18:38:28.000Z",
+    "updatedAt": "2026-12-18T18:38:28.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 190
+  },
+  {
+    "content": "I put on an old album while cleaning and ended up singing along.",
+    "moodList": [
+      "LOW"
+    ],
+    "createdAt": "2026-12-18T19:41:07.000Z",
+    "updatedAt": "2026-12-18T19:41:07.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 199
+  },
+  {
+    "content": "We found a table by the window and stayed there talking after lunch.",
+    "moodList": [
+      "SAD",
+      "LOW"
+    ],
+    "createdAt": "2026-12-18T19:42:00.000Z",
+    "updatedAt": "2026-12-18T19:42:00.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 182
+  },
+  {
+    "content": "I got through the errands faster once I stopped checking my phone between them.",
+    "moodList": [],
+    "createdAt": "2026-12-18T20:45:39.000Z",
+    "updatedAt": "2026-12-18T20:45:39.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 191
+  },
+  {
+    "content": "I took a break outside between study sessions and noticed how many people were carrying flowers home. It made me smile for no particular reason. The second study session went better, perhaps because I let myself stop when the first one was over.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-18T21:48:18.000Z",
+    "updatedAt": "2026-12-18T21:48:18.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 200
+  },
+  {
+    "content": "I spent time with people today and still needed a quiet hour by myself afterward. I used it to put things away, listen to music, and let the day settle. Both parts of the day mattered, and I do not have to choose between them.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-18T21:49:11.000Z",
+    "updatedAt": "2026-12-18T21:49:11.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 183
+  },
+  {
+    "content": "The day kept changing shape: one class was moved, a meeting ran late, and lunch happened much later than planned. I was annoyed for a while, but writing down what still mattered helped me settle and finish the most important task.",
+    "moodList": [
+      "OKAY"
+    ],
+    "createdAt": "2026-12-18T22:52:50.000Z",
+    "updatedAt": "2026-12-18T22:52:50.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 192
+  },
+  {
+    "content": "I spent the afternoon revising a section I had been avoiding. The first version was clumsy, and I had to start a paragraph over, but the argument is clearer now. I saved a copy before making more changes, just in case.",
+    "moodList": [
+      "OKAY",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-18T23:56:22.000Z",
+    "updatedAt": "2026-12-18T23:56:22.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 184
+  },
+  {
+    "content": "A good song for the walk home.",
+    "moodList": [],
+    "createdAt": "2026-12-19T07:49:19.000Z",
+    "updatedAt": "2026-12-19T07:49:19.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 220
+  },
+  {
+    "content": "Fresh sheets tonight 🛏️",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-19T07:50:12.000Z",
+    "updatedAt": "2026-12-19T07:50:12.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 203
+  },
+  {
+    "content": "The rain sounds nice from here.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-19T08:53:51.000Z",
+    "updatedAt": "2026-12-19T08:53:51.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 212
+  },
+  {
+    "content": "Going to bed before midnight 🌙",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-19T09:57:23.000Z",
+    "updatedAt": "2026-12-19T09:57:23.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 204
+  },
+  {
+    "content": "Lunch was better than expected.",
+    "moodList": [
+      "OKAY",
+      "GOOD"
+    ],
+    "createdAt": "2026-12-19T10:00:02.000Z",
+    "updatedAt": "2026-12-19T10:00:02.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 213
+  },
+  {
+    "content": "I made lunch at home instead of buying something between classes.",
+    "moodList": [],
+    "createdAt": "2026-12-19T11:04:34.000Z",
+    "updatedAt": "2026-12-19T11:04:34.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 205
+  },
+  {
+    "content": "The afternoon felt scattered, so I wrote down the next three steps.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-19T12:07:13.000Z",
+    "updatedAt": "2026-12-19T12:07:13.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 214
+  },
+  {
+    "content": "The queue was long, but the person behind me made the wait less dull.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-19T13:11:45.000Z",
+    "updatedAt": "2026-12-19T13:11:45.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 206
+  },
+  {
+    "content": "I picked up groceries on the way home and remembered everything on the list.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-19T14:14:24.000Z",
+    "updatedAt": "2026-12-19T14:14:24.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 215
+  },
+  {
+    "content": "The lecture was dense, but one example made the whole idea click.",
+    "moodList": [
+      "GREAT",
+      "CALM"
+    ],
+    "createdAt": "2026-12-19T15:18:56.000Z",
+    "updatedAt": "2026-12-19T15:18:56.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 207
+  },
+  {
+    "content": "I started the assignment with the messy first draft instead of staring at a blank page.",
+    "moodList": [],
+    "createdAt": "2026-12-19T16:21:35.000Z",
+    "updatedAt": "2026-12-19T16:21:35.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 216
+  },
+  {
+    "content": "The room was stuffy, so I opened the window and took a proper break.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-19T17:25:07.000Z",
+    "updatedAt": "2026-12-19T17:25:07.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 208
+  },
+  {
+    "content": "I packed tomorrow’s bag before sitting down for the evening.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-19T18:28:46.000Z",
+    "updatedAt": "2026-12-19T18:28:46.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 217
+  },
+  {
+    "content": "The library was busy, though I found a quiet seat near the back.",
+    "moodList": [
+      "BAD"
+    ],
+    "createdAt": "2026-12-19T19:32:18.000Z",
+    "updatedAt": "2026-12-19T19:32:18.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 209
+  },
+  {
+    "content": "I took a proper lunch break today instead of eating over the keyboard.",
+    "moodList": [
+      "LOW",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-19T20:35:57.000Z",
+    "updatedAt": "2026-12-19T20:35:57.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 218
+  },
+  {
+    "content": "The morning started late, but the day still found its rhythm.",
+    "moodList": [],
+    "createdAt": "2026-12-19T20:36:50.000Z",
+    "updatedAt": "2026-12-19T20:36:50.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 201
+  },
+  {
+    "content": "We took a wrong turn on the walk back and ended up by a street market winding down for the day. A vendor let us try a slice of fruit, and we bought more than we meant to. It was a happy accident and a good excuse to be outside longer.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-19T21:39:29.000Z",
+    "updatedAt": "2026-12-19T21:39:29.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 210
+  },
+  {
+    "content": "On the way home I called an old friend. We started with ordinary updates and somehow ended up remembering school trips, terrible hairstyles, and the songs we used to play on repeat. I hung up feeling lighter than I had all afternoon.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-19T22:42:08.000Z",
+    "updatedAt": "2026-12-19T22:42:08.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 219
+  },
+  {
+    "content": "I had a low-energy morning and kept thinking I should be doing more. A shower, some breakfast, and a short walk helped me reset. I still did not finish everything, but I stopped treating that as proof the day was wasted.",
+    "moodList": [
+      "TIRED"
+    ],
+    "createdAt": "2026-12-19T22:43:01.000Z",
+    "updatedAt": "2026-12-19T22:43:01.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 202
+  },
+  {
+    "content": "I woke up before the alarm and nearly went back to sleep, but the morning was calm enough that I made tea and read a few pages. Nothing big happened; it was simply nice to begin without rushing from one thing to the next.",
+    "moodList": [
+      "GOOD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-19T23:46:40.000Z",
+    "updatedAt": "2026-12-19T23:46:40.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 211
+  },
+  {
+    "content": "One small thing at a time.",
+    "moodList": [],
+    "createdAt": "2026-12-20T07:40:30.000Z",
+    "updatedAt": "2026-12-20T07:40:30.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 230
+  },
+  {
+    "content": "Dinner with everyone at home.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-20T08:43:09.000Z",
+    "updatedAt": "2026-12-20T08:43:09.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 239
+  },
+  {
+    "content": "Sunset caught me by surprise.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-20T08:44:02.000Z",
+    "updatedAt": "2026-12-20T08:44:02.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 222
+  },
+  {
+    "content": "Clouds finally cleared.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-20T09:47:41.000Z",
+    "updatedAt": "2026-12-20T09:47:41.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 231
+  },
+  {
+    "content": "The plants look happier.",
+    "moodList": [
+      "GOOD",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-20T10:50:20.000Z",
+    "updatedAt": "2026-12-20T10:50:20.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 240
+  },
+  {
+    "content": "I answered one message, then left the rest for tomorrow without guilt.",
+    "moodList": [],
+    "createdAt": "2026-12-20T10:51:13.000Z",
+    "updatedAt": "2026-12-20T10:51:13.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 223
+  },
+  {
+    "content": "A quiet lunch break did more for my focus than another coffee would have.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-20T11:54:52.000Z",
+    "updatedAt": "2026-12-20T11:54:52.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 232
+  },
+  {
+    "content": "I walked past the usual snack shop and tried somewhere new instead.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-20T12:58:24.000Z",
+    "updatedAt": "2026-12-20T12:58:24.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 224
+  },
+  {
+    "content": "Someone remembered a tiny detail I mentioned last week. That felt nice.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-20T13:01:03.000Z",
+    "updatedAt": "2026-12-20T13:01:03.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 233
+  },
+  {
+    "content": "I spent a while looking for a document that was already in the right folder.",
+    "moodList": [
+      "ANGRY",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-20T14:05:35.000Z",
+    "updatedAt": "2026-12-20T14:05:35.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 225
+  },
+  {
+    "content": "A friend sent a photo from years ago and we compared how much has changed.",
+    "moodList": [],
+    "createdAt": "2026-12-20T15:08:14.000Z",
+    "updatedAt": "2026-12-20T15:08:14.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 234
+  },
+  {
+    "content": "I tried explaining the concept out loud and noticed where I was getting stuck.",
+    "moodList": [
+      "ANXIOUS"
+    ],
+    "createdAt": "2026-12-20T16:12:46.000Z",
+    "updatedAt": "2026-12-20T16:12:46.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 226
+  },
+  {
+    "content": "We split the work fairly and wrapped up earlier than I expected.",
+    "moodList": [
+      "SAD"
+    ],
+    "createdAt": "2026-12-20T17:15:25.000Z",
+    "updatedAt": "2026-12-20T17:15:25.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 235
+  },
+  {
+    "content": "The group project moved forward once we stopped trying to perfect the first slide.",
+    "moodList": [
+      "GOOD"
+    ],
+    "createdAt": "2026-12-20T18:19:57.000Z",
+    "updatedAt": "2026-12-20T18:19:57.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 227
+  },
+  {
+    "content": "I finally sorted the screenshots cluttering my camera roll.",
+    "moodList": [
+      "CALM",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-20T19:22:36.000Z",
+    "updatedAt": "2026-12-20T19:22:36.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 236
+  },
+  {
+    "content": "I reread my notes in a different room and understood more than yesterday.",
+    "moodList": [],
+    "createdAt": "2026-12-20T20:26:08.000Z",
+    "updatedAt": "2026-12-20T20:26:08.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 228
+  },
+  {
+    "content": "The power went out for a little while in the evening. We opened the windows, sat near the balcony, and talked instead of reaching for our phones. It was inconvenient, but the quiet ended up being a nice surprise.",
+    "moodList": [
+      "CALM"
+    ],
+    "createdAt": "2026-12-20T21:29:47.000Z",
+    "updatedAt": "2026-12-20T21:29:47.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 237
+  },
+  {
+    "content": "I finally asked for help with the part of the assignment I could not untangle. The explanation was simple once someone showed me where I had made the wrong assumption. I felt embarrassed for a moment, then mostly relieved.",
+    "moodList": [
+      "GREAT"
+    ],
+    "createdAt": "2026-12-20T22:33:19.000Z",
+    "updatedAt": "2026-12-20T22:33:19.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 229
+  },
+  {
+    "content": "I took a break outside between study sessions and noticed how many people were carrying flowers home. It made me smile for no particular reason. The second study session went better, perhaps because I let myself stop when the first one was over.",
+    "moodList": [
+      "ANGRY"
+    ],
+    "createdAt": "2026-12-20T23:36:58.000Z",
+    "updatedAt": "2026-12-20T23:36:58.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 238
+  },
+  {
+    "content": "I spent time with people today and still needed a quiet hour by myself afterward. I used it to put things away, listen to music, and let the day settle. Both parts of the day mattered, and I do not have to choose between them.",
+    "moodList": [
+      "ANXIOUS",
+      "TIRED"
+    ],
+    "createdAt": "2026-12-20T23:37:51.000Z",
+    "updatedAt": "2026-12-20T23:37:51.000Z",
+    "deletedAt": null,
+    "bookmarked": false,
+    "id": 221
+  }
 ]

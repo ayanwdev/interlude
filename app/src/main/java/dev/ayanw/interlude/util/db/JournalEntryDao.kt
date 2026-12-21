@@ -15,6 +15,21 @@ interface JournalEntryDao {
     @Query("SELECT * FROM journal_entries WHERE deletedAt IS NULL ORDER BY createdAt ASC, id ASC")
     fun observeAll(): Flow<List<JournalEntry>>
 
+    @Query(
+        """
+        SELECT * FROM (
+            SELECT * FROM journal_entries
+            WHERE deletedAt IS NULL
+            ORDER BY createdAt DESC, id DESC
+            LIMIT :limit
+        ) ORDER BY createdAt ASC, id ASC
+        """,
+    )
+    fun observeRecent(limit: Int): Flow<List<JournalEntry>>
+
+    @Query("SELECT COUNT(*) FROM journal_entries WHERE deletedAt IS NULL")
+    fun observeCount(): Flow<Int>
+
     @Query("SELECT * FROM journal_entries WHERE id = :id")
     suspend fun getById(id: Long): JournalEntry?
 

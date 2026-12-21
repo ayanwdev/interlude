@@ -56,7 +56,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = "pre"
+            applicationIdSuffix = ".dbg"
         }
         release {
             if (keystorePath != null) {
