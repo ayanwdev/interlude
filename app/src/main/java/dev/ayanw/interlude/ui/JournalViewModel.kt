@@ -36,6 +36,10 @@ class JournalViewModel(
     val hasMore: StateFlow<Boolean> =
         combine(entries, dao.observeCount()) { list, total -> list.size < total }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    val bookmarkedEntries: StateFlow<List<JournalEntry>> =
+        dao
+            .observeBookmarked()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun loadMore() {
         if (!hasMore.value) return

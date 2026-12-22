@@ -1,6 +1,7 @@
 package dev.ayanw.interlude.ui.composables
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -20,11 +21,32 @@ fun AppTopBar(
     selectedPage: AppBottomNavPage,
     onSearchClick: () -> Unit = {},
     onBookmarksClick: () -> Unit = {},
+    bookmarksOpen: Boolean = false,
+    onBackClick: () -> Unit = {},
 ) {
     TopAppBar(
-        title = { Text(text = selectedPage.title()) },
+        title = {
+            Text(
+                text =
+                    if (bookmarksOpen) {
+                        "Bookmarks"
+                    } else {
+                        selectedPage.title()
+                    },
+            )
+        },
+        navigationIcon = {
+            if (bookmarksOpen) {
+                IconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                    )
+                }
+            }
+        },
         actions = {
-            if (selectedPage == AppBottomNavPage.Journal) {
+            if (!bookmarksOpen && selectedPage == AppBottomNavPage.Journal) {
                 IconButton(onClick = onSearchClick) {
                     Icon(
                         imageVector = Icons.Filled.Search,

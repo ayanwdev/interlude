@@ -5,6 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -40,6 +47,7 @@ import dev.ayanw.interlude.ui.composables.AppBottomNavPage
 import dev.ayanw.interlude.ui.composables.AppTopBar
 import dev.ayanw.interlude.ui.composables.journal.JournalEntryInput
 import dev.ayanw.interlude.ui.composables.journal.JournalWall
+import dev.ayanw.interlude.ui.pages.BookmarkPage
 import dev.ayanw.interlude.ui.pages.CalendarPage
 import dev.ayanw.interlude.ui.pages.SettingsPage
 import dev.ayanw.interlude.ui.theme.InterludeTheme
@@ -67,15 +75,22 @@ class MainActivity : ComponentActivity() {
             InterludeTheme(themeMode = settings.theme, accent = settings.accent) {
                 val journalEntries by
                     viewModel.entries.collectAsState(initial = emptyList())
+                val bookmarkedEntries by
+                    viewModel.bookmarkedEntries.collectAsState(initial = emptyList())
                 val hasMore by viewModel.hasMore.collectAsState(initial = false)
                 val scope = rememberCoroutineScope()
                 var isLoadingMore by remember { mutableStateOf(false) }
                 val snackbarHostState = remember { SnackbarHostState() }
                 val editingEntry = viewModel.editingEntry
                 var selectedPage by rememberSaveable { mutableStateOf(AppBottomNavPage.Journal) }
+                var showBookmarks by rememberSaveable { mutableStateOf(false) }
 
                 BackHandler(enabled = editingEntry != null) {
                     viewModel.cancelEdit()
+                }
+
+                BackHandler(enabled = showBookmarks) {
+                    showBookmarks = false
                 }
 
                 LaunchedEffect(Unit) {
@@ -111,11 +126,21 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    topBar = { AppTopBar(selectedPage = selectedPage) },
+                    topBar = {
+                        AppTopBar(
+                            selectedPage = selectedPage,
+                            onBookmarksClick = { showBookmarks = true },
+                            bookmarksOpen = showBookmarks,
+                            onBackClick = { showBookmarks = false },
+                        )
+                    },
                     bottomBar = {
                         AppBottomNav(
                             selectedPage = selectedPage,
-                            onPageSelected = { selectedPage = it },
+                            onPageSelected = {
+                                showBookmarks = false
+                                selectedPage = it
+                            },
                         )
                     },
                     snackbarHost = {
@@ -130,121 +155,150 @@ class MainActivity : ComponentActivity() {
                                 .consumeWindowInsets(innerPadding)
                                 .imePadding(),
                     ) {
-                        AppBottomNavContent(
-                            selectedPage = selectedPage,
+                        AnimatedContent(
+                            targetState = showBookmarks,
                             modifier =
                                 Modifier
                                     .weight(1f)
                                     .fillMaxWidth(),
-                        ) { page ->
-                            when (page) {
-                                AppBottomNavPage.Journal -> {
-                                    Column(modifier = Modifier.fillMaxSize()) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .weight(1f)
-                                                    .fillMaxWidth(),
-                                        ) {
-                                            JournalWall(
-                                                entriesByDate = groupEntriesByDate(journalEntries),
-                                                viewModel = viewModel,
-                                                hasMore = hasMore,
-                                                developerMode = settings.developerMode,
-                                                onLoadMore = {
-                                                    if (!isLoadingMore && viewModel.hasMore.value) {
-                                                        isLoadingMore = true
-                                                        scope.launch {
-                                                            delay(300.milliseconds)
-                                                            if (viewModel.hasMore.value) {
-                                                                val previousSize =
-                                                                    viewModel.entries.value.size
-                                                                viewModel.loadMore()
-                                                                withTimeoutOrNull(
-                                                                    1_000.milliseconds,
-                                                                ) {
-                                                                    viewModel.entries.first {
-                                                                        it.size != previousSize
+                            transitionSpec = {
+                                if (targetState) {
+                                    (
+                                        slideInVertically(tween(280)) { it } +
+                                            fadeIn(tween(280))
+                                    ).togetherWith(fadeOut(tween(180)))
+                                } else {
+                                    fadeIn(tween(220)).togetherWith(
+                                        slideOutVertically(tween(260)) { it } +
+                                            fadeOut(tween(220)),
+                                    )
+                                }
+                            },
+                            label = "bookmarkPage",
+                        ) { bookmarksOpen ->
+                            if (bookmarksOpen) {
+                                BookmarkPage(
+                                    entries = bookmarkedEntries,
+                                    viewModel = viewModel,
+                                    developerMode = settings.developerMode,
+                                    onEditEntry = { showBookmarks = false },
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else {
+                                AppBottomNavContent(
+                                    selectedPage = selectedPage,
+                                    modifier = Modifier.fillMaxSize(),
+                                ) { page ->
+                                    when (page) {
+                                        AppBottomNavPage.Journal -> {
+                                            Column(modifier = Modifier.fillMaxSize()) {
+                                                Box(
+                                                    modifier =
+                                                        Modifier
+                                                            .weight(1f)
+                                                            .fillMaxWidth(),
+                                                ) {
+                                                    JournalWall(
+                                                        entriesByDate = groupEntriesByDate(journalEntries),
+                                                        viewModel = viewModel,
+                                                        hasMore = hasMore,
+                                                        developerMode = settings.developerMode,
+                                                        onLoadMore = {
+                                                            if (!isLoadingMore && viewModel.hasMore.value) {
+                                                                isLoadingMore = true
+                                                                scope.launch {
+                                                                    delay(300.milliseconds)
+                                                                    if (viewModel.hasMore.value) {
+                                                                        val previousSize =
+                                                                            viewModel.entries.value.size
+                                                                        viewModel.loadMore()
+                                                                        withTimeoutOrNull(
+                                                                            1_000.milliseconds,
+                                                                        ) {
+                                                                            viewModel.entries.first {
+                                                                                it.size != previousSize
+                                                                            }
+                                                                        }
                                                                     }
+                                                                    isLoadingMore = false
                                                                 }
                                                             }
-                                                            isLoadingMore = false
+                                                        },
+                                                        modifier = Modifier.fillMaxSize(),
+                                                    )
+                                                    if (isLoadingMore) {
+                                                        Surface(
+                                                            modifier =
+                                                                Modifier
+                                                                    .align(Alignment.TopCenter)
+                                                                    .padding(top = 12.dp),
+                                                            shape = CircleShape,
+                                                            color =
+                                                                MaterialTheme.colorScheme
+                                                                    .surfaceContainerHigh,
+                                                            shadowElevation = 2.dp,
+                                                        ) {
+                                                            CircularProgressIndicator(
+                                                                modifier = Modifier.padding(12.dp),
+                                                            )
                                                         }
+                                                    }
+                                                }
+                                                JournalEntryInput(
+                                                    onSubmit = { entry ->
+                                                        val editing = viewModel.editingEntry
+                                                        if (editing != null) {
+                                                            viewModel.update(
+                                                                editing,
+                                                                entry.content,
+                                                                entry.moodList,
+                                                            )
+                                                        } else {
+                                                            viewModel.insert(entry)
+                                                        }
+                                                    },
+                                                    modifier =
+                                                        Modifier.padding(
+                                                            start = 10.dp,
+                                                            end = 10.dp,
+                                                            bottom = 10.dp,
+                                                        ),
+                                                    editingEntry = editingEntry,
+                                                    onCancel = viewModel::cancelEdit,
+                                                )
+                                            }
+                                        }
+
+                                        AppBottomNavPage.Calendar -> {
+                                            CalendarPage(modifier = Modifier.fillMaxSize())
+                                        }
+
+                                        AppBottomNavPage.Settings -> {
+                                            SettingsPage(
+                                                themeMode = settings.theme,
+                                                onThemeModeChange = { mode ->
+                                                    scope.launch {
+                                                        settingsManager.save(settings.copy(theme = mode))
+                                                    }
+                                                },
+                                                accent = settings.accent,
+                                                onAccentChange = { newAccent ->
+                                                    scope.launch {
+                                                        settingsManager.save(settings.copy(accent = newAccent))
+                                                    }
+                                                },
+                                                developerMode = settings.developerMode,
+                                                onDeveloperModeChange = { enabled ->
+                                                    scope.launch {
+                                                        settingsManager.save(
+                                                            settings.copy(developerMode = enabled),
+                                                        )
                                                     }
                                                 },
                                                 modifier = Modifier.fillMaxSize(),
                                             )
-                                            if (isLoadingMore) {
-                                                Surface(
-                                                    modifier =
-                                                        Modifier
-                                                            .align(Alignment.TopCenter)
-                                                            .padding(top = 12.dp),
-                                                    shape = CircleShape,
-                                                    color =
-                                                        MaterialTheme.colorScheme
-                                                            .surfaceContainerHigh,
-                                                    shadowElevation = 2.dp,
-                                                ) {
-                                                    CircularProgressIndicator(
-                                                        modifier = Modifier.padding(12.dp),
-                                                    )
-                                                }
-                                            }
                                         }
-                                        JournalEntryInput(
-                                            onSubmit = { entry ->
-                                                val editing = viewModel.editingEntry
-                                                if (editing != null) {
-                                                    viewModel.update(
-                                                        editing,
-                                                        entry.content,
-                                                        entry.moodList,
-                                                    )
-                                                } else {
-                                                    viewModel.insert(entry)
-                                                }
-                                            },
-                                            modifier =
-                                                Modifier.padding(
-                                                    start = 10.dp,
-                                                    end = 10.dp,
-                                                    bottom = 10.dp,
-                                                ),
-                                            editingEntry = editingEntry,
-                                            onCancel = viewModel::cancelEdit,
-                                        )
                                     }
-                                }
-
-                                AppBottomNavPage.Calendar -> {
-                                    CalendarPage(modifier = Modifier.fillMaxSize())
-                                }
-
-                                AppBottomNavPage.Settings -> {
-                                    SettingsPage(
-                                        themeMode = settings.theme,
-                                        onThemeModeChange = { mode ->
-                                            scope.launch {
-                                                settingsManager.save(settings.copy(theme = mode))
-                                            }
-                                        },
-                                        accent = settings.accent,
-                                        onAccentChange = { newAccent ->
-                                            scope.launch {
-                                                settingsManager.save(settings.copy(accent = newAccent))
-                                            }
-                                        },
-                                        developerMode = settings.developerMode,
-                                        onDeveloperModeChange = { enabled ->
-                                            scope.launch {
-                                                settingsManager.save(
-                                                    settings.copy(developerMode = enabled),
-                                                )
-                                            }
-                                        },
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
                                 }
                             }
                         }

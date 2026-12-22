@@ -25,13 +25,13 @@ import dev.ayanw.interlude.util.defaultThemeMode
 
 @Composable
 fun SettingsPage(
+    modifier: Modifier = Modifier,
     themeMode: ThemeMode = defaultThemeMode(),
     onThemeModeChange: (ThemeMode) -> Unit = {},
     accent: Accent = Accent.Default,
     onAccentChange: (Accent) -> Unit = {},
     developerMode: Boolean = false,
     onDeveloperModeChange: (Boolean) -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         SettingDropDown(

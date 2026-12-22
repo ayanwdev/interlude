@@ -39,6 +39,7 @@ fun JournalWall(
     hasMore: Boolean = false,
     onLoadMore: () -> Unit = {},
     developerMode: Boolean = false,
+    onEditEntry: (JournalEntry) -> Unit = { viewModel.startEditing(it) },
 ) {
     val listState = rememberLazyListState()
     var selectedEntry by remember { mutableStateOf<JournalEntry?>(null) }
@@ -130,7 +131,7 @@ fun JournalWall(
             entry = entry,
             onEdit = {
                 selectedEntry = null
-                viewModel.startEditing(entry)
+                onEditEntry(entry)
             },
             onCopyText = {
                 selectedEntry = null
