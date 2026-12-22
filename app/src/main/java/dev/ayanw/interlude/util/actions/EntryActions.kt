@@ -30,6 +30,11 @@ class EntryActions(
     }
 
     fun copyJson(entry: JournalEntry) {
+        copy(entry.toUserJson())
+        notifyCopied()
+    }
+
+    fun copyFullJson(entry: JournalEntry) {
         copy(entry.toJson())
         notifyCopied()
     }

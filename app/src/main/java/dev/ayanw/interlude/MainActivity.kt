@@ -43,6 +43,8 @@ import dev.ayanw.interlude.ui.composables.journal.JournalWall
 import dev.ayanw.interlude.ui.pages.CalendarPage
 import dev.ayanw.interlude.ui.pages.SettingsPage
 import dev.ayanw.interlude.ui.theme.InterludeTheme
+import dev.ayanw.interlude.util.Settings
+import dev.ayanw.interlude.util.SettingsManager
 import dev.ayanw.interlude.util.actions.ActionEvent
 import dev.ayanw.interlude.util.groupEntriesByDate
 import dev.ayanw.interlude.util.loadDummyEntries
@@ -59,7 +61,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val viewModel = ViewModelProvider(this)[JournalViewModel::class.java]
         setContent {
-            InterludeTheme {
+            val settingsManager = remember { SettingsManager(applicationContext) }
+            val settings by settingsManager.settings.collectAsState(initial = Settings())
+
+            InterludeTheme(themeMode = settings.theme, accent = settings.accent) {
                 val journalEntries by
                     viewModel.entries.collectAsState(initial = emptyList())
                 val hasMore by viewModel.hasMore.collectAsState(initial = false)
@@ -145,6 +150,7 @@ class MainActivity : ComponentActivity() {
                                                 entriesByDate = groupEntriesByDate(journalEntries),
                                                 viewModel = viewModel,
                                                 hasMore = hasMore,
+                                                developerMode = settings.developerMode,
                                                 onLoadMore = {
                                                     if (!isLoadingMore && viewModel.hasMore.value) {
                                                         isLoadingMore = true
@@ -216,7 +222,29 @@ class MainActivity : ComponentActivity() {
                                 }
 
                                 AppBottomNavPage.Settings -> {
-                                    SettingsPage(modifier = Modifier.fillMaxSize())
+                                    SettingsPage(
+                                        themeMode = settings.theme,
+                                        onThemeModeChange = { mode ->
+                                            scope.launch {
+                                                settingsManager.save(settings.copy(theme = mode))
+                                            }
+                                        },
+                                        accent = settings.accent,
+                                        onAccentChange = { newAccent ->
+                                            scope.launch {
+                                                settingsManager.save(settings.copy(accent = newAccent))
+                                            }
+                                        },
+                                        developerMode = settings.developerMode,
+                                        onDeveloperModeChange = { enabled ->
+                                            scope.launch {
+                                                settingsManager.save(
+                                                    settings.copy(developerMode = enabled),
+                                                )
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
                                 }
                             }
                         }
@@ -227,9 +255,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        // @Suppress("ktlint:standard:property-naming")
-        // var SHOW_DUMMY_ENTRIES: Boolean = BuildConfig.DEBUG
         @Suppress("ktlint:standard:property-naming")
-        var SHOW_DUMMY_ENTRIES: Boolean = true
+        var SHOW_DUMMY_ENTRIES: Boolean = BuildConfig.DEBUG
     }
 }

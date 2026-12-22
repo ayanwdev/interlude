@@ -1,6 +1,5 @@
 package dev.ayanw.interlude.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,7 +8,12 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import dev.ayanw.interlude.util.Accent
+import dev.ayanw.interlude.util.ThemeMode
+import dev.ayanw.interlude.util.defaultThemeMode
 
 private val DarkColorScheme =
     darkColorScheme(
@@ -36,11 +40,17 @@ private val LightColorScheme =
 
 @Composable
 fun InterludeTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    themeMode: ThemeMode = defaultThemeMode(),
+    accent: Accent = Accent.Default,
     content: @Composable () -> Unit,
 ) {
+    val darkTheme =
+        when (themeMode) {
+            ThemeMode.AUTO, ThemeMode.MATERIAL_YOU -> isSystemInDarkTheme()
+            ThemeMode.DARK -> true
+            ThemeMode.LIGHT -> false
+        }
+    val dynamicColor = themeMode == ThemeMode.MATERIAL_YOU
     val colorScheme =
         when {
             dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -48,12 +58,12 @@ fun InterludeTheme(
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             }
 
-            darkTheme -> {
-                DarkColorScheme
-            }
-
             else -> {
-                LightColorScheme
+                val baseScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+                baseScheme.copy(
+                    primary = accent.color,
+                    onPrimary = accent.contentColor(),
+                )
             }
         }
 
@@ -62,4 +72,14 @@ fun InterludeTheme(
         typography = Typography,
         content = content,
     )
+}
+
+private val Accent.color: Color
+    get() = Color(hex)
+
+private fun Accent.contentColor(): Color {
+    val backgroundLuminance = color.luminance()
+    val whiteContrast = (1.05f) / (backgroundLuminance + 0.05f)
+    val blackContrast = (backgroundLuminance + 0.05f) / 0.05f
+    return if (whiteContrast >= blackContrast) Color.White else Color.Black
 }

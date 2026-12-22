@@ -40,7 +40,7 @@ fun JournalDateSeparator(
     val labelColor = MaterialTheme.colorScheme.onSurface
     val dateStyle =
         MaterialTheme.typography.bodyLarge.copy(
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             fontSize = 17.5.sp,
             lineHeight = 22.sp,
         )

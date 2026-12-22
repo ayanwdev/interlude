@@ -38,6 +38,7 @@ fun JournalWall(
     modifier: Modifier = Modifier,
     hasMore: Boolean = false,
     onLoadMore: () -> Unit = {},
+    developerMode: Boolean = false,
 ) {
     val listState = rememberLazyListState()
     var selectedEntry by remember { mutableStateOf<JournalEntry?>(null) }
@@ -139,6 +140,10 @@ fun JournalWall(
                 selectedEntry = null
                 viewModel.actions.copyJson(entry)
             },
+            onCopyFullJson = {
+                selectedEntry = null
+                viewModel.actions.copyFullJson(entry)
+            },
             onToggleBookmark = {
                 selectedEntry = null
                 viewModel.toggleBookmark(entry)
@@ -148,6 +153,7 @@ fun JournalWall(
                 viewModel.delete(entry)
             },
             onDismissRequest = { selectedEntry = null },
+            developerMode = developerMode,
         )
     }
 }

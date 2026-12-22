@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.BookmarkRemove
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DataObject
 import androidx.compose.material.icons.filled.Delete
@@ -43,6 +44,8 @@ fun JournalEntryRowSheet(
     onDelete: () -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    onCopyFullJson: () -> Unit = {},
+    developerMode: Boolean = false,
 ) {
     val bookmarked = entry.bookmarked
     val bookmarkIcon = if (bookmarked) Icons.Filled.BookmarkRemove else Icons.Outlined.BookmarkAdd
@@ -73,6 +76,13 @@ fun JournalEntryRowSheet(
                 label = "Copy as JSON",
                 onClick = onCopyJson,
             )
+            if (developerMode) {
+                SheetActionRow(
+                    icon = Icons.Filled.Code,
+                    label = "Copy full json",
+                    onClick = onCopyFullJson,
+                )
+            }
             SheetActionRow(
                 icon = bookmarkIcon,
                 label = if (bookmarked) "Remove bookmark" else "Bookmark",
