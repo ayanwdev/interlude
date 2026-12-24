@@ -11,9 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import dev.ayanw.interlude.util.Accent
-import dev.ayanw.interlude.util.ThemeMode
-import dev.ayanw.interlude.util.defaultThemeMode
+import dev.ayanw.interlude.ui.settings.Accent
+import dev.ayanw.interlude.ui.settings.ThemeMode
+import dev.ayanw.interlude.ui.settings.defaultThemeMode
 
 private val DarkColorScheme =
     darkColorScheme(

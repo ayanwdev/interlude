@@ -3,6 +3,7 @@ package dev.ayanw.interlude.util.db
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
@@ -30,8 +31,11 @@ interface JournalEntryDao {
     @Query("SELECT COUNT(*) FROM journal_entries WHERE deletedAt IS NULL")
     fun observeCount(): Flow<Int>
 
+    @Query("SELECT * FROM journal_entries WHERE deletedAt IS NULL ORDER BY createdAt ASC, id ASC")
+    suspend fun getAllActive(): List<JournalEntry>
+
     @Query("SELECT * FROM journal_entries WHERE id = :id")
-    suspend fun getById(id: Long): JournalEntry?
+    suspend fun getById(id: String): JournalEntry?
 
     @Query("SELECT * FROM journal_entries WHERE deletedAt IS NULL AND bookmarked = 1 ORDER BY createdAt DESC")
     fun observeBookmarked(): Flow<List<JournalEntry>>
@@ -40,7 +44,10 @@ interface JournalEntryDao {
     fun observeTrash(): Flow<List<JournalEntry>>
 
     @Insert
-    suspend fun insert(entry: JournalEntry): Long
+    suspend fun insert(entry: JournalEntry)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnoringExisting(entry: JournalEntry): Long
 
     @Update
     suspend fun update(entry: JournalEntry)
@@ -50,16 +57,16 @@ interface JournalEntryDao {
 
     @Query("UPDATE journal_entries SET deletedAt = :now WHERE id = :id")
     suspend fun softDelete(
-        id: Long,
+        id: String,
         now: Instant,
     )
 
     @Query("UPDATE journal_entries SET deletedAt = NULL WHERE id = :id")
-    suspend fun restore(id: Long)
+    suspend fun restore(id: String)
 
     @Query("UPDATE journal_entries SET bookmarked = :value WHERE id = :id")
     suspend fun setBookmarked(
-        id: Long,
+        id: String,
         value: Boolean,
     )
 

@@ -1,4 +1,4 @@
-package dev.ayanw.interlude.util
+package dev.ayanw.interlude.ui.settings
 
 import android.content.Context
 import android.os.Build
@@ -54,6 +54,7 @@ data class Settings(
     val theme: ThemeMode = defaultThemeMode(),
     val accent: Accent = Accent.Default,
     val developerMode: Boolean = false,
+    val trackSuicidalIdeation: Boolean = false,
 )
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
@@ -61,6 +62,7 @@ private val Context.dataStore by preferencesDataStore(name = "settings")
 private val THEME = stringPreferencesKey("theme")
 private val ACCENT = stringPreferencesKey("accent")
 private val DEV_MODE = booleanPreferencesKey("developer_mode")
+private val TRACK_SUICIDAL_IDEATION = booleanPreferencesKey("track_suicidal_ideation")
 
 class SettingsManager(
     context: Context,
@@ -75,6 +77,7 @@ class SettingsManager(
                         ?: defaultThemeMode(),
                 accent = Accent.entries.find { it.name == preferences[ACCENT] } ?: Accent.Default,
                 developerMode = preferences[DEV_MODE] ?: false,
+                trackSuicidalIdeation = preferences[TRACK_SUICIDAL_IDEATION] ?: false,
             )
         }
 
@@ -83,6 +86,7 @@ class SettingsManager(
             preferences[THEME] = settings.theme.name
             preferences[ACCENT] = settings.accent.name
             preferences[DEV_MODE] = settings.developerMode
+            preferences[TRACK_SUICIDAL_IDEATION] = settings.trackSuicidalIdeation
         }
     }
 }

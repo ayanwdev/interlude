@@ -44,7 +44,7 @@ private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:s
 @Composable
 fun JournalEntryRow(
     entry: JournalEntry,
-    editingId: Long? = null,
+    editingId: String? = null,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onLongClick: () -> Unit = {},

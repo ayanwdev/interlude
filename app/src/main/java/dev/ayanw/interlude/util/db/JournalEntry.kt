@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import dev.ayanw.interlude.util.MoodList
+import dev.ayanw.interlude.util.generateUuidV7
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
@@ -17,5 +18,5 @@ data class JournalEntry(
     val updatedAt: Instant = createdAt,
     val deletedAt: Instant? = null,
     val bookmarked: Boolean = false,
-    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    @PrimaryKey val id: String = generateUuidV7(createdAt.toEpochMilliseconds()),
 )

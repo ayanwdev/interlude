@@ -1,27 +1,34 @@
 package dev.ayanw.interlude.ui.pages
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import dev.ayanw.interlude.ui.composables.SettingDropDown
-import dev.ayanw.interlude.util.Accent
-import dev.ayanw.interlude.util.ThemeMode
-import dev.ayanw.interlude.util.defaultThemeMode
+import dev.ayanw.interlude.R
+import dev.ayanw.interlude.ui.settings.Accent
+import dev.ayanw.interlude.ui.settings.DropdownOption
+import dev.ayanw.interlude.ui.settings.SettingControl
+import dev.ayanw.interlude.ui.settings.SettingsCategoryHeader
+import dev.ayanw.interlude.ui.settings.SettingsEntry
+import dev.ayanw.interlude.ui.settings.ThemeMode
+import dev.ayanw.interlude.ui.settings.defaultThemeMode
 
 @Composable
 fun SettingsPage(
@@ -30,49 +37,110 @@ fun SettingsPage(
     onThemeModeChange: (ThemeMode) -> Unit = {},
     accent: Accent = Accent.Default,
     onAccentChange: (Accent) -> Unit = {},
+    trackSuicidalIdeation: Boolean = false,
+    onTrackSuicidalIdeationChange: (Boolean) -> Unit = {},
     developerMode: Boolean = false,
     onDeveloperModeChange: (Boolean) -> Unit = {},
+    onExportData: () -> Unit = {},
+    onImportData: () -> Unit = {},
+    onReportBug: () -> Unit = {},
+    onExportLogs: () -> Unit = {},
+    onGithubRepo: () -> Unit = {},
+    onAboutClick: () -> Unit = {},
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
-        SettingDropDown(
+    val githubIcon = ImageVector.vectorResource(R.drawable.ic_github)
+
+    Column(
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 16.dp),
+    ) {
+        SettingsCategoryHeader(title = "Preferences")
+        SettingsEntry(
+            title = "Theme",
             icon = Icons.Filled.Contrast,
-            label = "Theme",
-            options = ThemeMode.available,
-            selectedOption = themeMode,
-            optionLabel = { it.label },
-            onOptionSelected = onThemeModeChange,
+            control =
+                SettingControl.Dropdown(
+                    options = ThemeMode.available.map { DropdownOption(it, it.label) },
+                    selected = themeMode,
+                    onSelect = onThemeModeChange,
+                ),
         )
-        SettingDropDown(
+        SettingsEntry(
+            title = "Accent",
             icon = Icons.Filled.Palette,
-            label = "Accent",
-            options = Accent.entries,
-            selectedOption = accent,
-            optionLabel = { it.label },
-            onOptionSelected = onAccentChange,
+            control =
+                SettingControl.Dropdown(
+                    options =
+                        Accent.entries.map { accentOption ->
+                            DropdownOption(accentOption, accentOption.label, Color(accentOption.hex))
+                        },
+                    selected = accent,
+                    onSelect = onAccentChange,
+                ),
             enabled = themeMode != ThemeMode.MATERIAL_YOU,
-            swatchColor = { Color(it.hex) },
         )
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Code,
-                contentDescription = null,
-                modifier = Modifier.padding(end = 16.dp),
-            )
-            Text(
-                text = "Developer mode",
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f),
-            )
-            Switch(
-                checked = developerMode,
-                onCheckedChange = onDeveloperModeChange,
-            )
-        }
+        SettingsEntry(
+            title = "Track suicidal ideation",
+            icon = Icons.Outlined.VolunteerActivism,
+            control =
+                SettingControl.Toggle(
+                    checked = trackSuicidalIdeation,
+                    onCheckedChange = onTrackSuicidalIdeationChange,
+                ),
+        )
+
+        SettingsCategoryHeader(title = "Data management")
+        SettingsEntry(
+            title = "Export data",
+            icon = Icons.Filled.Upload,
+            control =
+                SettingControl.Action(
+                    icon = Icons.Filled.Upload,
+                    onClick = onExportData,
+                ),
+        )
+        SettingsEntry(
+            title = "Import data",
+            icon = Icons.Filled.Download,
+            control =
+                SettingControl.Action(
+                    icon = Icons.Filled.Download,
+                    onClick = onImportData,
+                ),
+        )
+
+        SettingsCategoryHeader(title = "Developers")
+        SettingsEntry(
+            title = "Developer mode",
+            icon = Icons.Filled.Code,
+            control =
+                SettingControl.Toggle(
+                    checked = developerMode,
+                    onCheckedChange = onDeveloperModeChange,
+                ),
+        )
+        SettingsEntry(
+            title = "Export logs",
+            icon = Icons.Filled.Description,
+            control =
+                SettingControl.Action(
+                    icon = Icons.Filled.Upload,
+                    onClick = onExportLogs,
+                ),
+        )
+
+        SettingsCategoryHeader(title = "Miscellaneous")
+        SettingsEntry(
+            title = "About",
+            icon = Icons.Outlined.Info,
+            control =
+                SettingControl.Link(
+                    isExternal = false,
+                    onClick = onAboutClick,
+                ),
+        )
     }
 }

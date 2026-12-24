@@ -26,8 +26,9 @@ import kotlin.time.ExperimentalTime
 class JournalViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
-    private val dao = JournalDatabase.getInstance(application).journalEntryDao()
-    val actions = EntryActions(application, dao)
+    private val database = JournalDatabase.getInstance(application)
+    private val dao = database.journalEntryDao()
+    val actions = EntryActions(application, database)
     private val limit = MutableStateFlow(PAGE_SIZE)
     val entries: StateFlow<List<JournalEntry>> =
         limit
@@ -102,6 +103,10 @@ class JournalViewModel(
         actions.update(entry, content, moods)
         clearEditing()
     }
+
+    suspend fun exportJson(): String = actions.exportJson()
+
+    suspend fun importJson(json: String): Int = actions.importJson(json)
 
     companion object {
         const val PAGE_SIZE = 33

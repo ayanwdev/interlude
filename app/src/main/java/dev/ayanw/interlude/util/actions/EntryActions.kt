@@ -5,8 +5,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
 import dev.ayanw.interlude.util.MoodList
+import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
-import dev.ayanw.interlude.util.db.JournalEntryDao
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -17,8 +17,9 @@ import kotlin.time.ExperimentalTime
 @OptIn(ExperimentalTime::class)
 class EntryActions(
     context: Context,
-    private val dao: JournalEntryDao,
+    private val database: JournalDatabase,
 ) {
+    private val dao = database.journalEntryDao()
     private val clipboard =
         context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     private val _events = MutableSharedFlow<ActionEvent>(extraBufferCapacity = 1)
@@ -73,6 +74,10 @@ class EntryActions(
             updatedAt = Clock.System.now(),
         ),
     )
+
+    suspend fun exportJson(): String = exportJournalEntriesJson(dao.getAllActive())
+
+    suspend fun importJson(json: String): Int = importJournalEntries(database, json)
 
     suspend fun purgeOldTrash() = dao.purgeTrashBefore(Clock.System.now() - TRASH_RETENTION)
 

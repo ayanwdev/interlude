@@ -79,10 +79,8 @@ private fun parseDummyEntry(
     val bookmarked =
         entry.opt("bookmarked") as? Boolean
             ?: fail("bookmarked must be a boolean")
-    val rawId = entry.opt("id")
-    if (rawId !is Number || rawId.toDouble() != rawId.toLong().toDouble() || rawId.toLong() <= 0L) {
-        fail("id must be a positive integer")
-    }
+    val rawId = entry.opt("id") as? String ?: fail("id must be a UUID string")
+    val id = parseCanonicalUuid(rawId) ?: fail("id is not a valid UUID: '$rawId'")
 
     return JournalEntry(
         content = content,
@@ -91,7 +89,7 @@ private fun parseDummyEntry(
         updatedAt = updatedAt,
         deletedAt = deletedAt,
         bookmarked = bookmarked,
-        id = rawId.toLong(),
+        id = id,
     )
 }
 
