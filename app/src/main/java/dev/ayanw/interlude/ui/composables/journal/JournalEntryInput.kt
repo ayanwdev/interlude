@@ -12,10 +12,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -32,10 +33,11 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.Checkbox
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -49,16 +51,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import dev.ayanw.interlude.R
-import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.actions.EntryActions
 import dev.ayanw.interlude.util.db.JournalEntry
 
@@ -68,9 +65,12 @@ fun JournalEntryInput(
     modifier: Modifier = Modifier,
     editingEntry: JournalEntry? = null,
     onCancel: () -> Unit = {},
+    trackSuicidalIdeation: Boolean = false,
 ) {
     val textFieldState = rememberTextFieldState(editingEntry?.content.orEmpty())
-    var selectedMoodList by remember { mutableStateOf(editingEntry?.moodList.orEmpty()) }
+    var mood by remember { mutableStateOf(editingEntry?.mood) }
+    var energy by remember { mutableStateOf(editingEntry?.energy) }
+    var si by remember { mutableStateOf(editingEntry?.si) }
     val inputTransformation = remember { InputTransformation.maxLength(EntryActions.MAX_CONTENT) }
     val content = textFieldState.text.trim().toString()
     val canSubmit = content.isNotEmpty()
@@ -90,10 +90,14 @@ fun JournalEntryInput(
     LaunchedEffect(editingEntry?.id) {
         if (editingEntry != null) {
             textFieldState.setTextAndPlaceCursorAtEnd(editingEntry.content)
-            selectedMoodList = editingEntry.moodList
+            mood = editingEntry.mood
+            energy = editingEntry.energy
+            si = editingEntry.si
         } else {
             textFieldState.clearText()
-            selectedMoodList = emptyList()
+            mood = null
+            energy = null
+            si = null
         }
     }
 
@@ -120,8 +124,13 @@ fun JournalEntryInput(
                 verticalAlignment = Alignment.Bottom,
             ) {
                 MoodPicker(
-                    selectedMoodLists = selectedMoodList,
-                    onMoodsChange = { selectedMoodList = it },
+                    mood = mood,
+                    energy = energy,
+                    si = si,
+                    showSi = trackSuicidalIdeation,
+                    onMoodChange = { mood = it },
+                    onEnergyChange = { energy = it },
+                    onSiChange = { si = it },
                     modifier = Modifier.padding(end = 4.dp),
                 )
                 Box(
@@ -158,11 +167,15 @@ fun JournalEntryInput(
                         onSubmit(
                             JournalEntry(
                                 content = content,
-                                moodList = selectedMoodList,
+                                mood = mood,
+                                energy = energy,
+                                si = si,
                             ),
                         )
                         textFieldState.clearText()
-                        selectedMoodList = emptyList()
+                        mood = null
+                        energy = null
+                        si = null
                     },
                     modifier = Modifier.padding(start = 14.dp),
                 )
@@ -198,10 +211,10 @@ fun JournalEntryInput(
 
 @Composable
 fun SubmitButton(
+    modifier: Modifier = Modifier,
     enabled: Boolean,
     isEditing: Boolean = false,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val tint =
         if (enabled) {
@@ -239,16 +252,29 @@ fun SubmitButton(
 
 @Composable
 fun MoodPicker(
-    selectedMoodLists: List<MoodList>,
-    onMoodsChange: (List<MoodList>) -> Unit,
+    mood: Float?,
+    energy: Float?,
+    si: Float?,
+    showSi: Boolean,
+    onMoodChange: (Float) -> Unit,
+    onEnergyChange: (Float) -> Unit,
+    onSiChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val placeholderMoodList = remember { MoodList.entries.random() }
-    val displayedMood = selectedMoodLists.firstOrNull() ?: placeholderMoodList
-    val greyedOutFilter =
-        remember {
-            ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+    val hasChanges = mood != null || energy != null || si != null
+    val iconTint =
+        if (hasChanges) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
+
+    val icon =
+        if (hasChanges) {
+            Icons.Filled.Favorite
+        } else {
+            Icons.Outlined.FavoriteBorder
         }
 
     Box(modifier = modifier) {
@@ -259,17 +285,11 @@ fun MoodPicker(
                     .clickable { expanded = true },
             contentAlignment = Alignment.Center,
         ) {
-            Image(
-                painter = painterResource(displayedMood.icon),
-                contentDescription =
-                    if (selectedMoodLists.isEmpty()) {
-                        "Choose moods"
-                    } else {
-                        "Selected mood: ${displayedMood.label}"
-                    },
+            Icon(
+                imageVector = icon,
+                contentDescription = if (hasChanges) "Edit mood and energy" else "Add mood and energy",
                 modifier = Modifier.size(21.dp),
-                alpha = if (selectedMoodLists.isEmpty()) 0.55f else 1f,
-                colorFilter = if (selectedMoodLists.isEmpty()) greyedOutFilter else null,
+                tint = iconTint,
             )
         }
 
@@ -277,40 +297,29 @@ fun MoodPicker(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            MoodList.entries.forEach { mood ->
-                val isSelected = mood in selectedMoodLists
-                DropdownMenuItem(
-                    text = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Image(
-                                painter = painterResource(mood.icon),
-                                contentDescription = null,
-                                modifier =
-                                    Modifier
-                                        .padding(end = 12.dp)
-                                        .size(24.dp),
-                            )
-                            Text(text = mood.label)
-                        }
-                    },
-                    trailingIcon = {
-                        Checkbox(
-                            checked = isSelected,
-                            onCheckedChange = null,
-                            enabled = isSelected || selectedMoodLists.size < EntryActions.MAX_MOODS,
-                        )
-                    },
-                    enabled = isSelected || selectedMoodLists.size < EntryActions.MAX_MOODS,
-                    onClick = {
-                        onMoodsChange(
-                            if (isSelected) {
-                                selectedMoodLists - mood
-                            } else {
-                                (selectedMoodLists + mood).take(EntryActions.MAX_MOODS)
-                            },
-                        )
-                    },
+            Column(
+                modifier =
+                    Modifier
+                        .width(280.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+            ) {
+                JournalMoodSlider(
+                    label = "Mood",
+                    value = mood,
+                    onValueChange = onMoodChange,
                 )
+                JournalMoodSlider(
+                    label = "Energy",
+                    value = energy,
+                    onValueChange = onEnergyChange,
+                )
+                if (showSi) {
+                    JournalMoodSlider(
+                        label = "Suicidal ideation",
+                        value = si,
+                        onValueChange = onSiChange,
+                    )
+                }
             }
         }
     }
@@ -328,7 +337,7 @@ private fun CancelBox(
             modifier
                 .fillMaxWidth()
                 .height(CancelEditingBarHeight)
-                .background(MaterialTheme.colorScheme.primaryContainer),
+                .background(MaterialTheme.colorScheme.primary),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(

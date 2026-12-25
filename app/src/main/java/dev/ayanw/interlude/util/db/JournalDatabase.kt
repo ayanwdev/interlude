@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
-@Database(entities = [JournalEntry::class], version = 2, exportSchema = true)
+@Database(entities = [JournalEntry::class], version = 3, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class JournalDatabase : RoomDatabase() {
     abstract fun journalEntryDao(): JournalEntryDao

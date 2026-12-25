@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.actions.EntryActions
 import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
@@ -98,9 +97,11 @@ class JournalViewModel(
     fun update(
         entry: JournalEntry,
         content: String,
-        moods: List<MoodList>,
+        mood: Float?,
+        energy: Float?,
+        si: Float?,
     ) = viewModelScope.launch {
-        actions.update(entry, content, moods)
+        actions.update(entry, content, mood, energy, si)
         clearEditing()
     }
 

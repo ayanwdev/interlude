@@ -209,6 +209,7 @@ class MainActivity : ComponentActivity() {
                                     snackbarHostState.showSnackbar(
                                         message = event.text,
                                         actionLabel = "Undo",
+                                        duration = SnackbarDuration.Short,
                                     )
                                 if (result == SnackbarResult.ActionPerformed) {
                                     event.onUndo()
@@ -360,7 +361,9 @@ class MainActivity : ComponentActivity() {
                                                                 viewModel.update(
                                                                     editing,
                                                                     entry.content,
-                                                                    entry.moodList,
+                                                                    entry.mood,
+                                                                    entry.energy,
+                                                                    entry.si,
                                                                 )
                                                             } else {
                                                                 viewModel.insert(entry)
@@ -374,6 +377,8 @@ class MainActivity : ComponentActivity() {
                                                             ),
                                                         editingEntry = editingEntry,
                                                         onCancel = viewModel::cancelEdit,
+                                                        trackSuicidalIdeation =
+                                                            settings.trackSuicidalIdeation,
                                                     )
                                                 }
                                             }

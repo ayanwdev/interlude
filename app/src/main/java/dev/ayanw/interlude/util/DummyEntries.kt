@@ -10,7 +10,7 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 private val ENTRY_FIELDS =
-    setOf("content", "moodList", "createdAt", "updatedAt", "deletedAt", "bookmarked", "id")
+    setOf("content", "mood", "energy", "si", "createdAt", "updatedAt", "deletedAt", "bookmarked", "id")
 
 @OptIn(ExperimentalTime::class)
 internal fun loadDummyEntries(context: Context): List<JournalEntry> {
@@ -53,15 +53,20 @@ private fun parseDummyEntry(
         fail("content exceeds ${EntryActions.MAX_CONTENT} characters")
     }
 
-    val rawMoods = entry.getJSONArray("moodList")
-    if (rawMoods.length() > EntryActions.MAX_MOODS) fail("moodList exceeds ${EntryActions.MAX_MOODS} moods")
-    val moodList =
-        List(rawMoods.length()) { moodIndex ->
-            val name = rawMoods.getString(moodIndex)
-            MoodList.entries.firstOrNull { it.name == name }
-                ?: fail("unknown mood '$name'")
-        }
-    if (moodList.size != moodList.toSet().size) fail("moodList contains duplicate moods")
+    fun optionalScore(field: String): Float? {
+        if (entry.isNull(field)) return null
+        val value = entry.opt(field)
+        val number =
+            value as? Number
+                ?: fail("$field must be a number or null")
+        val score = number.toFloat()
+        if (score !in -5f..5f) fail("$field must be between -5 and 5")
+        return score
+    }
+
+    val mood = optionalScore("mood")
+    val energy = optionalScore("energy")
+    val si = optionalScore("si")
 
     fun instant(field: String): Instant {
         val value = entry.getString(field)
@@ -84,7 +89,9 @@ private fun parseDummyEntry(
 
     return JournalEntry(
         content = content,
-        moodList = moodList,
+        mood = mood,
+        energy = energy,
+        si = si,
         createdAt = createdAt,
         updatedAt = updatedAt,
         deletedAt = deletedAt,

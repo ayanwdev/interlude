@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
 import dev.ayanw.interlude.util.db.JournalEntryDao
@@ -49,7 +48,9 @@ class EntryImportTest {
             val entry =
                 JournalEntry(
                     content = "Round trip entry",
-                    moodList = listOf(MoodList.CALM, MoodList.GOOD),
+                    mood = 2.5f,
+                    energy = -1.5f,
+                    si = 4f,
                     createdAt = createdAt,
                     updatedAt = createdAt,
                     bookmarked = true,

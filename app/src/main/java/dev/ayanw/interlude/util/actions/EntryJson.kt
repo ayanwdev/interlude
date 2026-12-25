@@ -1,7 +1,6 @@
 package dev.ayanw.interlude.util.actions
 
 import androidx.room.withTransaction
-import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
 import dev.ayanw.interlude.util.parseCanonicalUuid
@@ -19,24 +18,20 @@ class JournalImportException(
 internal fun JournalEntry.toUserJson(): String =
     JSONObject()
         .put("timestamp", createdAt.toString())
-        .put(
-            "moodlist",
-            JSONArray().apply {
-                moodList.forEach { put(it.label) }
-            },
-        ).put("content", content)
+        .put("mood", mood ?: JSONObject.NULL)
+        .put("energy", energy ?: JSONObject.NULL)
+        .put("si", si ?: JSONObject.NULL)
+        .put("content", content)
         .toString(2)
 
 internal fun JournalEntry.toJsonObject(): JSONObject =
     JSONObject()
         .put("id", id)
         .put("content", content)
-        .put(
-            "moods",
-            JSONArray().apply {
-                moodList.forEach { put(it.label) }
-            },
-        ).put("createdAt", createdAt.toString())
+        .put("mood", mood ?: JSONObject.NULL)
+        .put("energy", energy ?: JSONObject.NULL)
+        .put("si", si ?: JSONObject.NULL)
+        .put("createdAt", createdAt.toString())
         .put("updatedAt", updatedAt.toString())
         .put("deletedAt", deletedAt?.toString() ?: JSONObject.NULL)
         .put("bookmarked", bookmarked)
@@ -117,17 +112,19 @@ private fun parseJournalEntryObject(
         fail("content exceeds ${EntryActions.MAX_CONTENT} characters")
     }
 
-    val rawMoods = entry.opt("moods") as? JSONArray ?: fail("moods must be an array")
-    if (rawMoods.length() > EntryActions.MAX_MOODS) {
-        fail("moods exceeds ${EntryActions.MAX_MOODS} moods")
-    }
-    val moodList =
-        List(rawMoods.length()) { moodIndex ->
-            val label = rawMoods.opt(moodIndex) as? String ?: fail("moods[$moodIndex] must be a string")
-            MoodList.entries.firstOrNull { it.label == label }
-                ?: fail("unknown mood '$label'")
+    fun optionalScore(field: String): Float? {
+        if (entry.isNull(field)) return null
+        val value = entry.opt(field) as? Number ?: fail("$field must be a number or null")
+        val score = value.toFloat()
+        if (!score.isFinite() || score !in EntryActions.MIN_SCORE..EntryActions.MAX_SCORE) {
+            fail("$field must be between ${EntryActions.MIN_SCORE.toInt()} and ${EntryActions.MAX_SCORE.toInt()}")
         }
-    if (moodList.size != moodList.toSet().size) fail("moods contains duplicate moods")
+        return score
+    }
+
+    val mood = optionalScore("mood")
+    val energy = optionalScore("energy")
+    val si = optionalScore("si")
 
     fun instant(field: String): Instant {
         val value = entry.opt(field) as? String ?: fail("$field must be a string")
@@ -148,7 +145,9 @@ private fun parseJournalEntryObject(
 
     return JournalEntry(
         content = content,
-        moodList = moodList,
+        mood = mood,
+        energy = energy,
+        si = si,
         createdAt = createdAt,
         updatedAt = updatedAt,
         deletedAt = deletedAt,
@@ -158,4 +157,14 @@ private fun parseJournalEntryObject(
 }
 
 private val IMPORT_FIELDS =
-    setOf("id", "content", "moods", "createdAt", "updatedAt", "deletedAt", "bookmarked")
+    setOf(
+        "id",
+        "content",
+        "mood",
+        "energy",
+        "si",
+        "createdAt",
+        "updatedAt",
+        "deletedAt",
+        "bookmarked",
+    )

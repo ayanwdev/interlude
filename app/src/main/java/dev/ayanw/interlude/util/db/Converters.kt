@@ -1,23 +1,11 @@
 package dev.ayanw.interlude.util.db
 
 import androidx.room.TypeConverter
-import dev.ayanw.interlude.util.MoodList
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 class Converters {
-    @TypeConverter
-    fun fromMoodList(moodLists: List<MoodList>): String = moodLists.joinToString(separator = ",") { it.id.toString() }
-
-    @TypeConverter
-    fun toMoodList(value: String): List<MoodList> =
-        if (value.isBlank()) {
-            emptyList()
-        } else {
-            value.split(",").mapNotNull { it.toIntOrNull()?.let(MoodList::fromId) }
-        }
-
     @TypeConverter
     fun fromInstant(value: Instant?): Long? = value?.toEpochMilliseconds()
 

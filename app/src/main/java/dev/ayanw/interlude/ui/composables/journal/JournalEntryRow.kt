@@ -3,7 +3,6 @@ package dev.ayanw.interlude.ui.composables.journal
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -29,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -37,15 +35,18 @@ import androidx.compose.ui.unit.sp
 import dev.ayanw.interlude.util.db.JournalEntry
 import dev.ayanw.interlude.util.toLocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
+
+private fun Float?.toScoreLabel(): String = this?.let { String.format(Locale.US, "%.1f", it) } ?: "—"
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun JournalEntryRow(
+    modifier: Modifier = Modifier,
     entry: JournalEntry,
     editingId: String? = null,
-    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onLongClick: () -> Unit = {},
 ) {
@@ -129,18 +130,14 @@ fun JournalEntryRow(
                     }
                 }
                 Text(
-                    text = entry.createdAt.toLocalDateTime().format(TimeFormat),
+                    text =
+                        "${entry.createdAt.toLocalDateTime().format(TimeFormat)} " +
+                            "(mood ${entry.mood.toScoreLabel()}, " +
+                            "energy ${entry.energy.toScoreLabel()}, " +
+                            "si ${entry.si.toScoreLabel()})",
                     style = timeStyle,
                     color = timeColor,
                 )
-                entry.moodList.forEach { mood ->
-                    Spacer(modifier = Modifier.width(7.dp))
-                    Image(
-                        painter = painterResource(mood.icon),
-                        contentDescription = mood.label,
-                        modifier = Modifier.size(19.dp),
-                    )
-                }
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(

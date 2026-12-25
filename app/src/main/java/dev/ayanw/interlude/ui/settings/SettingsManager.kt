@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import dev.ayanw.interlude.BuildConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -53,8 +54,8 @@ enum class Accent(
 data class Settings(
     val theme: ThemeMode = defaultThemeMode(),
     val accent: Accent = Accent.Default,
-    val developerMode: Boolean = false,
-    val trackSuicidalIdeation: Boolean = false,
+    val developerMode: Boolean = BuildConfig.DEBUG,
+    val trackSuicidalIdeation: Boolean = BuildConfig.DEBUG,
 )
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
@@ -76,8 +77,8 @@ class SettingsManager(
                     ThemeMode.entries.find { it.name == preferences[THEME] }
                         ?: defaultThemeMode(),
                 accent = Accent.entries.find { it.name == preferences[ACCENT] } ?: Accent.Default,
-                developerMode = preferences[DEV_MODE] ?: false,
-                trackSuicidalIdeation = preferences[TRACK_SUICIDAL_IDEATION] ?: false,
+                developerMode = preferences[DEV_MODE] ?: BuildConfig.DEBUG,
+                trackSuicidalIdeation = preferences[TRACK_SUICIDAL_IDEATION] ?: BuildConfig.DEBUG,
             )
         }
 

@@ -4,7 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
-import dev.ayanw.interlude.util.MoodList
 import dev.ayanw.interlude.util.db.JournalDatabase
 import dev.ayanw.interlude.util.db.JournalEntry
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -66,11 +65,15 @@ class EntryActions(
     suspend fun update(
         entry: JournalEntry,
         content: String,
-        moods: List<MoodList>,
+        mood: Float?,
+        energy: Float?,
+        si: Float?,
     ) = dao.update(
         entry.copy(
             content = content.take(MAX_CONTENT),
-            moodList = moods.take(MAX_MOODS),
+            mood = mood?.coerceIn(MIN_SCORE, MAX_SCORE),
+            energy = energy?.coerceIn(MIN_SCORE, MAX_SCORE),
+            si = si?.coerceIn(MIN_SCORE, MAX_SCORE),
             updatedAt = Clock.System.now(),
         ),
     )
@@ -91,7 +94,8 @@ class EntryActions(
 
     companion object {
         const val MAX_CONTENT = 512
-        const val MAX_MOODS = 2
+        const val MIN_SCORE = -5f
+        const val MAX_SCORE = 5f
         val TRASH_RETENTION = 30.days
     }
 }

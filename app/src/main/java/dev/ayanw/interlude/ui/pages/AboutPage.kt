@@ -33,14 +33,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import dev.ayanw.interlude.BuildConfig
 import dev.ayanw.interlude.R
@@ -154,30 +148,6 @@ fun AboutPage(modifier: Modifier = Modifier) {
 
             AboutSection(title = "Credits") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text =
-                            buildAnnotatedString {
-                                append("Emoji graphics by Twemoji, licensed under ")
-                                withLink(
-                                    LinkAnnotation.Url(
-                                        url = Constants.TWEMOJI_LICENSE_URL,
-                                        styles =
-                                            TextLinkStyles(
-                                                style =
-                                                    SpanStyle(
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        textDecoration = TextDecoration.Underline,
-                                                    ),
-                                            ),
-                                    ),
-                                ) {
-                                    append("CC-BY-4.0")
-                                }
-                                append(".")
-                            },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                     Text(
                         text = "Navigation and UI icons from Material Icons, licensed under Apache 2.0.",
                         style = MaterialTheme.typography.bodyMedium,
