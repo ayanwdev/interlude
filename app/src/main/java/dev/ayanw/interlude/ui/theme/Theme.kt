@@ -22,6 +22,21 @@ private val DarkColorScheme =
         tertiary = Pink80,
     )
 
+private val AmoledColorScheme =
+    darkColorScheme(
+        primary = Purple80,
+        secondary = PurpleGrey80,
+        tertiary = Pink80,
+        background = Color.Black,
+        surface = Color.Black,
+        surfaceVariant = Color(0xFF1F1F1F),
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = Color.Black,
+        surfaceContainer = Color.Black,
+        surfaceContainerHigh = Color.Black,
+        surfaceContainerHighest = Color(0xFF141414),
+    )
+
 private val LightColorScheme =
     lightColorScheme(
         primary = Purple40,
@@ -47,7 +62,7 @@ fun InterludeTheme(
     val darkTheme =
         when (themeMode) {
             ThemeMode.AUTO, ThemeMode.MATERIAL_YOU -> isSystemInDarkTheme()
-            ThemeMode.DARK -> true
+            ThemeMode.AMOLED, ThemeMode.DARK -> true
             ThemeMode.LIGHT -> false
         }
     val dynamicColor = themeMode == ThemeMode.MATERIAL_YOU
@@ -59,7 +74,11 @@ fun InterludeTheme(
             }
 
             else -> {
-                val baseScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+                val baseScheme =
+                    when (themeMode) {
+                        ThemeMode.AMOLED -> AmoledColorScheme
+                        else -> if (darkTheme) DarkColorScheme else LightColorScheme
+                    }
                 baseScheme.copy(
                     primary = accent.color,
                     onPrimary = accent.contentColor(),

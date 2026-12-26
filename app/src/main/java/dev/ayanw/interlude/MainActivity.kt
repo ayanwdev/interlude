@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -184,6 +185,7 @@ class MainActivity : ComponentActivity() {
                 val editingEntry = viewModel.editingEntry
                 var selectedPage by rememberSaveable { mutableStateOf(AppBottomNavPage.Journal) }
                 var subPage by rememberSaveable { mutableStateOf<SubPage?>(null) }
+                val pageStateHolder = rememberSaveableStateHolder()
 
                 BackHandler(enabled = editingEntry != null) {
                     viewModel.cancelEdit()
@@ -308,6 +310,7 @@ class MainActivity : ComponentActivity() {
                                     AppBottomNavContent(
                                         selectedPage = selectedPage,
                                         modifier = Modifier.fillMaxSize(),
+                                        stateHolder = pageStateHolder,
                                     ) { page ->
                                         when (page) {
                                             AppBottomNavPage.Journal -> {

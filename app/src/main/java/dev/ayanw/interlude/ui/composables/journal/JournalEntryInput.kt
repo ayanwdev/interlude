@@ -47,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.zIndex
 import dev.ayanw.interlude.util.actions.EntryActions
 import dev.ayanw.interlude.util.db.JournalEntry
@@ -68,9 +70,10 @@ fun JournalEntryInput(
     trackSuicidalIdeation: Boolean = false,
 ) {
     val textFieldState = rememberTextFieldState(editingEntry?.content.orEmpty())
-    var mood by remember { mutableStateOf(editingEntry?.mood) }
-    var energy by remember { mutableStateOf(editingEntry?.energy) }
-    var si by remember { mutableStateOf(editingEntry?.si) }
+    var mood by rememberSaveable { mutableStateOf(editingEntry?.mood) }
+    var energy by rememberSaveable { mutableStateOf(editingEntry?.energy) }
+    var si by rememberSaveable { mutableStateOf(editingEntry?.si) }
+    var syncedEditingKey by rememberSaveable { mutableStateOf<String?>(null) }
     val inputTransformation = remember { InputTransformation.maxLength(EntryActions.MAX_CONTENT) }
     val content = textFieldState.text.trim().toString()
     val canSubmit = content.isNotEmpty()
@@ -88,6 +91,9 @@ fun JournalEntryInput(
         )
 
     LaunchedEffect(editingEntry?.id) {
+        val editingKey = editingEntry?.id?.toString() ?: NEW_ENTRY_KEY
+        if (syncedEditingKey == editingKey) return@LaunchedEffect
+        syncedEditingKey = editingKey
         if (editingEntry != null) {
             textFieldState.setTextAndPlaceCursorAtEnd(editingEntry.content)
             mood = editingEntry.mood
@@ -255,12 +261,12 @@ fun MoodPicker(
     energy: Float?,
     si: Float?,
     showSi: Boolean,
-    onMoodChange: (Float) -> Unit,
-    onEnergyChange: (Float) -> Unit,
-    onSiChange: (Float) -> Unit,
+    onMoodChange: (Float?) -> Unit,
+    onEnergyChange: (Float?) -> Unit,
+    onSiChange: (Float?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
     val hasChanges = mood != null || energy != null || si != null
     val iconTint =
         if (hasChanges) {
@@ -295,6 +301,7 @@ fun MoodPicker(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
+            properties = PopupProperties(focusable = false),
         ) {
             Column(
                 modifier =
@@ -324,6 +331,7 @@ fun MoodPicker(
     }
 }
 
+private const val NEW_ENTRY_KEY = "new-entry"
 private val CancelEditingBarHeight = 36.dp
 
 @Composable

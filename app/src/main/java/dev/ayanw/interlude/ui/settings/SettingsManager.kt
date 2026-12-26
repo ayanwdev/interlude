@@ -15,6 +15,7 @@ enum class ThemeMode(
 ) {
     AUTO("Auto"),
     MATERIAL_YOU("Material You"),
+    AMOLED("AMOLED"),
     DARK("Dark"),
     LIGHT("Light"),
     ;
