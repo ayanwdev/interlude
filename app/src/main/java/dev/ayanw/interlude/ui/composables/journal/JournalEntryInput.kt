@@ -119,7 +119,6 @@ fun JournalEntryInput(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-//                        .background(MaterialTheme.colorScheme.onErrorContainer)
                         .padding(top = 10.dp, end = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.Bottom,
             ) {

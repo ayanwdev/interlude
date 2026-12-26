@@ -132,9 +132,9 @@ fun JournalEntryRow(
                 Text(
                     text =
                         "${entry.createdAt.toLocalDateTime().format(TimeFormat)} " +
-                            "(mood ${entry.mood.toScoreLabel()}, " +
+                            "[mood ${entry.mood.toScoreLabel()}, " +
                             "energy ${entry.energy.toScoreLabel()}, " +
-                            "si ${entry.si.toScoreLabel()})",
+                            "si ${entry.si.toScoreLabel()}]",
                     style = timeStyle,
                     color = timeColor,
                 )

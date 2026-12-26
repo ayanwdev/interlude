@@ -40,6 +40,10 @@ class JournalViewModel(
         dao
             .observeBookmarked()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val trashEntries: StateFlow<List<JournalEntry>> =
+        dao
+            .observeTrash()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun loadMore() {
         if (!hasMore.value) return
@@ -92,6 +96,16 @@ class JournalViewModel(
     fun restore(entry: JournalEntry) =
         viewModelScope.launch {
             actions.restore(entry)
+        }
+
+    fun deleteForever(entry: JournalEntry) =
+        viewModelScope.launch {
+            actions.deleteForever(entry)
+        }
+
+    fun clearTrash() =
+        viewModelScope.launch {
+            actions.clearTrash()
         }
 
     fun update(

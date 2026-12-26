@@ -22,15 +22,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,11 +47,13 @@ import dev.ayanw.interlude.ui.composables.AppBottomNavContent
 import dev.ayanw.interlude.ui.composables.AppBottomNavPage
 import dev.ayanw.interlude.ui.composables.AppTopBar
 import dev.ayanw.interlude.ui.composables.journal.JournalEntryInput
+import dev.ayanw.interlude.ui.composables.journal.JournalEntryLoader
 import dev.ayanw.interlude.ui.composables.journal.JournalWall
 import dev.ayanw.interlude.ui.pages.AboutPage
 import dev.ayanw.interlude.ui.pages.BookmarkPage
 import dev.ayanw.interlude.ui.pages.CalendarPage
 import dev.ayanw.interlude.ui.pages.SettingsPage
+import dev.ayanw.interlude.ui.pages.TrashPage
 import dev.ayanw.interlude.ui.settings.Settings
 import dev.ayanw.interlude.ui.settings.SettingsManager
 import dev.ayanw.interlude.ui.theme.InterludeTheme
@@ -87,6 +85,8 @@ class MainActivity : ComponentActivity() {
                     viewModel.entries.collectAsState(initial = emptyList())
                 val bookmarkedEntries by
                     viewModel.bookmarkedEntries.collectAsState(initial = emptyList())
+                val trashEntries by
+                    viewModel.trashEntries.collectAsState(initial = emptyList())
                 val hasMore by viewModel.hasMore.collectAsState(initial = false)
                 val scope = rememberCoroutineScope()
                 var isLoadingMore by remember { mutableStateOf(false) }
@@ -233,8 +233,10 @@ class MainActivity : ComponentActivity() {
                             onBookmarksClick = { subPage = SubPage.Bookmarks },
                             bookmarksOpen = subPage == SubPage.Bookmarks,
                             aboutOpen = subPage == SubPage.About,
+                            trashOpen = subPage == SubPage.Trash,
                             onBackClick = { subPage = null },
                             onAboutBackClick = { subPage = null },
+                            onTrashBackClick = { subPage = null },
                         )
                     },
                     bottomBar = {
@@ -294,6 +296,14 @@ class MainActivity : ComponentActivity() {
                                     AboutPage(modifier = Modifier.fillMaxSize())
                                 }
 
+                                SubPage.Trash -> {
+                                    TrashPage(
+                                        entries = trashEntries,
+                                        viewModel = viewModel,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                }
+
                                 null -> {
                                     AppBottomNavContent(
                                         selectedPage = selectedPage,
@@ -337,21 +347,12 @@ class MainActivity : ComponentActivity() {
                                                             modifier = Modifier.fillMaxSize(),
                                                         )
                                                         if (isLoadingMore) {
-                                                            Surface(
+                                                            JournalEntryLoader(
                                                                 modifier =
                                                                     Modifier
                                                                         .align(Alignment.TopCenter)
                                                                         .padding(top = 12.dp),
-                                                                shape = CircleShape,
-                                                                color =
-                                                                    MaterialTheme.colorScheme
-                                                                        .surfaceContainerHigh,
-                                                                shadowElevation = 2.dp,
-                                                            ) {
-                                                                CircularProgressIndicator(
-                                                                    modifier = Modifier.padding(12.dp),
-                                                                )
-                                                            }
+                                                            )
                                                         }
                                                     }
                                                     JournalEntryInput(
@@ -430,6 +431,7 @@ class MainActivity : ComponentActivity() {
                                                             arrayOf("application/json", "text/plain"),
                                                         )
                                                     },
+                                                    onTrashClick = { subPage = SubPage.Trash },
                                                     onReportBug = {
                                                         runCatching {
                                                             uriHandler.openUri(Constants.NEW_ISSUE_URL)
@@ -469,4 +471,5 @@ class MainActivity : ComponentActivity() {
 private enum class SubPage {
     Bookmarks,
     About,
+    Trash,
 }

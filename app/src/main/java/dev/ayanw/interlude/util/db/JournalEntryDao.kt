@@ -72,4 +72,7 @@ interface JournalEntryDao {
 
     @Query("DELETE FROM journal_entries WHERE deletedAt IS NOT NULL AND deletedAt < :cutoff")
     suspend fun purgeTrashBefore(cutoff: Instant)
+
+    @Query("DELETE FROM journal_entries WHERE deletedAt IS NOT NULL")
+    suspend fun clearTrash(): Int
 }

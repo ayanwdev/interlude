@@ -23,8 +23,10 @@ fun AppTopBar(
     onBookmarksClick: () -> Unit = {},
     bookmarksOpen: Boolean = false,
     aboutOpen: Boolean = false,
+    trashOpen: Boolean = false,
     onBackClick: () -> Unit = {},
     onAboutBackClick: () -> Unit = {},
+    onTrashBackClick: () -> Unit = {},
 ) {
     TopAppBar(
         title = {
@@ -32,14 +34,22 @@ fun AppTopBar(
                 text =
                     when {
                         aboutOpen -> "About"
+                        trashOpen -> "Trash"
                         bookmarksOpen -> "Bookmarks"
                         else -> selectedPage.title()
                     },
             )
         },
         navigationIcon = {
-            if (bookmarksOpen || aboutOpen) {
-                IconButton(onClick = if (aboutOpen) onAboutBackClick else onBackClick) {
+            if (bookmarksOpen || aboutOpen || trashOpen) {
+                IconButton(
+                    onClick =
+                        when {
+                            aboutOpen -> onAboutBackClick
+                            trashOpen -> onTrashBackClick
+                            else -> onBackClick
+                        },
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
@@ -48,7 +58,12 @@ fun AppTopBar(
             }
         },
         actions = {
-            if (!bookmarksOpen && !aboutOpen && selectedPage == AppBottomNavPage.Journal) {
+            if (
+                !bookmarksOpen &&
+                !aboutOpen &&
+                !trashOpen &&
+                selectedPage == AppBottomNavPage.Journal
+            ) {
                 IconButton(onClick = onSearchClick) {
                     Icon(
                         imageVector = Icons.Filled.Search,

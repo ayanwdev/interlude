@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Palette
@@ -43,6 +44,7 @@ fun SettingsPage(
     onDeveloperModeChange: (Boolean) -> Unit = {},
     onExportData: () -> Unit = {},
     onImportData: () -> Unit = {},
+    onTrashClick: () -> Unit = {},
     onReportBug: () -> Unit = {},
     onExportLogs: () -> Unit = {},
     onGithubRepo: () -> Unit = {},
@@ -109,6 +111,15 @@ fun SettingsPage(
                 SettingControl.Action(
                     icon = Icons.Filled.Download,
                     onClick = onImportData,
+                ),
+        )
+        SettingsEntry(
+            title = "Trash",
+            icon = Icons.Filled.Delete,
+            control =
+                SettingControl.Link(
+                    isExternal = false,
+                    onClick = onTrashClick,
                 ),
         )
 

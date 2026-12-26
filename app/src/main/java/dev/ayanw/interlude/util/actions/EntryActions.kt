@@ -62,6 +62,20 @@ class EntryActions(
 
     suspend fun deleteForever(entry: JournalEntry) = dao.delete(entry)
 
+    suspend fun clearTrash(): Int {
+        val count = dao.clearTrash()
+        _events.emit(
+            ActionEvent.Message(
+                when (count) {
+                    0 -> "Trash is already empty"
+                    1 -> "Deleted 1 entry from trash"
+                    else -> "Deleted $count entries from trash"
+                },
+            ),
+        )
+        return count
+    }
+
     suspend fun update(
         entry: JournalEntry,
         content: String,
