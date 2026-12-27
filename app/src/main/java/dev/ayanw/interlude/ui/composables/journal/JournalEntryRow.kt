@@ -5,8 +5,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,9 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.SentimentNeutral
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,25 +33,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.interlude.ui.settings.ThemeMode
+import dev.ayanw.interlude.ui.theme.InterludeTheme
 import dev.ayanw.interlude.util.db.JournalEntry
 import dev.ayanw.interlude.util.toLocalDateTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
 private val TimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
-private fun Float?.toScoreLabel(): String = this?.let { String.format(Locale.US, "%.1f", it) } ?: "—"
-
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun JournalEntryRow(
     modifier: Modifier = Modifier,
     entry: JournalEntry,
     editingId: String? = null,
+    showWillToLive: Boolean = false,
     enabled: Boolean = true,
     onLongClick: () -> Unit = {},
 ) {
@@ -75,13 +81,10 @@ fun JournalEntryRow(
             animationSpec = tween(durationMillis = 200),
             label = "editTimeColor",
         )
-    val timeStyle =
-        MaterialTheme.typography.bodyMedium.copy(
-            fontFamily = FontFamily.Monospace,
-            fontSize = 15.sp,
-            lineHeight = 20.sp,
-            fontWeight = FontWeight.Medium,
-        )
+    val timeStyle = journalTimeStyle()
+    val moodIcon = Icons.Filled.SentimentNeutral
+    val energyIcon = Icons.Filled.Bolt
+    val siIcon = Icons.Filled.Favorite
 
     Row(
         modifier =
@@ -129,15 +132,48 @@ fun JournalEntryRow(
                         )
                     }
                 }
-                Text(
-                    text =
-                        "${entry.createdAt.toLocalDateTime().format(TimeFormat)} " +
-                            "[mood ${entry.mood.toScoreLabel()}, " +
-                            "energy ${entry.energy.toScoreLabel()}, " +
-                            "si ${entry.si.toScoreLabel()}]",
-                    style = timeStyle,
-                    color = timeColor,
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = entry.createdAt.toLocalDateTime().format(TimeFormat),
+                        style = timeStyle,
+                        color = timeColor,
+                    )
+                    FlowRow(
+                        modifier = Modifier.weight(1f).padding(start = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        entry.mood?.let { value ->
+                            JournalEntryChip(
+                                icon = moodIcon,
+                                value = value,
+                                contentDescription = "Mood",
+                                modifier = Modifier.align(Alignment.CenterVertically),
+                            )
+                        }
+                        entry.energy?.let { value ->
+                            JournalEntryChip(
+                                icon = energyIcon,
+                                value = value,
+                                contentDescription = "Energy",
+                                modifier = Modifier.align(Alignment.CenterVertically),
+                            )
+                        }
+                        if (showWillToLive) {
+                            entry.si?.let { value ->
+                                JournalEntryChip(
+                                    icon = siIcon,
+                                    value = value,
+                                    contentDescription = "Suicidal ideation",
+                                    modifier = Modifier.align(Alignment.CenterVertically),
+                                )
+                            }
+                        }
+                    }
+                }
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -153,4 +189,95 @@ fun JournalEntryRow(
             )
         }
     }
+}
+
+@OptIn(ExperimentalTime::class)
+private fun previewEntry(
+    content: String,
+    mood: Float? = null,
+    energy: Float? = null,
+    si: Float? = null,
+): JournalEntry =
+    JournalEntry(
+        content = content,
+        mood = mood,
+        energy = energy,
+        si = si,
+        createdAt = Instant.parse("2026-12-27T09:30:00Z"),
+    )
+
+@Composable
+private fun JournalEntryRowPreview(
+    themeMode: ThemeMode,
+    entry: JournalEntry,
+    showWillToLive: Boolean,
+) {
+    InterludeTheme(themeMode = themeMode) {
+        Box(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)) {
+            JournalEntryRow(
+                entry = entry,
+                showWillToLive = showWillToLive,
+            )
+        }
+    }
+}
+
+@Preview(name = "All values - Light", showBackground = true)
+@Composable
+private fun JournalEntryRowAllLightPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.LIGHT,
+        entry = previewEntry("All scores set", mood = 3f, energy = -2.5f, si = 0f),
+        showWillToLive = true,
+    )
+}
+
+@Preview(name = "All values - Dark", showBackground = true)
+@Composable
+private fun JournalEntryRowAllDarkPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.DARK,
+        entry = previewEntry("All scores set", mood = 3f, energy = -2.5f, si = 0f),
+        showWillToLive = true,
+    )
+}
+
+@Preview(name = "Some values - Light", showBackground = true)
+@Composable
+private fun JournalEntryRowSomeLightPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.LIGHT,
+        entry = previewEntry("Only mood set to zero", mood = 0f),
+        showWillToLive = true,
+    )
+}
+
+@Preview(name = "Some values - Dark", showBackground = true)
+@Composable
+private fun JournalEntryRowSomeDarkPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.DARK,
+        entry = previewEntry("Only mood set to zero", mood = 0f),
+        showWillToLive = true,
+    )
+}
+
+@Preview(name = "No values - Light", showBackground = true)
+@Composable
+private fun JournalEntryRowNoValuesLightPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.LIGHT,
+        entry = previewEntry("No scores set"),
+        showWillToLive = true,
+    )
+}
+
+@Preview(name = "No values - Dark", showBackground = true)
+@Composable
+private fun JournalEntryRowNoValuesDarkPreview() {
+    JournalEntryRowPreview(
+        themeMode = ThemeMode.DARK,
+        entry = previewEntry("No scores set"),
+        showWillToLive = true,
+    )
 }

@@ -117,15 +117,15 @@ fun SettingsEntry(
                 trailing = {
                     val background =
                         if (enabled) {
-                            MaterialTheme.colorScheme.secondaryContainer
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
-                            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = DISABLED_ALPHA)
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = DISABLED_ALPHA)
                         }
                     val contentColor =
                         if (enabled) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
+                            MaterialTheme.colorScheme.onPrimaryContainer
                         } else {
-                            MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = DISABLED_ALPHA)
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = DISABLED_ALPHA)
                         }
                     Box(
                         modifier =

@@ -34,10 +34,10 @@ fun JournalDateSeparator(
     modifier: Modifier = Modifier,
 ) {
     val railColor = MaterialTheme.colorScheme.outlineVariant
-    val lineColor = MaterialTheme.colorScheme.outline
+    val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f)
     val anchorColor = MaterialTheme.colorScheme.primary
     val anchorFillColor = MaterialTheme.colorScheme.primaryContainer
-    val labelColor = MaterialTheme.colorScheme.onSurface
+    val labelColor = MaterialTheme.colorScheme.primary
     val dateStyle =
         MaterialTheme.typography.bodyLarge.copy(
             fontWeight = FontWeight.SemiBold,

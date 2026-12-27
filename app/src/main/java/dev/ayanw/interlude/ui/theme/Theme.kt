@@ -9,6 +9,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import dev.ayanw.interlude.ui.settings.Accent
@@ -79,9 +80,24 @@ fun InterludeTheme(
                         ThemeMode.AMOLED -> AmoledColorScheme
                         else -> if (darkTheme) DarkColorScheme else LightColorScheme
                     }
+                val accentColor = accent.color
+                val primaryContainer =
+                    if (darkTheme) {
+                        lerp(baseScheme.surface, accentColor, 0.28f)
+                    } else {
+                        lerp(baseScheme.surface, accentColor, 0.18f)
+                    }
+                val onPrimaryContainer =
+                    if (darkTheme) {
+                        lerp(accentColor, Color.White, 0.55f)
+                    } else {
+                        lerp(accentColor, Color.Black, 0.45f)
+                    }
                 baseScheme.copy(
-                    primary = accent.color,
+                    primary = accentColor,
                     onPrimary = accent.contentColor(),
+                    primaryContainer = primaryContainer,
+                    onPrimaryContainer = onPrimaryContainer,
                 )
             }
         }

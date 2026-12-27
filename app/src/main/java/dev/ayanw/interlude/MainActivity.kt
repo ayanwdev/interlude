@@ -289,6 +289,7 @@ class MainActivity : ComponentActivity() {
                                         entries = bookmarkedEntries,
                                         viewModel = viewModel,
                                         developerMode = settings.developerMode,
+                                        showWillToLive = settings.trackSuicidalIdeation,
                                         onEditEntry = { subPage = null },
                                         modifier = Modifier.fillMaxSize(),
                                     )
@@ -326,6 +327,8 @@ class MainActivity : ComponentActivity() {
                                                             viewModel = viewModel,
                                                             hasMore = hasMore,
                                                             developerMode = settings.developerMode,
+                                                            showWillToLive =
+                                                                settings.trackSuicidalIdeation,
                                                             onLoadMore = {
                                                                 if (!isLoadingMore && viewModel.hasMore.value) {
                                                                     isLoadingMore = true

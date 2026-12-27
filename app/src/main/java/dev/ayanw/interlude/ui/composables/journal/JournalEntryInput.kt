@@ -350,7 +350,7 @@ private fun CancelBox(
         Text(
             text = "EDITING",
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.padding(start = 10.dp),
         )
 
@@ -365,14 +365,14 @@ private fun CancelBox(
             Text(
                 text = "×",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.padding(start = 10.dp),
             )
             Text(
                 text = "CANCEL",
                 modifier = Modifier.padding(start = 5.dp, end = 10.dp),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = MaterialTheme.colorScheme.onPrimary,
             )
         }
     }

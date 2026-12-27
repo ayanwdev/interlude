@@ -85,6 +85,7 @@ fun AppBottomNav(
                 colors =
                     NavigationBarItemDefaults.colors(
                         selectedIconColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
                         indicatorColor = Color.Transparent,
                     ),
             )

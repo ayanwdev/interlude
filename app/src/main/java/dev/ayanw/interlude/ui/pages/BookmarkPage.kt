@@ -18,6 +18,7 @@ fun BookmarkPage(
     viewModel: JournalViewModel,
     modifier: Modifier = Modifier,
     developerMode: Boolean = false,
+    showWillToLive: Boolean = false,
     onEditEntry: () -> Unit = {},
 ) {
     if (entries.isEmpty()) {
@@ -37,6 +38,7 @@ fun BookmarkPage(
             viewModel = viewModel,
             modifier = modifier,
             developerMode = developerMode,
+            showWillToLive = showWillToLive,
             onEditEntry = { entry ->
                 viewModel.startEditing(entry)
                 onEditEntry()

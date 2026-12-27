@@ -39,6 +39,7 @@ fun JournalWall(
     hasMore: Boolean = false,
     onLoadMore: () -> Unit = {},
     developerMode: Boolean = false,
+    showWillToLive: Boolean = false,
     onEditEntry: (JournalEntry) -> Unit = { viewModel.startEditing(it) },
 ) {
     val listState = rememberLazyListState()
@@ -117,6 +118,7 @@ fun JournalWall(
                     JournalEntryRow(
                         entry = item.entry,
                         editingId = editingEntry?.id,
+                        showWillToLive = showWillToLive,
                         enabled = editingEntry == null,
                         modifier = itemModifier,
                         onLongClick = { selectedEntry = item.entry },
