@@ -24,7 +24,6 @@ Jot down what you're doing and how you feel, between tasks.
 - **Bookmarks and trash:** restore deleted entries within 30 days.
 - **Import and export:** back up and restore your entries as JSON.
 - **Themes:** Auto, Material You (Android 12+), AMOLED, dark and light, with five accent colors.
-- **Developer mode:** copy full entry JSON and export diagnostic logs.
 - **Private:** no internet permission, accounts, ads or analytics.
 
 > Interlude is a journal, not a medical or crisis tool, and nobody monitors your entries. If you might be in danger, contact local emergency services or find a helpline at [findahelpline.com](https://findahelpline.com).

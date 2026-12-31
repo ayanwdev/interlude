@@ -14,11 +14,18 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalCoroutinesApi::class, ExperimentalTime::class)
@@ -44,6 +51,62 @@ class JournalViewModel(
         dao
             .observeTrash()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val _calendarSelection =
+        MutableStateFlow(
+            CalendarSelection(
+                month = YearMonth.now(ZoneId.systemDefault()),
+                mode = TrendMode.MONTH,
+            ),
+        )
+    val calendarSelection: StateFlow<CalendarSelection> = _calendarSelection.asStateFlow()
+
+    val calendarData: StateFlow<CalendarData> =
+        _calendarSelection
+            .flatMapLatest { selection ->
+                val zone = ZoneId.systemDefault()
+                val range = selection.queryRange(zone)
+                dao
+                    .observeActiveBetween(range.first, range.second)
+                    .map { entries -> buildCalendarData(selection, entries, zone) }
+                    .onStart { emit(emptyCalendarData(selection)) }
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = emptyCalendarData(_calendarSelection.value),
+            )
+
+    private val _selectedCalendarDay = MutableStateFlow<LocalDate?>(null)
+    val selectedCalendarDay: StateFlow<LocalDate?> = _selectedCalendarDay.asStateFlow()
+
+    val dayEntries: StateFlow<List<JournalEntry>> =
+        _selectedCalendarDay
+            .flatMapLatest { date ->
+                if (date == null) {
+                    flowOf(emptyList())
+                } else {
+                    val zone = ZoneId.systemDefault()
+                    val start = date.startOfDayInstant(zone)
+                    val end = date.plusDays(1).startOfDayInstant(zone)
+                    dao
+                        .observeActiveBetween(start, end)
+                        .onStart { emit(emptyList()) }
+                }
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setCalendarMonth(month: YearMonth) {
+        val currentMonth = YearMonth.now(ZoneId.systemDefault())
+        val clampedMonth = if (month > currentMonth) currentMonth else month
+        _calendarSelection.update { it.copy(month = clampedMonth) }
+    }
+
+    fun setTrendMode(mode: TrendMode) {
+        _calendarSelection.update { it.copy(mode = mode) }
+    }
+
+    fun selectCalendarDay(date: LocalDate?) {
+        _selectedCalendarDay.value = date
+    }
 
     fun loadMore() {
         if (!hasMore.value) return
@@ -125,5 +188,21 @@ class JournalViewModel(
 
     companion object {
         const val PAGE_SIZE = 33
+    }
+}
+
+@OptIn(ExperimentalTime::class)
+private fun CalendarSelection.queryRange(zone: ZoneId): Pair<kotlin.time.Instant, kotlin.time.Instant> {
+    val month = month
+    return when (mode) {
+        TrendMode.MONTH -> {
+            month.atDay(1).startOfDayInstant(zone) to
+                month.plusMonths(1).atDay(1).startOfDayInstant(zone)
+        }
+
+        TrendMode.YEAR -> {
+            LocalDate.of(month.year, 1, 1).startOfDayInstant(zone) to
+                LocalDate.of(month.year + 1, 1, 1).startOfDayInstant(zone)
+        }
     }
 }

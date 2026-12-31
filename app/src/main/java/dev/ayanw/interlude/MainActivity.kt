@@ -53,8 +53,10 @@ import dev.ayanw.interlude.ui.composables.journal.JournalWall
 import dev.ayanw.interlude.ui.pages.AboutPage
 import dev.ayanw.interlude.ui.pages.BookmarkPage
 import dev.ayanw.interlude.ui.pages.CalendarPage
+import dev.ayanw.interlude.ui.pages.DatePage
 import dev.ayanw.interlude.ui.pages.SettingsPage
 import dev.ayanw.interlude.ui.pages.TrashPage
+import dev.ayanw.interlude.ui.pages.WorkInProgressPage
 import dev.ayanw.interlude.ui.settings.Settings
 import dev.ayanw.interlude.ui.settings.SettingsManager
 import dev.ayanw.interlude.ui.theme.InterludeTheme
@@ -68,6 +70,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.time.Duration.Companion.milliseconds
 
 class MainActivity : ComponentActivity() {
@@ -89,6 +92,10 @@ class MainActivity : ComponentActivity() {
                 val trashEntries by
                     viewModel.trashEntries.collectAsState(initial = emptyList())
                 val hasMore by viewModel.hasMore.collectAsState(initial = false)
+                val calendarSelection by viewModel.calendarSelection.collectAsState()
+                val calendarData by viewModel.calendarData.collectAsState()
+                val selectedCalendarDay by viewModel.selectedCalendarDay.collectAsState()
+                val dayEntries by viewModel.dayEntries.collectAsState()
                 val scope = rememberCoroutineScope()
                 var isLoadingMore by remember { mutableStateOf(false) }
                 val snackbarHostState = remember { SnackbarHostState() }
@@ -236,9 +243,22 @@ class MainActivity : ComponentActivity() {
                             bookmarksOpen = subPage == SubPage.Bookmarks,
                             aboutOpen = subPage == SubPage.About,
                             trashOpen = subPage == SubPage.Trash,
+                            dayOpen = subPage == SubPage.Day,
+                            dayDate = selectedCalendarDay,
                             onBackClick = { subPage = null },
                             onAboutBackClick = { subPage = null },
                             onTrashBackClick = { subPage = null },
+                            onDayPreviousClick = {
+                                selectedCalendarDay?.minusDays(1)?.let(viewModel::selectCalendarDay)
+                            },
+                            onDayNextClick = {
+                                selectedCalendarDay?.let { date ->
+                                    val next = date.plusDays(1)
+                                    if (!next.isAfter(LocalDate.now(ZoneId.systemDefault()))) {
+                                        viewModel.selectCalendarDay(next)
+                                    }
+                                }
+                            },
                         )
                     },
                     bottomBar = {
@@ -305,6 +325,26 @@ class MainActivity : ComponentActivity() {
                                         viewModel = viewModel,
                                         modifier = Modifier.fillMaxSize(),
                                     )
+                                }
+
+                                SubPage.Day -> {
+                                    val date = selectedCalendarDay
+                                    if (date != null) {
+                                        DatePage(
+                                            date = date,
+                                            entries = dayEntries,
+                                            viewModel = viewModel,
+                                            developerMode = settings.developerMode,
+                                            showWillToLive = settings.trackSuicidalIdeation,
+                                            onEditEntry = {
+                                                selectedPage = AppBottomNavPage.Journal
+                                                subPage = null
+                                            },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    } else {
+                                        WorkInProgressPage(modifier = Modifier.fillMaxSize())
+                                    }
                                 }
 
                                 null -> {
@@ -391,7 +431,20 @@ class MainActivity : ComponentActivity() {
                                             }
 
                                             AppBottomNavPage.Calendar -> {
-                                                CalendarPage(modifier = Modifier.fillMaxSize())
+                                                CalendarPage(
+                                                    selection = calendarSelection,
+                                                    data = calendarData,
+                                                    selectedDate = selectedCalendarDay,
+                                                    showWillToLive =
+                                                        settings.trackSuicidalIdeation,
+                                                    onMonthChange = viewModel::setCalendarMonth,
+                                                    onTrendModeChange = viewModel::setTrendMode,
+                                                    onDateClick = { date ->
+                                                        viewModel.selectCalendarDay(date)
+                                                        subPage = SubPage.Day
+                                                    },
+                                                    modifier = Modifier.fillMaxSize(),
+                                                )
                                             }
 
                                             AppBottomNavPage.Settings -> {
@@ -478,4 +531,5 @@ private enum class SubPage {
     Bookmarks,
     About,
     Trash,
+    Day,
 }

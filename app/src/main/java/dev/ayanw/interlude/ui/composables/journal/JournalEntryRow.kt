@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.HeartBroken
 import androidx.compose.material.icons.filled.SentimentNeutral
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -82,9 +83,12 @@ fun JournalEntryRow(
             label = "editTimeColor",
         )
     val timeStyle = journalTimeStyle()
+
+    // icons
     val moodIcon = Icons.Filled.SentimentNeutral
     val energyIcon = Icons.Filled.Bolt
-    val siIcon = Icons.Filled.Favorite
+    val siIconNegative = Icons.Filled.Favorite
+    val siIconPositive = Icons.Filled.HeartBroken
 
     Row(
         modifier =
@@ -165,7 +169,7 @@ fun JournalEntryRow(
                         if (showWillToLive) {
                             entry.si?.let { value ->
                                 JournalEntryChip(
-                                    icon = siIcon,
+                                    icon = if (value < 0) siIconNegative else siIconPositive,
                                     value = value,
                                     contentDescription = "Suicidal ideation",
                                     modifier = Modifier.align(Alignment.CenterVertically),

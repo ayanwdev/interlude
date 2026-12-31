@@ -28,6 +28,18 @@ interface JournalEntryDao {
     )
     fun observeRecent(limit: Int): Flow<List<JournalEntry>>
 
+    @Query(
+        """
+        SELECT * FROM journal_entries
+        WHERE deletedAt IS NULL AND createdAt >= :start AND createdAt < :end
+        ORDER BY createdAt ASC, id ASC
+        """,
+    )
+    fun observeActiveBetween(
+        start: Instant,
+        end: Instant,
+    ): Flow<List<JournalEntry>>
+
     @Query("SELECT COUNT(*) FROM journal_entries WHERE deletedAt IS NULL")
     fun observeCount(): Flow<Int>
 
