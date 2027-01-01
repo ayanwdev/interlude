@@ -21,9 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.HeartBroken
-import androidx.compose.material.icons.filled.SentimentNeutral
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,9 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ayanw.interlude.R
 import dev.ayanw.interlude.ui.settings.ThemeMode
 import dev.ayanw.interlude.ui.theme.InterludeTheme
 import dev.ayanw.interlude.util.db.JournalEntry
@@ -85,10 +86,11 @@ fun JournalEntryRow(
     val timeStyle = journalTimeStyle()
 
     // icons
-    val moodIcon = Icons.Filled.SentimentNeutral
+    val moodNeutralIcon = ImageVector.vectorResource(R.drawable.ic_sentiment_neutral)
+    val moodSatisfiedIcon = ImageVector.vectorResource(R.drawable.ic_sentiment_satisfied)
+    val moodVerySatisfiedIcon = ImageVector.vectorResource(R.drawable.ic_sentiment_very_satisfied)
     val energyIcon = Icons.Filled.Bolt
-    val siIconNegative = Icons.Filled.Favorite
-    val siIconPositive = Icons.Filled.HeartBroken
+    val siIcon = Icons.Filled.HeartBroken
 
     Row(
         modifier =
@@ -151,6 +153,12 @@ fun JournalEntryRow(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         entry.mood?.let { value ->
+                            val moodIcon =
+                                when {
+                                    value <= 0f -> moodNeutralIcon
+                                    value <= 3f -> moodSatisfiedIcon
+                                    else -> moodVerySatisfiedIcon
+                                }
                             JournalEntryChip(
                                 icon = moodIcon,
                                 value = value,
@@ -169,10 +177,11 @@ fun JournalEntryRow(
                         if (showWillToLive) {
                             entry.si?.let { value ->
                                 JournalEntryChip(
-                                    icon = if (value < 0) siIconNegative else siIconPositive,
+                                    icon = siIcon,
                                     value = value,
                                     contentDescription = "Suicidal ideation",
                                     modifier = Modifier.align(Alignment.CenterVertically),
+                                    showSign = false,
                                 )
                             }
                         }

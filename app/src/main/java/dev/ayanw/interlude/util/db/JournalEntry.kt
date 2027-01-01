@@ -14,7 +14,7 @@ data class JournalEntry(
     val content: String, // max 512 chars
     val mood: Float? = null, // -5f ... +5f -> -5f (low), +5f (high), 0 (neutral), 0 != null (none)
     val energy: Float? = null, // -5f ... +5f
-    val si: Float? = null, // -5f ... +5f -> suicidal ideation
+    val si: Float? = null, // 0f ... +5f -> suicidal ideation
     val createdAt: Instant = Clock.System.now(),
     val updatedAt: Instant = createdAt,
     val deletedAt: Instant? = null,

@@ -33,9 +33,10 @@ internal fun journalTimeStyle(): TextStyle =
         fontWeight = FontWeight.Medium,
     )
 
-internal fun Float.toSignedChipLabel(): String {
+internal fun Float.toChipLabel(showSign: Boolean = true): String {
     if (this == 0f) return "0"
     val magnitude = String.format(Locale.US, "%.1f", kotlin.math.abs(this))
+    if (!showSign) return magnitude
     return when {
         this > 0f -> "+$magnitude"
         else -> "-$magnitude"
@@ -48,8 +49,9 @@ fun JournalEntryChip(
     value: Float,
     contentDescription: String,
     modifier: Modifier = Modifier,
+    showSign: Boolean = true,
 ) {
-    val label = value.toSignedChipLabel()
+    val label = value.toChipLabel(showSign)
     val contentColor = MaterialTheme.colorScheme.primary
     val backgroundColor = contentColor.copy(alpha = 0.12f)
     val textColor = MaterialTheme.colorScheme.onSurface

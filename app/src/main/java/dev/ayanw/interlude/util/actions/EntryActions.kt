@@ -87,7 +87,7 @@ class EntryActions(
             content = content.take(MAX_CONTENT),
             mood = mood?.coerceIn(MIN_SCORE, MAX_SCORE),
             energy = energy?.coerceIn(MIN_SCORE, MAX_SCORE),
-            si = si?.coerceIn(MIN_SCORE, MAX_SCORE),
+            si = si?.coerceIn(MIN_SI_SCORE, MAX_SI_SCORE),
             updatedAt = Clock.System.now(),
         ),
     )
@@ -110,6 +110,8 @@ class EntryActions(
         const val MAX_CONTENT = 512
         const val MIN_SCORE = -5f
         const val MAX_SCORE = 5f
+        const val MIN_SI_SCORE = 0f
+        const val MAX_SI_SCORE = 5f
         val TRASH_RETENTION = 30.days
     }
 }

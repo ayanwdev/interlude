@@ -188,7 +188,7 @@ private fun DateCell(
         if (!isFuture && count > 0) {
             colorScheme.primary.copy(alpha = dateCellTintAlpha(count, tintScale))
         } else {
-            colorScheme.surfaceVariant
+            colorScheme.background
         }
     val dayDescription =
         buildString {

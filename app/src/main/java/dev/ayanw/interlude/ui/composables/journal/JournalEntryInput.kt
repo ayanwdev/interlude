@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -51,8 +54,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,7 +84,7 @@ fun JournalEntryInput(
     editingState.targetState = editingEntry != null
     val editingBarSpace by
         animateDpAsState(
-            targetValue = if (editingEntry != null) CancelEditingBarHeight else 0.dp,
+            targetValue = if (editingEntry != null) CancelEditingBarProtrusion else 0.dp,
             animationSpec =
                 spring(
                     dampingRatio = Spring.DampingRatioNoBouncy,
@@ -91,14 +94,14 @@ fun JournalEntryInput(
         )
 
     LaunchedEffect(editingEntry?.id) {
-        val editingKey = editingEntry?.id?.toString() ?: NEW_ENTRY_KEY
+        val editingKey = editingEntry?.id ?: NEW_ENTRY_KEY
         if (syncedEditingKey == editingKey) return@LaunchedEffect
         syncedEditingKey = editingKey
         if (editingEntry != null) {
             textFieldState.setTextAndPlaceCursorAtEnd(editingEntry.content)
             mood = editingEntry.mood
             energy = editingEntry.energy
-            si = editingEntry.si
+            si = editingEntry.si?.coerceIn(EntryActions.MIN_SI_SCORE, EntryActions.MAX_SI_SCORE)
         } else {
             textFieldState.clearText()
             mood = null
@@ -116,16 +119,16 @@ fun JournalEntryInput(
 
     Box(modifier = modifier.padding(top = editingBarSpace)) {
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().zIndex(1f),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
-            shape = RectangleShape,
+            shape = RoundedCornerShape(16.dp),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             Row(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .padding(top = 10.dp, end = 10.dp, bottom = 10.dp),
+                        .padding(start = 10.dp, top = 10.dp, end = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.Bottom,
             ) {
                 MoodPicker(
@@ -135,7 +138,9 @@ fun JournalEntryInput(
                     showSi = trackSuicidalIdeation,
                     onMoodChange = { mood = it },
                     onEnergyChange = { energy = it },
-                    onSiChange = { si = it },
+                    onSiChange = {
+                        si = it?.coerceIn(EntryActions.MIN_SI_SCORE, EntryActions.MAX_SI_SCORE)
+                    },
                     modifier = Modifier.padding(end = 4.dp),
                 )
                 Box(
@@ -192,8 +197,7 @@ fun JournalEntryInput(
             modifier =
                 Modifier
                     .align(Alignment.TopCenter)
-                    .offset(y = -CancelEditingBarHeight)
-                    .zIndex(1f),
+                    .offset(y = -CancelEditingBarProtrusion),
             enter =
                 slideInVertically(
                     initialOffsetY = { fullHeight -> fullHeight },
@@ -232,6 +236,7 @@ fun SubmitButton(
         modifier =
             modifier
                 .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
                 .background(
                     if (enabled) {
                         MaterialTheme.colorScheme.primary
@@ -286,7 +291,8 @@ fun MoodPicker(
         Box(
             modifier =
                 Modifier
-                    .size(width = 48.dp, height = 40.dp)
+                    .size(40.dp)
+                    .clip(CircleShape)
                     .clickable { expanded = true },
             contentAlignment = Alignment.Center,
         ) {
@@ -324,6 +330,7 @@ fun MoodPicker(
                         label = "Suicidal ideation",
                         value = si,
                         onValueChange = onSiChange,
+                        enabledRange = EntryActions.MIN_SI_SCORE..EntryActions.MAX_SI_SCORE,
                     )
                 }
             }
@@ -332,7 +339,9 @@ fun MoodPicker(
 }
 
 private const val NEW_ENTRY_KEY = "new-entry"
-private val CancelEditingBarHeight = 36.dp
+private val CancelEditingBarHeight = 42.dp
+private val CancelEditingBarOverlap = 12.dp
+private val CancelEditingBarProtrusion = CancelEditingBarHeight - CancelEditingBarOverlap
 
 @Composable
 private fun CancelBox(
@@ -344,7 +353,9 @@ private fun CancelBox(
             modifier
                 .fillMaxWidth()
                 .height(CancelEditingBarHeight)
-                .background(MaterialTheme.colorScheme.primary),
+                .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
+                .background(MaterialTheme.colorScheme.primary)
+                .padding(bottom = CancelEditingBarOverlap),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
@@ -358,7 +369,7 @@ private fun CancelBox(
             modifier =
                 Modifier
                     .align(Alignment.CenterEnd)
-                    .height(CancelEditingBarHeight)
+                    .fillMaxHeight()
                     .clickable(onClick = onCancel),
             verticalAlignment = Alignment.CenterVertically,
         ) {
